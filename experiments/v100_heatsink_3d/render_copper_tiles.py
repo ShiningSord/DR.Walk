@@ -296,9 +296,12 @@ def _mitsuba_module():
 
     for variant in ("llvm_ad_rgb", "scalar_rgb"):
         if variant in mi.variants():
-            mi.set_variant(variant)
-            break
-    return mi
+            try:
+                mi.set_variant(variant)
+                return mi
+            except Exception:
+                continue
+    raise RuntimeError(f"No usable Mitsuba variant found (available: {mi.variants()})")
 
 
 def _sensor_dict(mi, cam: CameraSpec, spp: int) -> dict:
