@@ -1,0 +1,61 @@
+{
+  "u": 0.24112269333039812,
+  "lambda": 0.19193164470678042,
+  "psi": 0.7104013477149363,
+  "alpha_opt": {
+    "u": 0.8276372241630737,
+    "lambda": 0.8643823924281241,
+    "psi": 0.6280751641629598
+  },
+  "scaled_rel": {
+    "u": 0.12424965607024782,
+    "lambda": 0.1119376435461506,
+    "psi": 0.48700981547709865
+  },
+  "trace_u": 0.571041790567766,
+  "trace_l": 0.41152124532011863,
+  "tangent_u": 0.3919426126079304,
+  "tangent_l": 0.2907099363000237,
+  "Lu_minus_f_rel": 0.5722793837553394,
+  "Llambda_l2": 1.0050054650298215,
+  "psi_128": 0.7104015952263467,
+  "walks": 0,
+  "gamma": 16.0,
+  "radius_samples": 512,
+  "sensor_bins": 128,
+  "architecture": "FNO2d",
+  "device": "cpu",
+  "config": {
+    "width": 24,
+    "modes": 3,
+    "layers": 4
+  },
+  "model_sha256": "83e54e37b62a7e99107c4326afe3c7d50816537ece29cf85216fe8a1442a103d",
+  "filter_sha256": "06d59b48163382e8d0c0fa9e60044106652289cfe69fdb5c8123d3bd091c5ef5",
+  "zero_sha256": "5008858de4cfc6047a5eb4bbcf4b02fbe7a8ac2d1dc4a6cbaaae1173fe2fa85f",
+  "definition": "Direct relative L2 errors without rescaling. u and lambda use the strict interior grid. psi and the traces use analytic ds at 2048 angles. alpha_opt=<truth,pred>/<pred,pred> is diagnostic only. The adjoint input uses the lifted predicted primal on 128 outer sensor bins.",
+  "unfiltered": {
+    "u": 0.24098682566657334,
+    "lambda": 0.18998186772195494,
+    "psi": 0.7015237774964738,
+    "alpha_opt": {
+      "u": 0.8286695411878893,
+      "lambda": 0.8669676326567672,
+      "psi": 0.6310598680641658
+    },
+    "scaled_rel": {
+      "u": 0.12653870201466177,
+      "lambda": 0.11335837657925106,
+      "psi": 0.4779178031694472
+    },
+    "trace_u": 0.5719655319314806,
+    "trace_l": 0.41316984363302806,
+    "tangent_u": 0.3763248214633166,
+    "tangent_l": 0.28168332022288606,
+    "Lu_minus_f_rel": 3.4752560215399435,
+    "Llambda_l2": 4.077706381416596,
+    "psi_128": 0.7015240367754237,
+    "gamma": 0.0,
+    "definition": "Unfiltered cubic interpolation of the same two raw grids with the same sensor conditioning. Diagnostic only."
+  }
+}

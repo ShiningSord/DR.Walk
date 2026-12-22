@@ -1,0 +1,100 @@
+{
+  "gamma": 16.0,
+  "rule": "Minimize (0.25 * volume RMS)^2 + outer Robin MSE + inner Robin MSE with <=2% change in the physical-domain field.",
+  "validation_indices": [
+    352,
+    383
+  ],
+  "rows": [
+    {
+      "gamma": 0.0,
+      "volume_rms": 13.897133087060956,
+      "outer_rms": 0.4852383903734789,
+      "inner_rms": 0.2953449563556545,
+      "validation_rel": 0.05079631313867385,
+      "perturbation_rel": 6.100052191848836e-16,
+      "criterion": 12.39332919120474
+    },
+    {
+      "gamma": 0.2,
+      "volume_rms": 3.368977451128231,
+      "outer_rms": 0.27325850000358765,
+      "inner_rms": 0.2952784887774876,
+      "validation_rel": 0.050800987695067606,
+      "perturbation_rel": 0.0013226958593655124,
+      "criterion": 0.8712351603970819
+    },
+    {
+      "gamma": 1.0,
+      "volume_rms": 1.626021508553995,
+      "outer_rms": 0.19618262663833258,
+      "inner_rms": 0.2951584982092492,
+      "validation_rel": 0.05079494599727446,
+      "perturbation_rel": 0.002004671613595553,
+      "criterion": 0.2908527837023679
+    },
+    {
+      "gamma": 4.0,
+      "volume_rms": 1.241764920675428,
+      "outer_rms": 0.15718101578267912,
+      "inner_rms": 0.2928722969366074,
+      "validation_rel": 0.050738106123527436,
+      "perturbation_rel": 0.0029937431520902433,
+      "criterion": 0.2068538114241524
+    },
+    {
+      "gamma": 8.0,
+      "volume_rms": 1.194834422495307,
+      "outer_rms": 0.1409923322171411,
+      "inner_rms": 0.289125664860783,
+      "validation_rel": 0.050657727719224735,
+      "perturbation_rel": 0.003973893911995399,
+      "criterion": 0.19269931889894937
+    },
+    {
+      "gamma": 16.0,
+      "volume_rms": 1.1943684990240646,
+      "outer_rms": 0.13165183654697973,
+      "inner_rms": 0.2842443404482006,
+      "validation_rel": 0.05051828480078998,
+      "perturbation_rel": 0.005545305705028727,
+      "criterion": 0.18728430810933755
+    },
+    {
+      "gamma": 32.0,
+      "volume_rms": 1.2196136578440604,
+      "outer_rms": 0.13962105082834106,
+      "inner_rms": 0.28177747154597976,
+      "validation_rel": 0.050331557961294064,
+      "perturbation_rel": 0.007947401624499351,
+      "criterion": 0.19185867345524116
+    },
+    {
+      "gamma": 64.0,
+      "volume_rms": 1.2617080570863528,
+      "outer_rms": 0.16643690252429205,
+      "inner_rms": 0.28635062561910013,
+      "validation_rel": 0.05020365034067535,
+      "perturbation_rel": 0.011485194650654092,
+      "criterion": 0.20919212464661946
+    },
+    {
+      "gamma": 128.0,
+      "volume_rms": 1.327598828683051,
+      "outer_rms": 0.20463359818295257,
+      "inner_rms": 0.3002838122430757,
+      "validation_rel": 0.050412021441799945,
+      "perturbation_rel": 0.016511179956782165,
+      "criterion": 0.24220269302057484
+    },
+    {
+      "gamma": 256.0,
+      "volume_rms": 1.4153029496365805,
+      "outer_rms": 0.25160658603492825,
+      "inner_rms": 0.32299463863958583,
+      "validation_rel": 0.05162112281623038,
+      "perturbation_rel": 0.023672489222029355,
+      "criterion": 0.2928240631791937
+    }
+  ]
+}

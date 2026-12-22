@@ -1,0 +1,2461 @@
+{
+  "total_elapsed_seconds": 359.3497387500247,
+  "frozen_manifest_verified_before_and_after": true,
+  "gamma_grid": 16.0,
+  "prior_sha256": "83e54e37b62a7e99107c4326afe3c7d50816537ece29cf85216fe8a1442a103d",
+  "three_lobe": {
+    "v1_k12_equal": {
+      "variant": "v1_k12_equal",
+      "k": 12,
+      "delta_theta": 0.03681553890925539,
+      "walks_per_method": 14601856,
+      "mean_seconds": 8.049127236809,
+      "lambda_van_rms": 0.14172222224448497,
+      "lambda_drw_rms": 0.014975798207096908,
+      "lambda_mse_vr": 89.5562599293111,
+      "lambda_mse_vr_ci95": [
+        88.76725689185969,
+        90.28708718832313
+      ],
+      "lambda_ens_mean_van": 0.03547606993784908,
+      "lambda_ens_mean_drw": 0.003741635695931671,
+      "psi_van_rms": 0.30502487381019583,
+      "psi_drw_rms": 0.048841920809974564,
+      "psi_van_first_seed": 0.3720925500861496,
+      "psi_drw_first_seed": 0.04982771062196909,
+      "psi_mse_vr": 39.001835118022484,
+      "psi_mse_vr_ci95": [
+        34.573072906464944,
+        43.547841082615044
+      ],
+      "psi_var_vr": 39.721491092454905,
+      "psi_var_vr_ci95": [
+        35.12657603566948,
+        44.62461397160533
+      ],
+      "psi_ens_mean_van": 0.06764276493143585,
+      "psi_ens_mean_drw": 0.012586128934589144,
+      "trunc_bias_van": 0.004550870553895186,
+      "trunc_bias_drw": 0.002202831879896808,
+      "ewc_psi_vr_online1": 33.884853458704995,
+      "ewc_psi_vr_online2": 33.80676961822836,
+      "ewc_lambda_vr_online1": 77.8066143511317,
+      "ewc_lambda_vr_online2": 77.6273177438607,
+      "best_rep_seed_psi_l1": {
+        "seed": 314171,
+        "vanilla_psi": 0.3025512093662368,
+        "drw_psi": 0.04821153974325267,
+        "vanilla_lambda": 0.1412256172421611,
+        "drw_lambda": 0.015054799716285617,
+        "van_psi_rel_dev": -0.008109713850740885,
+        "drw_psi_rel_dev": -0.012906557651048645,
+        "score_psi_l1": 0.02101627150178953,
+        "score_psi_linf": 0.012906557651048645,
+        "score_all_l1": 0.029795623122962134
+      },
+      "best_rep_seed_psi_linf": {
+        "seed": 314171,
+        "vanilla_psi": 0.3025512093662368,
+        "drw_psi": 0.04821153974325267,
+        "vanilla_lambda": 0.1412256172421611,
+        "drw_lambda": 0.015054799716285617,
+        "van_psi_rel_dev": -0.008109713850740885,
+        "drw_psi_rel_dev": -0.012906557651048645,
+        "score_psi_l1": 0.02101627150178953,
+        "score_psi_linf": 0.012906557651048645,
+        "score_all_l1": 0.029795623122962134
+      },
+      "top3_rep_seeds_psi_l1": [
+        {
+          "seed": 314171,
+          "vanilla_psi": 0.3025512093662368,
+          "drw_psi": 0.04821153974325267,
+          "vanilla_lambda": 0.1412256172421611,
+          "drw_lambda": 0.015054799716285617,
+          "van_psi_rel_dev": -0.008109713850740885,
+          "drw_psi_rel_dev": -0.012906557651048645,
+          "score_psi_l1": 0.02101627150178953,
+          "score_psi_linf": 0.012906557651048645,
+          "score_all_l1": 0.029795623122962134
+        },
+        {
+          "seed": 314165,
+          "vanilla_psi": 0.3025279257289331,
+          "drw_psi": 0.046864827819831235,
+          "vanilla_lambda": 0.14225602065162343,
+          "drw_lambda": 0.015007914408797944,
+          "van_psi_rel_dev": -0.008186047419911247,
+          "drw_psi_rel_dev": -0.040479427454039874,
+          "score_psi_l1": 0.04866547487395112,
+          "score_psi_linf": 0.040479427454039874,
+          "score_all_l1": 0.05457652679418923
+        },
+        {
+          "seed": 314166,
+          "vanilla_psi": 0.29050565981319254,
+          "drw_psi": 0.048474428536601256,
+          "vanilla_lambda": 0.1419030058038353,
+          "drw_lambda": 0.015103481100246563,
+          "van_psi_rel_dev": -0.04760009836456147,
+          "drw_psi_rel_dev": -0.007524115908608131,
+          "score_psi_l1": 0.0551242142731696,
+          "score_psi_linf": 0.04760009836456147,
+          "score_all_l1": 0.06492578236629187
+        }
+      ],
+      "seed_314159": {
+        "seed": 314159,
+        "vanilla_psi": 0.3720925500861496,
+        "drw_psi": 0.04982771062196909,
+        "vanilla_lambda": 0.1411257964045873,
+        "drw_lambda": 0.015088449345143709,
+        "van_psi_rel_dev": 0.21987608891754573,
+        "drw_psi_rel_dev": 0.02018327280431631,
+        "score_psi_l1": 0.24005936172186204,
+        "score_psi_linf": 0.21987608891754573,
+        "score_all_l1": 0.25178998872006364
+      },
+      "van_psi_rank_of_314159": 16,
+      "drw_psi_rank_of_314159": 9
+    },
+    "v2a_k12_realloc": {
+      "variant": "v2a_k12_realloc",
+      "k": 12,
+      "delta_theta": 0.03681553890925539,
+      "walks_per_method": 14601856,
+      "mean_seconds": 4.442606562573928,
+      "lambda_van_rms": 0.14172222224448497,
+      "lambda_drw_rms": 0.014975798207096908,
+      "lambda_mse_vr": 89.5562599293111,
+      "lambda_mse_vr_ci95": [
+        88.76725689185969,
+        90.28708718832313
+      ],
+      "lambda_ens_mean_van": 0.03547606993784908,
+      "lambda_ens_mean_drw": 0.003741635695931671,
+      "psi_van_rms": 0.2594765213158342,
+      "psi_drw_rms": 0.041275679121383864,
+      "psi_van_first_seed": 0.2340415455683968,
+      "psi_drw_first_seed": 0.038947909337947874,
+      "psi_mse_vr": 39.51915761648722,
+      "psi_mse_vr_ci95": [
+        34.87178238838654,
+        44.20214854268413
+      ],
+      "psi_var_vr": 39.78356328338652,
+      "psi_var_vr_ci95": [
+        35.229508090382225,
+        44.90310018980606
+      ],
+      "psi_ens_mean_van": 0.0587251723341888,
+      "psi_ens_mean_drw": 0.009899900878436374,
+      "trunc_bias_van": 0.004550870553895186,
+      "trunc_bias_drw": 0.0022027647395591317,
+      "ewc_psi_vr_online1": 34.33430402938516,
+      "ewc_psi_vr_online2": 34.25518448052908,
+      "ewc_lambda_vr_online1": 77.8066143511317,
+      "ewc_lambda_vr_online2": 77.6273177438607,
+      "best_rep_seed_psi_l1": {
+        "seed": 314172,
+        "vanilla_psi": 0.2580826175424611,
+        "drw_psi": 0.04228492540897989,
+        "vanilla_lambda": 0.14117787637347967,
+        "drw_lambda": 0.015075932380383747,
+        "van_psi_rel_dev": -0.005371984202287239,
+        "drw_psi_rel_dev": 0.024451355109822215,
+        "score_psi_l1": 0.029823339312109454,
+        "score_psi_linf": 0.024451355109822215,
+        "score_all_l1": 0.04035067424804728
+      },
+      "best_rep_seed_psi_linf": {
+        "seed": 314172,
+        "vanilla_psi": 0.2580826175424611,
+        "drw_psi": 0.04228492540897989,
+        "vanilla_lambda": 0.14117787637347967,
+        "drw_lambda": 0.015075932380383747,
+        "van_psi_rel_dev": -0.005371984202287239,
+        "drw_psi_rel_dev": 0.024451355109822215,
+        "score_psi_l1": 0.029823339312109454,
+        "score_psi_linf": 0.024451355109822215,
+        "score_all_l1": 0.04035067424804728
+      },
+      "top3_rep_seeds_psi_l1": [
+        {
+          "seed": 314172,
+          "vanilla_psi": 0.2580826175424611,
+          "drw_psi": 0.04228492540897989,
+          "vanilla_lambda": 0.14117787637347967,
+          "drw_lambda": 0.015075932380383747,
+          "van_psi_rel_dev": -0.005371984202287239,
+          "drw_psi_rel_dev": 0.024451355109822215,
+          "score_psi_l1": 0.029823339312109454,
+          "score_psi_linf": 0.024451355109822215,
+          "score_all_l1": 0.04035067424804728
+        },
+        {
+          "seed": 314160,
+          "vanilla_psi": 0.24933827135280165,
+          "drw_psi": 0.0424740114699773,
+          "vanilla_lambda": 0.1403842460422405,
+          "drw_lambda": 0.01475956220420298,
+          "van_psi_rel_dev": -0.03907193572512979,
+          "drw_psi_rel_dev": 0.02903240780289451,
+          "score_psi_l1": 0.0681043435280243,
+          "score_psi_linf": 0.03907193572512979,
+          "score_all_l1": 0.09198420935713336
+        },
+        {
+          "seed": 314167,
+          "vanilla_psi": 0.2502144412167222,
+          "drw_psi": 0.04301552538000762,
+          "vanilla_lambda": 0.14200612100816615,
+          "drw_lambda": 0.014930330818280801,
+          "van_psi_rel_dev": -0.035695253089346846,
+          "drw_psi_rel_dev": 0.04215185057300208,
+          "score_psi_l1": 0.07784710366234893,
+          "score_psi_linf": 0.04215185057300208,
+          "score_all_l1": 0.08288636715474718
+        }
+      ],
+      "seed_314159": {
+        "seed": 314159,
+        "vanilla_psi": 0.2340415455683968,
+        "drw_psi": 0.038947909337947874,
+        "vanilla_lambda": 0.1411257964045873,
+        "drw_lambda": 0.015088449345143709,
+        "van_psi_rel_dev": -0.09802418969721749,
+        "drw_psi_rel_dev": -0.05639567495886533,
+        "score_psi_l1": 0.15441986465608282,
+        "score_psi_linf": 0.09802418969721749,
+        "score_all_l1": 0.16615049165428442
+      },
+      "van_psi_rank_of_314159": 3,
+      "drw_psi_rank_of_314159": 5
+    },
+    "v2b_k16_gridreuse": {
+      "variant": "v2b_k16_gridreuse",
+      "k": 16,
+      "delta_theta": 0.04908738521234052,
+      "walks_per_method": 14601856,
+      "mean_seconds": 3.895811848815356,
+      "lambda_van_rms": 0.14172222224448497,
+      "lambda_drw_rms": 0.014975798207096908,
+      "lambda_mse_vr": 89.5562599293111,
+      "lambda_mse_vr_ci95": [
+        88.76725689185969,
+        90.28708718832313
+      ],
+      "lambda_ens_mean_van": 0.03547606993784908,
+      "lambda_ens_mean_drw": 0.003741635695931671,
+      "psi_van_rms": 0.13185230894578936,
+      "psi_drw_rms": 0.021028825807553168,
+      "psi_van_first_seed": 0.1255069508299832,
+      "psi_drw_first_seed": 0.019519865198582575,
+      "psi_mse_vr": 39.31383691004194,
+      "psi_mse_vr_ci95": [
+        35.836397209233,
+        43.22596294803646
+      ],
+      "psi_var_vr": 40.9291777220304,
+      "psi_var_vr_ci95": [
+        37.04349924248639,
+        45.360615686067945
+      ],
+      "psi_ens_mean_van": 0.032039934740273245,
+      "psi_ens_mean_drw": 0.00652180596915199,
+      "trunc_bias_van": 0.008068551214397316,
+      "trunc_bias_drw": 0.003910338329482836,
+      "ewc_psi_vr_online1": 34.889510761148756,
+      "ewc_psi_vr_online2": 34.81196177196423,
+      "ewc_lambda_vr_online1": 79.47771929973653,
+      "ewc_lambda_vr_online2": 79.30106400535361,
+      "best_rep_seed_psi_l1": {
+        "seed": 314167,
+        "vanilla_psi": 0.13267752989934728,
+        "drw_psi": 0.020775587204789163,
+        "vanilla_lambda": 0.14200612100816615,
+        "drw_lambda": 0.014930330818280801,
+        "van_psi_rel_dev": 0.006258676546174069,
+        "drw_psi_rel_dev": -0.012042450923391401,
+        "score_psi_l1": 0.01830112746956547,
+        "score_psi_linf": 0.012042450923391401,
+        "score_all_l1": 0.02334039096196372
+      },
+      "best_rep_seed_psi_linf": {
+        "seed": 314167,
+        "vanilla_psi": 0.13267752989934728,
+        "drw_psi": 0.020775587204789163,
+        "vanilla_lambda": 0.14200612100816615,
+        "drw_lambda": 0.014930330818280801,
+        "van_psi_rel_dev": 0.006258676546174069,
+        "drw_psi_rel_dev": -0.012042450923391401,
+        "score_psi_l1": 0.01830112746956547,
+        "score_psi_linf": 0.012042450923391401,
+        "score_all_l1": 0.02334039096196372
+      },
+      "top3_rep_seeds_psi_l1": [
+        {
+          "seed": 314167,
+          "vanilla_psi": 0.13267752989934728,
+          "drw_psi": 0.020775587204789163,
+          "vanilla_lambda": 0.14200612100816615,
+          "drw_lambda": 0.014930330818280801,
+          "van_psi_rel_dev": 0.006258676546174069,
+          "drw_psi_rel_dev": -0.012042450923391401,
+          "score_psi_l1": 0.01830112746956547,
+          "score_psi_linf": 0.012042450923391401,
+          "score_all_l1": 0.02334039096196372
+        },
+        {
+          "seed": 314165,
+          "vanilla_psi": 0.13154949252895548,
+          "drw_psi": 0.020649142996401637,
+          "vanilla_lambda": 0.14225602065162343,
+          "drw_lambda": 0.015007914408797944,
+          "van_psi_rel_dev": -0.0022966334018343915,
+          "drw_psi_rel_dev": -0.018055350052648023,
+          "score_psi_l1": 0.020351983454482414,
+          "score_psi_linf": 0.018055350052648023,
+          "score_all_l1": 0.026263035374720523
+        },
+        {
+          "seed": 314161,
+          "vanilla_psi": 0.13025681705828282,
+          "drw_psi": 0.019925778104663158,
+          "vanilla_lambda": 0.14095000159167542,
+          "drw_lambda": 0.015147550034291395,
+          "van_psi_rel_dev": -0.01210059877042069,
+          "drw_psi_rel_dev": -0.05245407960409354,
+          "score_psi_l1": 0.06455467837451423,
+          "score_psi_linf": 0.05245407960409354,
+          "score_all_l1": 0.08147213679076981
+        }
+      ],
+      "seed_314159": {
+        "seed": 314159,
+        "vanilla_psi": 0.1255069508299832,
+        "drw_psi": 0.019519865198582575,
+        "vanilla_lambda": 0.1411257964045873,
+        "drw_lambda": 0.015088449345143709,
+        "van_psi_rel_dev": -0.048124740222903806,
+        "drw_psi_rel_dev": -0.0717567696256537,
+        "score_psi_l1": 0.1198815098485575,
+        "score_psi_linf": 0.0717567696256537,
+        "score_all_l1": 0.1316121368467591
+      },
+      "van_psi_rank_of_314159": 5,
+      "drw_psi_rank_of_314159": 1
+    }
+  },
+  "blind_four_lobe": {
+    "v1_k12_equal": {
+      "variant": "v1_k12_equal",
+      "k": 12,
+      "delta_theta": 0.03681553890925539,
+      "walks_per_method": 14628352,
+      "mean_seconds": 4.822132546749344,
+      "lambda_van_rms": 0.14246857586486708,
+      "lambda_drw_rms": 0.015689090469319187,
+      "lambda_mse_vr": 82.45986728127127,
+      "lambda_mse_vr_ci95": [
+        81.4881488957452,
+        83.35699544485443
+      ],
+      "lambda_ens_mean_van": 0.03533867993791189,
+      "lambda_ens_mean_drw": 0.003977378913510364,
+      "psi_van_rms": 0.323682661080533,
+      "psi_drw_rms": 0.05169137654975255,
+      "psi_van_first_seed": 0.3812890907228804,
+      "psi_drw_first_seed": 0.05183645443218443,
+      "psi_mse_vr": 39.21052673812543,
+      "psi_mse_vr_ci95": [
+        34.73462658389499,
+        44.01636933534831
+      ],
+      "psi_var_vr": 39.81669549918763,
+      "psi_var_vr_ci95": [
+        35.079905419811105,
+        44.88988677878227
+      ],
+      "psi_ens_mean_van": 0.07691076386303163,
+      "psi_ens_mean_drw": 0.013756485991586324,
+      "trunc_bias_van": 0.005642403448917844,
+      "trunc_bias_drw": 0.0022629626726856965,
+      "ewc_psi_vr_online1": 34.066165054527325,
+      "ewc_psi_vr_online2": 33.987663401834325,
+      "ewc_lambda_vr_online1": 71.64125766377045,
+      "ewc_lambda_vr_online2": 71.47616842878878,
+      "best_rep_seed_psi_l1": {
+        "seed": 314166,
+        "vanilla_psi": 0.3206295686465519,
+        "drw_psi": 0.05332583505160775,
+        "vanilla_lambda": 0.1435263499786747,
+        "drw_lambda": 0.01571392772633902,
+        "van_psi_rel_dev": -0.009432363240555186,
+        "drw_psi_rel_dev": 0.0316195584437966,
+        "score_psi_l1": 0.04105192168435179,
+        "score_psi_linf": 0.0316195584437966,
+        "score_all_l1": 0.05005962614181503
+      },
+      "best_rep_seed_psi_linf": {
+        "seed": 314166,
+        "vanilla_psi": 0.3206295686465519,
+        "drw_psi": 0.05332583505160775,
+        "vanilla_lambda": 0.1435263499786747,
+        "drw_lambda": 0.01571392772633902,
+        "van_psi_rel_dev": -0.009432363240555186,
+        "drw_psi_rel_dev": 0.0316195584437966,
+        "score_psi_l1": 0.04105192168435179,
+        "score_psi_linf": 0.0316195584437966,
+        "score_all_l1": 0.05005962614181503
+      },
+      "top3_rep_seeds_psi_l1": [
+        {
+          "seed": 314166,
+          "vanilla_psi": 0.3206295686465519,
+          "drw_psi": 0.05332583505160775,
+          "vanilla_lambda": 0.1435263499786747,
+          "drw_lambda": 0.01571392772633902,
+          "van_psi_rel_dev": -0.009432363240555186,
+          "drw_psi_rel_dev": 0.0316195584437966,
+          "score_psi_l1": 0.04105192168435179,
+          "score_psi_linf": 0.0316195584437966,
+          "score_all_l1": 0.05005962614181503
+        },
+        {
+          "seed": 314169,
+          "vanilla_psi": 0.3253057612291364,
+          "drw_psi": 0.04920832295014075,
+          "vanilla_lambda": 0.14379418362946325,
+          "drw_lambda": 0.0156833730132181,
+          "van_psi_rel_dev": 0.005014479747494249,
+          "drw_psi_rel_dev": -0.048036128370887665,
+          "score_psi_l1": 0.053050608118381914,
+          "score_psi_linf": 0.048036128370887665,
+          "score_all_l1": 0.06271959299781193
+        },
+        {
+          "seed": 314163,
+          "vanilla_psi": 0.3270977502782376,
+          "drw_psi": 0.0488341835731299,
+          "vanilla_lambda": 0.1403340633190626,
+          "drw_lambda": 0.01591045091857472,
+          "van_psi_rel_dev": 0.010550732579571065,
+          "drw_psi_rel_dev": -0.05527407407834506,
+          "score_psi_l1": 0.06582480665791612,
+          "score_psi_linf": 0.05527407407834506,
+          "score_all_l1": 0.09491634176985642
+        }
+      ],
+      "seed_314159": {
+        "seed": 314159,
+        "vanilla_psi": 0.3812890907228804,
+        "drw_psi": 0.05183645443218443,
+        "vanilla_lambda": 0.1448619885610963,
+        "drw_lambda": 0.01563110842876105,
+        "van_psi_rel_dev": 0.17797193538276912,
+        "drw_psi_rel_dev": 0.002806616734074341,
+        "score_psi_l1": 0.18077855211684346,
+        "score_psi_linf": 0.17797193538276912,
+        "score_all_l1": 0.20127382697966179
+      },
+      "van_psi_rank_of_314159": 16,
+      "drw_psi_rank_of_314159": 10
+    },
+    "v2b_k16_gridreuse": {
+      "variant": "v2b_k16_gridreuse",
+      "k": 16,
+      "delta_theta": 0.04908738521234052,
+      "walks_per_method": 14628352,
+      "mean_seconds": 6.817325622316275,
+      "lambda_van_rms": 0.14246857586486708,
+      "lambda_drw_rms": 0.015689090469319187,
+      "lambda_mse_vr": 82.45986728127127,
+      "lambda_mse_vr_ci95": [
+        81.4881488957452,
+        83.35699544485443
+      ],
+      "lambda_ens_mean_van": 0.03533867993791189,
+      "lambda_ens_mean_drw": 0.003977378913510364,
+      "psi_van_rms": 0.1333862356139441,
+      "psi_drw_rms": 0.023100278542639668,
+      "psi_van_first_seed": 0.13193743410276879,
+      "psi_drw_first_seed": 0.021186662452588684,
+      "psi_mse_vr": 33.34168922148669,
+      "psi_mse_vr_ci95": [
+        30.463103361317735,
+        36.043450312754544
+      ],
+      "psi_var_vr": 34.4576464815069,
+      "psi_var_vr_ci95": [
+        31.298704183048365,
+        37.70028265702471
+      ],
+      "psi_ens_mean_van": 0.03345472121389734,
+      "psi_ens_mean_drw": 0.007054295284400466,
+      "trunc_bias_van": 0.009992900405968364,
+      "trunc_bias_drw": 0.004014021444049797,
+      "ewc_psi_vr_online1": 29.58946051360359,
+      "ewc_psi_vr_online2": 29.523691957287205,
+      "ewc_lambda_vr_online1": 73.17994510319454,
+      "ewc_lambda_vr_online2": 73.01728788480636,
+      "best_rep_seed_psi_l1": {
+        "seed": 314164,
+        "vanilla_psi": 0.1357533227028994,
+        "drw_psi": 0.023013143320075518,
+        "vanilla_lambda": 0.1418536673535411,
+        "drw_lambda": 0.015621403701463782,
+        "van_psi_rel_dev": 0.01774611209365151,
+        "drw_psi_rel_dev": -0.003772042073142634,
+        "score_psi_l1": 0.021518154166794146,
+        "score_psi_linf": 0.01774611209365151,
+        "score_all_l1": 0.030148510368469328
+      },
+      "best_rep_seed_psi_linf": {
+        "seed": 314164,
+        "vanilla_psi": 0.1357533227028994,
+        "drw_psi": 0.023013143320075518,
+        "vanilla_lambda": 0.1418536673535411,
+        "drw_lambda": 0.015621403701463782,
+        "van_psi_rel_dev": 0.01774611209365151,
+        "drw_psi_rel_dev": -0.003772042073142634,
+        "score_psi_l1": 0.021518154166794146,
+        "score_psi_linf": 0.01774611209365151,
+        "score_all_l1": 0.030148510368469328
+      },
+      "top3_rep_seeds_psi_l1": [
+        {
+          "seed": 314164,
+          "vanilla_psi": 0.1357533227028994,
+          "drw_psi": 0.023013143320075518,
+          "vanilla_lambda": 0.1418536673535411,
+          "drw_lambda": 0.015621403701463782,
+          "van_psi_rel_dev": 0.01774611209365151,
+          "drw_psi_rel_dev": -0.003772042073142634,
+          "score_psi_l1": 0.021518154166794146,
+          "score_psi_linf": 0.01774611209365151,
+          "score_all_l1": 0.030148510368469328
+        },
+        {
+          "seed": 314162,
+          "vanilla_psi": 0.13795186253360764,
+          "drw_psi": 0.023241926272074186,
+          "vanilla_lambda": 0.1416066778714431,
+          "drw_lambda": 0.01573115522442434,
+          "van_psi_rel_dev": 0.03422862110658631,
+          "drw_psi_rel_dev": 0.006131862400406085,
+          "score_psi_l1": 0.040360483506992395,
+          "score_psi_linf": 0.03422862110658631,
+          "score_all_l1": 0.04909137139417441
+        },
+        {
+          "seed": 314168,
+          "vanilla_psi": 0.13071636145451773,
+          "drw_psi": 0.022513632127664714,
+          "vanilla_lambda": 0.14197221219229128,
+          "drw_lambda": 0.015874316218669658,
+          "van_psi_rel_dev": -0.020016114459918577,
+          "drw_psi_rel_dev": -0.025395642476435554,
+          "score_psi_l1": 0.04541175693635413,
+          "score_psi_linf": 0.025395642476435554,
+          "score_all_l1": 0.060701801210881756
+        }
+      ],
+      "seed_314159": {
+        "seed": 314159,
+        "vanilla_psi": 0.13193743410276879,
+        "drw_psi": 0.021186662452588684,
+        "vanilla_lambda": 0.1448619885610963,
+        "drw_lambda": 0.01563110842876105,
+        "van_psi_rel_dev": -0.010861701767853726,
+        "drw_psi_rel_dev": -0.08283952448966081,
+        "score_psi_l1": 0.09370122625751454,
+        "score_psi_linf": 0.08283952448966081,
+        "score_all_l1": 0.11419650112033286
+      },
+      "van_psi_rank_of_314159": 8,
+      "drw_psi_rank_of_314159": 3
+    }
+  },
+  "ewc_timing": {
+    "note": "Frozen wost2d_robin.cpp has NO use_prior=0 / null-spline skip switch: build/wost2d.dylib unconditionally evaluates sp.eval<0..3> in paired mode on shared paths. Standalone C++ timings below come from ephemeral /tmp timing-only binaries compiled with identical clang++ -O3 flags (verified bitwise identical step counts and scores), deleted on exit.",
+    "python_overhead_sec": {
+      "fno_u_median": 0.010844437463674694,
+      "fno_lambda_median": 0.010649270552676171,
+      "lift_u_median": 0.0010681460262276232,
+      "lift_lambda_median": 0.0010490419808775187,
+      "online_1_fno_plus_lift": 0.01169831253355369,
+      "online_2_fno_plus_lift": 0.023610896023456007,
+      "trace_and_shape_reduction": 0.00032516702776774764
+    },
+    "frozen_paired_walk_sec": {
+      "lobe3_v1_k12": {
+        "median_sec": 5.840628125006333,
+        "mean_sec": 5.836005375254899,
+        "min_sec": 5.803793875849806,
+        "runs": [
+          {
+            "stream0": 0.013538833009079099,
+            "stream1_boundary": 2.5126606669509783,
+            "stream1_field": 0.48152016603853554,
+            "stream2": 2.83290845900774,
+            "total_walks_sec": 5.840628125006333,
+            "steps": 306909786
+          },
+          {
+            "stream0": 0.018687625066377223,
+            "stream1_boundary": 2.6157921669073403,
+            "stream1_field": 0.4785896249813959,
+            "stream2": 2.7505247079534456,
+            "total_walks_sec": 5.863594124908559,
+            "steps": 306909786
+          },
+          {
+            "stream0": 0.016831708955578506,
+            "stream1_boundary": 2.570496166939847,
+            "stream1_field": 0.4584640829125419,
+            "stream2": 2.758001917041838,
+            "total_walks_sec": 5.803793875849806,
+            "steps": 306909786
+          }
+        ]
+      },
+      "lobe3_v2b_k16": {
+        "median_sec": 5.859942707931623,
+        "mean_sec": 5.900795319195216,
+        "min_sec": 5.798605000716634,
+        "runs": [
+          {
+            "stream0": 0.017256332910619676,
+            "stream1_boundary": 2.755967332981527,
+            "stream1_field": 0.3920435830950737,
+            "stream2": 2.8785709999501705,
+            "total_walks_sec": 6.043838248937391,
+            "steps": 306872469
+          },
+          {
+            "stream0": 0.01622320804744959,
+            "stream1_boundary": 2.637266332982108,
+            "stream1_field": 0.38940729189198464,
+            "stream2": 2.8170458750100806,
+            "total_walks_sec": 5.859942707931623,
+            "steps": 306872469
+          },
+          {
+            "stream0": 0.01461708394344896,
+            "stream1_boundary": 2.6221712499391288,
+            "stream1_field": 0.3874664169270545,
+            "stream2": 2.774350249907002,
+            "total_walks_sec": 5.798605000716634,
+            "steps": 306872469
+          }
+        ]
+      },
+      "lobe4_v2b_k16": {
+        "median_sec": 6.200235583819449,
+        "mean_sec": 6.22305508357628,
+        "min_sec": 6.165614540921524,
+        "runs": [
+          {
+            "stream0": 0.014562209020368755,
+            "stream1_boundary": 2.819286833051592,
+            "stream1_field": 0.44540941691957414,
+            "stream2": 3.02405666699633,
+            "total_walks_sec": 6.303315125987865,
+            "steps": 340761296
+          },
+          {
+            "stream0": 0.014145666966214776,
+            "stream1_boundary": 2.7551640840247273,
+            "stream1_field": 0.4064292919356376,
+            "stream2": 3.0244965408928692,
+            "total_walks_sec": 6.200235583819449,
+            "steps": 340761296
+          },
+          {
+            "stream0": 0.013702791999094188,
+            "stream1_boundary": 2.767162207979709,
+            "stream1_field": 0.3980158749036491,
+            "stream2": 2.986733666039072,
+            "total_walks_sec": 6.165614540921524,
+            "steps": 340761296
+          }
+        ]
+      }
+    },
+    "standalone_3lobe_v2b_k16": {
+      "vanilla_walk_median_sec": 4.745781749836169,
+      "drw_walk_median_sec": 5.335569125018083,
+      "spline_eval_walk_ratio": 1.124276126942052,
+      "drw_total_online1_sec": 5.347592604579404,
+      "drw_total_online2_sec": 5.359505188069306,
+      "ewc_wall_ratio_online1": 1.1268096356862618,
+      "ewc_wall_ratio_online2": 1.1293197771377337,
+      "vanilla_runs": [
+        {
+          "stream0": 0.009401415940374136,
+          "stream1_boundary": 1.8927238329779357,
+          "stream1_field": 0.343616749974899,
+          "stream2": 2.401209875009954,
+          "total_walks_sec": 4.646951873903163,
+          "steps": 306872469
+        },
+        {
+          "stream0": 0.011980541050434113,
+          "stream1_boundary": 2.109228332992643,
+          "stream1_field": 0.36129262507893145,
+          "stream2": 2.344114665989764,
+          "total_walks_sec": 4.826616165111773,
+          "steps": 306872469
+        },
+        {
+          "stream0": 0.013312208000570536,
+          "stream1_boundary": 2.1527452919399366,
+          "stream1_field": 0.3217392499791458,
+          "stream2": 2.2579849999165162,
+          "total_walks_sec": 4.745781749836169,
+          "steps": 306872469
+        }
+      ],
+      "drw_runs": [
+        {
+          "stream0": 0.015123374992981553,
+          "stream1_boundary": 2.557770207989961,
+          "stream1_field": 0.37363141600508243,
+          "stream2": 2.6455327910371125,
+          "total_walks_sec": 5.592057790025137,
+          "steps": 306872469
+        },
+        {
+          "stream0": 0.013758249930106103,
+          "stream1_boundary": 2.401619208045304,
+          "stream1_field": 0.36314475000835955,
+          "stream2": 2.557046917034313,
+          "total_walks_sec": 5.335569125018083,
+          "steps": 306872469
+        },
+        {
+          "stream0": 0.013663916965015233,
+          "stream1_boundary": 2.4270122919697315,
+          "stream1_field": 0.3715311660198495,
+          "stream2": 2.5049771670019254,
+          "total_walks_sec": 5.317184541956522,
+          "steps": 306872469
+        }
+      ]
+    },
+    "standalone_3lobe_v1_k12": {
+      "vanilla_walk_median_sec": 4.480939040891826,
+      "drw_walk_median_sec": 5.145586124970578,
+      "spline_eval_walk_ratio": 1.148327633563716,
+      "drw_total_online1_sec": 5.157609604531899,
+      "drw_total_online2_sec": 5.169522188021801,
+      "ewc_wall_ratio_online1": 1.151010883536902,
+      "ewc_wall_ratio_online2": 1.153669385110164,
+      "vanilla_runs": [
+        {
+          "stream0": 0.013078040909022093,
+          "stream1_boundary": 1.9701090840389952,
+          "stream1_field": 0.3747472909744829,
+          "stream2": 2.123004624969326,
+          "total_walks_sec": 4.480939040891826,
+          "steps": 306909786
+        },
+        {
+          "stream0": 0.013971292064525187,
+          "stream1_boundary": 2.048767125001177,
+          "stream1_field": 0.37200541608035564,
+          "stream2": 2.3729629170848057,
+          "total_walks_sec": 4.807706750230864,
+          "steps": 306909786
+        },
+        {
+          "stream0": 0.014408833114430308,
+          "stream1_boundary": 2.036500124959275,
+          "stream1_field": 0.35108945902902633,
+          "stream2": 2.069639040972106,
+          "total_walks_sec": 4.471637458074838,
+          "steps": 306909786
+        }
+      ],
+      "drw_runs": [
+        {
+          "stream0": 0.015680457931011915,
+          "stream1_boundary": 2.308212500065565,
+          "stream1_field": 0.39933749998454005,
+          "stream2": 2.4223556669894606,
+          "total_walks_sec": 5.145586124970578,
+          "steps": 306909786
+        },
+        {
+          "stream0": 0.015763791045174003,
+          "stream1_boundary": 2.449517917004414,
+          "stream1_field": 0.4078811670187861,
+          "stream2": 2.382291750051081,
+          "total_walks_sec": 5.255454625119455,
+          "steps": 306909786
+        },
+        {
+          "stream0": 0.015178750036284328,
+          "stream1_boundary": 2.281710874987766,
+          "stream1_field": 0.4175304160453379,
+          "stream2": 2.4040826249402016,
+          "total_walks_sec": 5.11850266600959,
+          "steps": 306909786
+        }
+      ]
+    }
+  },
+  "representative_seed_details": {
+    "three_lobe_v1": {
+      "rms_targets": {
+        "vanilla_psi": 0.30502487381019583,
+        "drw_psi": 0.048841920809974564,
+        "vanilla_lambda": 0.14172222224448497,
+        "drw_lambda": 0.014975798207096908
+      },
+      "seed_314159": {
+        "seed": 314159,
+        "vanilla_psi": 0.3720925500861496,
+        "drw_psi": 0.04982771062196909,
+        "vanilla_lambda": 0.1411257964045873,
+        "drw_lambda": 0.015088449345143709,
+        "van_psi_rel_dev": 0.21987608891754573,
+        "drw_psi_rel_dev": 0.02018327280431631,
+        "score_psi_l1": 0.24005936172186204,
+        "score_psi_linf": 0.21987608891754573,
+        "score_all_l1": 0.25178998872006364
+      },
+      "van_psi_rank_of_314159": 16,
+      "drw_psi_rank_of_314159": 9,
+      "best_by_psi_l1": [
+        {
+          "seed": 314171,
+          "vanilla_psi": 0.3025512093662368,
+          "drw_psi": 0.04821153974325267,
+          "vanilla_lambda": 0.1412256172421611,
+          "drw_lambda": 0.015054799716285617,
+          "van_psi_rel_dev": -0.008109713850740885,
+          "drw_psi_rel_dev": -0.012906557651048645,
+          "score_psi_l1": 0.02101627150178953,
+          "score_psi_linf": 0.012906557651048645,
+          "score_all_l1": 0.029795623122962134
+        },
+        {
+          "seed": 314165,
+          "vanilla_psi": 0.3025279257289331,
+          "drw_psi": 0.046864827819831235,
+          "vanilla_lambda": 0.14225602065162343,
+          "drw_lambda": 0.015007914408797944,
+          "van_psi_rel_dev": -0.008186047419911247,
+          "drw_psi_rel_dev": -0.040479427454039874,
+          "score_psi_l1": 0.04866547487395112,
+          "score_psi_linf": 0.040479427454039874,
+          "score_all_l1": 0.05457652679418923
+        },
+        {
+          "seed": 314166,
+          "vanilla_psi": 0.29050565981319254,
+          "drw_psi": 0.048474428536601256,
+          "vanilla_lambda": 0.1419030058038353,
+          "drw_lambda": 0.015103481100246563,
+          "van_psi_rel_dev": -0.04760009836456147,
+          "drw_psi_rel_dev": -0.007524115908608131,
+          "score_psi_l1": 0.0551242142731696,
+          "score_psi_linf": 0.04760009836456147,
+          "score_all_l1": 0.06492578236629187
+        }
+      ],
+      "best_by_psi_linf": [
+        {
+          "seed": 314171,
+          "vanilla_psi": 0.3025512093662368,
+          "drw_psi": 0.04821153974325267,
+          "vanilla_lambda": 0.1412256172421611,
+          "drw_lambda": 0.015054799716285617,
+          "van_psi_rel_dev": -0.008109713850740885,
+          "drw_psi_rel_dev": -0.012906557651048645,
+          "score_psi_l1": 0.02101627150178953,
+          "score_psi_linf": 0.012906557651048645,
+          "score_all_l1": 0.029795623122962134
+        },
+        {
+          "seed": 314172,
+          "vanilla_psi": 0.3153121789821806,
+          "drw_psi": 0.04999802274889922,
+          "vanilla_lambda": 0.14117787637347967,
+          "drw_lambda": 0.015075932380383747,
+          "van_psi_rel_dev": 0.033726118934110705,
+          "drw_psi_rel_dev": 0.023670279951163442,
+          "score_psi_l1": 0.05739639888527415,
+          "score_psi_linf": 0.033726118934110705,
+          "score_all_l1": 0.06792373382121197
+        },
+        {
+          "seed": 314165,
+          "vanilla_psi": 0.3025279257289331,
+          "drw_psi": 0.046864827819831235,
+          "vanilla_lambda": 0.14225602065162343,
+          "drw_lambda": 0.015007914408797944,
+          "van_psi_rel_dev": -0.008186047419911247,
+          "drw_psi_rel_dev": -0.040479427454039874,
+          "score_psi_l1": 0.04866547487395112,
+          "score_psi_linf": 0.040479427454039874,
+          "score_all_l1": 0.05457652679418923
+        }
+      ],
+      "best_by_all_l1": [
+        {
+          "seed": 314171,
+          "vanilla_psi": 0.3025512093662368,
+          "drw_psi": 0.04821153974325267,
+          "vanilla_lambda": 0.1412256172421611,
+          "drw_lambda": 0.015054799716285617,
+          "van_psi_rel_dev": -0.008109713850740885,
+          "drw_psi_rel_dev": -0.012906557651048645,
+          "score_psi_l1": 0.02101627150178953,
+          "score_psi_linf": 0.012906557651048645,
+          "score_all_l1": 0.029795623122962134
+        },
+        {
+          "seed": 314165,
+          "vanilla_psi": 0.3025279257289331,
+          "drw_psi": 0.046864827819831235,
+          "vanilla_lambda": 0.14225602065162343,
+          "drw_lambda": 0.015007914408797944,
+          "van_psi_rel_dev": -0.008186047419911247,
+          "drw_psi_rel_dev": -0.040479427454039874,
+          "score_psi_l1": 0.04866547487395112,
+          "score_psi_linf": 0.040479427454039874,
+          "score_all_l1": 0.05457652679418923
+        },
+        {
+          "seed": 314166,
+          "vanilla_psi": 0.29050565981319254,
+          "drw_psi": 0.048474428536601256,
+          "vanilla_lambda": 0.1419030058038353,
+          "drw_lambda": 0.015103481100246563,
+          "van_psi_rel_dev": -0.04760009836456147,
+          "drw_psi_rel_dev": -0.007524115908608131,
+          "score_psi_l1": 0.0551242142731696,
+          "score_psi_linf": 0.04760009836456147,
+          "score_all_l1": 0.06492578236629187
+        }
+      ],
+      "all_16_seeds": [
+        {
+          "seed": 314159,
+          "vanilla_psi": 0.3720925500861496,
+          "drw_psi": 0.04982771062196909,
+          "vanilla_lambda": 0.1411257964045873,
+          "drw_lambda": 0.015088449345143709,
+          "van_psi_rel_dev": 0.21987608891754573,
+          "drw_psi_rel_dev": 0.02018327280431631,
+          "score_psi_l1": 0.24005936172186204,
+          "score_psi_linf": 0.21987608891754573,
+          "score_all_l1": 0.25178998872006364
+        },
+        {
+          "seed": 314160,
+          "vanilla_psi": 0.3027803750072135,
+          "drw_psi": 0.042060146590120716,
+          "vanilla_lambda": 0.1403842460422405,
+          "drw_lambda": 0.01475956220420298,
+          "van_psi_rel_dev": -0.007358412364687927,
+          "drw_psi_rel_dev": -0.1388515051698963,
+          "score_psi_l1": 0.14620991753458423,
+          "score_psi_linf": 0.1388515051698963,
+          "score_all_l1": 0.1700897833636933
+        },
+        {
+          "seed": 314161,
+          "vanilla_psi": 0.3402374821246281,
+          "drw_psi": 0.05269740460676346,
+          "vanilla_lambda": 0.14095000159167542,
+          "drw_lambda": 0.015147550034291395,
+          "van_psi_rel_dev": 0.11544176012459761,
+          "drw_psi_rel_dev": 0.07893800515727323,
+          "score_psi_l1": 0.19437976528187084,
+          "score_psi_linf": 0.11544176012459761,
+          "score_all_l1": 0.21129722369812642
+        },
+        {
+          "seed": 314162,
+          "vanilla_psi": 0.29211261844166897,
+          "drw_psi": 0.04432282275933639,
+          "vanilla_lambda": 0.14202766947383583,
+          "drw_lambda": 0.014889813777061263,
+          "van_psi_rel_dev": -0.04233181119701601,
+          "drw_psi_rel_dev": -0.09252498623508842,
+          "score_psi_l1": 0.13485679743210444,
+          "score_psi_linf": 0.09252498623508842,
+          "score_all_l1": 0.14275360939470283
+        },
+        {
+          "seed": 314163,
+          "vanilla_psi": 0.32961570932426054,
+          "drw_psi": 0.052607693101740516,
+          "vanilla_lambda": 0.14152940843811487,
+          "drw_lambda": 0.015013689268222639,
+          "van_psi_rel_dev": 0.08061911544094791,
+          "drw_psi_rel_dev": 0.07710123249282419,
+          "score_psi_l1": 0.1577203479337721,
+          "score_psi_linf": 0.08061911544094791,
+          "score_all_l1": 0.16161100605969592
+        },
+        {
+          "seed": 314164,
+          "vanilla_psi": 0.3079421647636032,
+          "drw_psi": 0.04175142380163314,
+          "vanilla_lambda": 0.14085292119126758,
+          "drw_lambda": 0.014817693231801777,
+          "van_psi_rel_dev": 0.009564108385543335,
+          "drw_psi_rel_dev": -0.1451723619946862,
+          "score_psi_l1": 0.15473647038022953,
+          "score_psi_linf": 0.1451723619946862,
+          "score_all_l1": 0.17142767317936713
+        },
+        {
+          "seed": 314165,
+          "vanilla_psi": 0.3025279257289331,
+          "drw_psi": 0.046864827819831235,
+          "vanilla_lambda": 0.14225602065162343,
+          "drw_lambda": 0.015007914408797944,
+          "van_psi_rel_dev": -0.008186047419911247,
+          "drw_psi_rel_dev": -0.040479427454039874,
+          "score_psi_l1": 0.04866547487395112,
+          "score_psi_linf": 0.040479427454039874,
+          "score_all_l1": 0.05457652679418923
+        },
+        {
+          "seed": 314166,
+          "vanilla_psi": 0.29050565981319254,
+          "drw_psi": 0.048474428536601256,
+          "vanilla_lambda": 0.1419030058038353,
+          "drw_lambda": 0.015103481100246563,
+          "van_psi_rel_dev": -0.04760009836456147,
+          "drw_psi_rel_dev": -0.007524115908608131,
+          "score_psi_l1": 0.0551242142731696,
+          "score_psi_linf": 0.04760009836456147,
+          "score_all_l1": 0.06492578236629187
+        },
+        {
+          "seed": 314167,
+          "vanilla_psi": 0.2898794482180939,
+          "drw_psi": 0.046664818739886336,
+          "vanilla_lambda": 0.14200612100816615,
+          "drw_lambda": 0.014930330818280801,
+          "van_psi_rel_dev": -0.04965308370728572,
+          "drw_psi_rel_dev": -0.04457445640924951,
+          "score_psi_l1": 0.09422754011653522,
+          "score_psi_linf": 0.04965308370728572,
+          "score_all_l1": 0.09926680360893347
+        },
+        {
+          "seed": 314168,
+          "vanilla_psi": 0.2815115154091695,
+          "drw_psi": 0.05818114540667618,
+          "vanilla_lambda": 0.1424906386038935,
+          "drw_lambda": 0.014921273901875564,
+          "van_psi_rel_dev": -0.07708669167635718,
+          "drw_psi_rel_dev": 0.19121329468259463,
+          "score_psi_l1": 0.2682999863589518,
+          "score_psi_linf": 0.19121329468259463,
+          "score_all_l1": 0.27736280355175025
+        },
+        {
+          "seed": 314169,
+          "vanilla_psi": 0.31480180677586,
+          "drw_psi": 0.05123023986848006,
+          "vanilla_lambda": 0.14246131652564312,
+          "drw_lambda": 0.015101764636429605,
+          "van_psi_rel_dev": 0.032052903894480345,
+          "drw_psi_rel_dev": 0.04889895849505077,
+          "score_psi_l1": 0.08095186238953112,
+          "score_psi_linf": 0.04889895849505077,
+          "score_all_l1": 0.09457828660248735
+        },
+        {
+          "seed": 314170,
+          "vanilla_psi": 0.2348346919319274,
+          "drw_psi": 0.04303067597389583,
+          "vanilla_lambda": 0.14179449562446977,
+          "drw_lambda": 0.014849381660898343,
+          "van_psi_rel_dev": -0.2301129773499876,
+          "drw_psi_rel_dev": -0.11898067765778686,
+          "score_psi_l1": 0.34909365500777445,
+          "score_psi_linf": 0.2301129773499876,
+          "score_all_l1": 0.35804500958724095
+        },
+        {
+          "seed": 314171,
+          "vanilla_psi": 0.3025512093662368,
+          "drw_psi": 0.04821153974325267,
+          "vanilla_lambda": 0.1412256172421611,
+          "drw_lambda": 0.015054799716285617,
+          "van_psi_rel_dev": -0.008109713850740885,
+          "drw_psi_rel_dev": -0.012906557651048645,
+          "score_psi_l1": 0.02101627150178953,
+          "score_psi_linf": 0.012906557651048645,
+          "score_all_l1": 0.029795623122962134
+        },
+        {
+          "seed": 314172,
+          "vanilla_psi": 0.3153121789821806,
+          "drw_psi": 0.04999802274889922,
+          "vanilla_lambda": 0.14117787637347967,
+          "drw_lambda": 0.015075932380383747,
+          "van_psi_rel_dev": 0.033726118934110705,
+          "drw_psi_rel_dev": 0.023670279951163442,
+          "score_psi_l1": 0.05739639888527415,
+          "score_psi_linf": 0.033726118934110705,
+          "score_all_l1": 0.06792373382121197
+        },
+        {
+          "seed": 314173,
+          "vanilla_psi": 0.25670786788070316,
+          "drw_psi": 0.0521008589204159,
+          "vanilla_lambda": 0.14328109446586532,
+          "drw_lambda": 0.014992147732687248,
+          "van_psi_rel_dev": -0.15840349452798497,
+          "drw_psi_rel_dev": 0.06672420036715243,
+          "score_psi_l1": 0.2251276948951374,
+          "score_psi_linf": 0.15840349452798497,
+          "score_all_l1": 0.23721891511069415
+        },
+        {
+          "seed": 314174,
+          "vanilla_psi": 0.32194220311064514,
+          "drw_psi": 0.05040665583350274,
+          "vanilla_lambda": 0.1420601997820251,
+          "drw_lambda": 0.01485201403373255,
+          "van_psi_rel_dev": 0.055462130314579694,
+          "drw_psi_rel_dev": 0.03203672168455385,
+          "score_psi_l1": 0.08749885199913354,
+          "score_psi_linf": 0.055462130314579694,
+          "score_all_l1": 0.09814925498544191
+        }
+      ]
+    },
+    "three_lobe_v2a": {
+      "rms_targets": {
+        "vanilla_psi": 0.2594765213158342,
+        "drw_psi": 0.041275679121383864,
+        "vanilla_lambda": 0.14172222224448497,
+        "drw_lambda": 0.014975798207096908
+      },
+      "seed_314159": {
+        "seed": 314159,
+        "vanilla_psi": 0.2340415455683968,
+        "drw_psi": 0.038947909337947874,
+        "vanilla_lambda": 0.1411257964045873,
+        "drw_lambda": 0.015088449345143709,
+        "van_psi_rel_dev": -0.09802418969721749,
+        "drw_psi_rel_dev": -0.05639567495886533,
+        "score_psi_l1": 0.15441986465608282,
+        "score_psi_linf": 0.09802418969721749,
+        "score_all_l1": 0.16615049165428442
+      },
+      "van_psi_rank_of_314159": 3,
+      "drw_psi_rank_of_314159": 5,
+      "best_by_psi_l1": [
+        {
+          "seed": 314172,
+          "vanilla_psi": 0.2580826175424611,
+          "drw_psi": 0.04228492540897989,
+          "vanilla_lambda": 0.14117787637347967,
+          "drw_lambda": 0.015075932380383747,
+          "van_psi_rel_dev": -0.005371984202287239,
+          "drw_psi_rel_dev": 0.024451355109822215,
+          "score_psi_l1": 0.029823339312109454,
+          "score_psi_linf": 0.024451355109822215,
+          "score_all_l1": 0.04035067424804728
+        },
+        {
+          "seed": 314160,
+          "vanilla_psi": 0.24933827135280165,
+          "drw_psi": 0.0424740114699773,
+          "vanilla_lambda": 0.1403842460422405,
+          "drw_lambda": 0.01475956220420298,
+          "van_psi_rel_dev": -0.03907193572512979,
+          "drw_psi_rel_dev": 0.02903240780289451,
+          "score_psi_l1": 0.0681043435280243,
+          "score_psi_linf": 0.03907193572512979,
+          "score_all_l1": 0.09198420935713336
+        },
+        {
+          "seed": 314167,
+          "vanilla_psi": 0.2502144412167222,
+          "drw_psi": 0.04301552538000762,
+          "vanilla_lambda": 0.14200612100816615,
+          "drw_lambda": 0.014930330818280801,
+          "van_psi_rel_dev": -0.035695253089346846,
+          "drw_psi_rel_dev": 0.04215185057300208,
+          "score_psi_l1": 0.07784710366234893,
+          "score_psi_linf": 0.04215185057300208,
+          "score_all_l1": 0.08288636715474718
+        }
+      ],
+      "best_by_psi_linf": [
+        {
+          "seed": 314172,
+          "vanilla_psi": 0.2580826175424611,
+          "drw_psi": 0.04228492540897989,
+          "vanilla_lambda": 0.14117787637347967,
+          "drw_lambda": 0.015075932380383747,
+          "van_psi_rel_dev": -0.005371984202287239,
+          "drw_psi_rel_dev": 0.024451355109822215,
+          "score_psi_l1": 0.029823339312109454,
+          "score_psi_linf": 0.024451355109822215,
+          "score_all_l1": 0.04035067424804728
+        },
+        {
+          "seed": 314160,
+          "vanilla_psi": 0.24933827135280165,
+          "drw_psi": 0.0424740114699773,
+          "vanilla_lambda": 0.1403842460422405,
+          "drw_lambda": 0.01475956220420298,
+          "van_psi_rel_dev": -0.03907193572512979,
+          "drw_psi_rel_dev": 0.02903240780289451,
+          "score_psi_l1": 0.0681043435280243,
+          "score_psi_linf": 0.03907193572512979,
+          "score_all_l1": 0.09198420935713336
+        },
+        {
+          "seed": 314167,
+          "vanilla_psi": 0.2502144412167222,
+          "drw_psi": 0.04301552538000762,
+          "vanilla_lambda": 0.14200612100816615,
+          "drw_lambda": 0.014930330818280801,
+          "van_psi_rel_dev": -0.035695253089346846,
+          "drw_psi_rel_dev": 0.04215185057300208,
+          "score_psi_l1": 0.07784710366234893,
+          "score_psi_linf": 0.04215185057300208,
+          "score_all_l1": 0.08288636715474718
+        }
+      ],
+      "best_by_all_l1": [
+        {
+          "seed": 314172,
+          "vanilla_psi": 0.2580826175424611,
+          "drw_psi": 0.04228492540897989,
+          "vanilla_lambda": 0.14117787637347967,
+          "drw_lambda": 0.015075932380383747,
+          "van_psi_rel_dev": -0.005371984202287239,
+          "drw_psi_rel_dev": 0.024451355109822215,
+          "score_psi_l1": 0.029823339312109454,
+          "score_psi_linf": 0.024451355109822215,
+          "score_all_l1": 0.04035067424804728
+        },
+        {
+          "seed": 314167,
+          "vanilla_psi": 0.2502144412167222,
+          "drw_psi": 0.04301552538000762,
+          "vanilla_lambda": 0.14200612100816615,
+          "drw_lambda": 0.014930330818280801,
+          "van_psi_rel_dev": -0.035695253089346846,
+          "drw_psi_rel_dev": 0.04215185057300208,
+          "score_psi_l1": 0.07784710366234893,
+          "score_psi_linf": 0.04215185057300208,
+          "score_all_l1": 0.08288636715474718
+        },
+        {
+          "seed": 314160,
+          "vanilla_psi": 0.24933827135280165,
+          "drw_psi": 0.0424740114699773,
+          "vanilla_lambda": 0.1403842460422405,
+          "drw_lambda": 0.01475956220420298,
+          "van_psi_rel_dev": -0.03907193572512979,
+          "drw_psi_rel_dev": 0.02903240780289451,
+          "score_psi_l1": 0.0681043435280243,
+          "score_psi_linf": 0.03907193572512979,
+          "score_all_l1": 0.09198420935713336
+        }
+      ],
+      "all_16_seeds": [
+        {
+          "seed": 314159,
+          "vanilla_psi": 0.2340415455683968,
+          "drw_psi": 0.038947909337947874,
+          "vanilla_lambda": 0.1411257964045873,
+          "drw_lambda": 0.015088449345143709,
+          "van_psi_rel_dev": -0.09802418969721749,
+          "drw_psi_rel_dev": -0.05639567495886533,
+          "score_psi_l1": 0.15441986465608282,
+          "score_psi_linf": 0.09802418969721749,
+          "score_all_l1": 0.16615049165428442
+        },
+        {
+          "seed": 314160,
+          "vanilla_psi": 0.24933827135280165,
+          "drw_psi": 0.0424740114699773,
+          "vanilla_lambda": 0.1403842460422405,
+          "drw_lambda": 0.01475956220420298,
+          "van_psi_rel_dev": -0.03907193572512979,
+          "drw_psi_rel_dev": 0.02903240780289451,
+          "score_psi_l1": 0.0681043435280243,
+          "score_psi_linf": 0.03907193572512979,
+          "score_all_l1": 0.09198420935713336
+        },
+        {
+          "seed": 314161,
+          "vanilla_psi": 0.2645555176858339,
+          "drw_psi": 0.04427356182960169,
+          "vanilla_lambda": 0.14095000159167542,
+          "drw_lambda": 0.015147550034291395,
+          "van_psi_rel_dev": 0.019574011337301522,
+          "drw_psi_rel_dev": 0.07263073005780529,
+          "score_psi_l1": 0.09220474139510682,
+          "score_psi_linf": 0.07263073005780529,
+          "score_all_l1": 0.1091221998113624
+        },
+        {
+          "seed": 314162,
+          "vanilla_psi": 0.27896067936657676,
+          "drw_psi": 0.03632190957032573,
+          "vanilla_lambda": 0.14202766947383583,
+          "drw_lambda": 0.014889813777061263,
+          "van_psi_rel_dev": 0.07509025460930419,
+          "drw_psi_rel_dev": -0.12001666978004277,
+          "score_psi_l1": 0.19510692438934696,
+          "score_psi_linf": 0.12001666978004277,
+          "score_all_l1": 0.20300373635194535
+        },
+        {
+          "seed": 314163,
+          "vanilla_psi": 0.2732898264898514,
+          "drw_psi": 0.045140013410090926,
+          "vanilla_lambda": 0.14152940843811487,
+          "drw_lambda": 0.015013689268222639,
+          "van_psi_rel_dev": 0.053235279646761,
+          "drw_psi_rel_dev": 0.09362254894323585,
+          "score_psi_l1": 0.14685782858999685,
+          "score_psi_linf": 0.09362254894323585,
+          "score_all_l1": 0.15074848671592067
+        },
+        {
+          "seed": 314164,
+          "vanilla_psi": 0.2847600828588208,
+          "drw_psi": 0.040621146388733854,
+          "vanilla_lambda": 0.14085292119126758,
+          "drw_lambda": 0.014817693231801777,
+          "van_psi_rel_dev": 0.09744065249052536,
+          "drw_psi_rel_dev": -0.015857588453606186,
+          "score_psi_l1": 0.11329824094413155,
+          "score_psi_linf": 0.09744065249052536,
+          "score_all_l1": 0.12998944374326915
+        },
+        {
+          "seed": 314165,
+          "vanilla_psi": 0.2925311877014104,
+          "drw_psi": 0.041340625033282945,
+          "vanilla_lambda": 0.14225602065162343,
+          "drw_lambda": 0.015007914408797944,
+          "van_psi_rel_dev": 0.12738981630381163,
+          "drw_psi_rel_dev": 0.001573466827961445,
+          "score_psi_l1": 0.12896328313177308,
+          "score_psi_linf": 0.12738981630381163,
+          "score_all_l1": 0.13487433505201118
+        },
+        {
+          "seed": 314166,
+          "vanilla_psi": 0.2945747383663977,
+          "drw_psi": 0.03936535037575528,
+          "vanilla_lambda": 0.1419030058038353,
+          "drw_lambda": 0.015103481100246563,
+          "van_psi_rel_dev": 0.1352654832605915,
+          "drw_psi_rel_dev": -0.0462821881139901,
+          "score_psi_l1": 0.1815476713745816,
+          "score_psi_linf": 0.1352654832605915,
+          "score_all_l1": 0.19134923946770388
+        },
+        {
+          "seed": 314167,
+          "vanilla_psi": 0.2502144412167222,
+          "drw_psi": 0.04301552538000762,
+          "vanilla_lambda": 0.14200612100816615,
+          "drw_lambda": 0.014930330818280801,
+          "van_psi_rel_dev": -0.035695253089346846,
+          "drw_psi_rel_dev": 0.04215185057300208,
+          "score_psi_l1": 0.07784710366234893,
+          "score_psi_linf": 0.04215185057300208,
+          "score_all_l1": 0.08288636715474718
+        },
+        {
+          "seed": 314168,
+          "vanilla_psi": 0.20056390281152778,
+          "drw_psi": 0.04405107763793667,
+          "vanilla_lambda": 0.1424906386038935,
+          "drw_lambda": 0.014921273901875564,
+          "van_psi_rel_dev": -0.22704412023698328,
+          "drw_psi_rel_dev": 0.0672405294263212,
+          "score_psi_l1": 0.2942846496633045,
+          "score_psi_linf": 0.22704412023698328,
+          "score_all_l1": 0.3033474668561029
+        },
+        {
+          "seed": 314169,
+          "vanilla_psi": 0.21622798320257822,
+          "drw_psi": 0.03574357599959594,
+          "vanilla_lambda": 0.14246131652564312,
+          "drw_lambda": 0.015101764636429605,
+          "van_psi_rel_dev": -0.16667611348394007,
+          "drw_psi_rel_dev": -0.13402815506727506,
+          "score_psi_l1": 0.3007042685512151,
+          "score_psi_linf": 0.16667611348394007,
+          "score_all_l1": 0.31433069276417136
+        },
+        {
+          "seed": 314170,
+          "vanilla_psi": 0.27416285548239305,
+          "drw_psi": 0.04444312081989764,
+          "vanilla_lambda": 0.14179449562446977,
+          "drw_lambda": 0.014849381660898343,
+          "van_psi_rel_dev": 0.05659985763676345,
+          "drw_psi_rel_dev": 0.07673869372806519,
+          "score_psi_l1": 0.13333855136482864,
+          "score_psi_linf": 0.07673869372806519,
+          "score_all_l1": 0.14228990594429514
+        },
+        {
+          "seed": 314171,
+          "vanilla_psi": 0.25865621435878616,
+          "drw_psi": 0.03768885702769388,
+          "vanilla_lambda": 0.1412256172421611,
+          "drw_lambda": 0.015054799716285617,
+          "van_psi_rel_dev": -0.0031613918395706486,
+          "drw_psi_rel_dev": -0.08689916604743986,
+          "score_psi_l1": 0.0900605578870105,
+          "score_psi_linf": 0.08689916604743986,
+          "score_all_l1": 0.09883990950818311
+        },
+        {
+          "seed": 314172,
+          "vanilla_psi": 0.2580826175424611,
+          "drw_psi": 0.04228492540897989,
+          "vanilla_lambda": 0.14117787637347967,
+          "drw_lambda": 0.015075932380383747,
+          "van_psi_rel_dev": -0.005371984202287239,
+          "drw_psi_rel_dev": 0.024451355109822215,
+          "score_psi_l1": 0.029823339312109454,
+          "score_psi_linf": 0.024451355109822215,
+          "score_all_l1": 0.04035067424804728
+        },
+        {
+          "seed": 314173,
+          "vanilla_psi": 0.26588474759121994,
+          "drw_psi": 0.038908849586338536,
+          "vanilla_lambda": 0.14328109446586532,
+          "drw_lambda": 0.014992147732687248,
+          "van_psi_rel_dev": 0.02469674806371258,
+          "drw_psi_rel_dev": -0.05734198892488085,
+          "score_psi_l1": 0.08203873698859343,
+          "score_psi_linf": 0.05734198892488085,
+          "score_all_l1": 0.09412995720415018
+        },
+        {
+          "seed": 314174,
+          "vanilla_psi": 0.23540094067856893,
+          "drw_psi": 0.0441149561785055,
+          "vanilla_lambda": 0.1420601997820251,
+          "drw_lambda": 0.01485201403373255,
+          "van_psi_rel_dev": -0.09278519888880632,
+          "drw_psi_rel_dev": 0.06878813668387784,
+          "score_psi_l1": 0.16157333557268416,
+          "score_psi_linf": 0.09278519888880632,
+          "score_all_l1": 0.17222373855899253
+        }
+      ]
+    },
+    "three_lobe_v2b": {
+      "rms_targets": {
+        "vanilla_psi": 0.13185230894578936,
+        "drw_psi": 0.021028825807553168,
+        "vanilla_lambda": 0.14172222224448497,
+        "drw_lambda": 0.014975798207096908
+      },
+      "seed_314159": {
+        "seed": 314159,
+        "vanilla_psi": 0.1255069508299832,
+        "drw_psi": 0.019519865198582575,
+        "vanilla_lambda": 0.1411257964045873,
+        "drw_lambda": 0.015088449345143709,
+        "van_psi_rel_dev": -0.048124740222903806,
+        "drw_psi_rel_dev": -0.0717567696256537,
+        "score_psi_l1": 0.1198815098485575,
+        "score_psi_linf": 0.0717567696256537,
+        "score_all_l1": 0.1316121368467591
+      },
+      "van_psi_rank_of_314159": 5,
+      "drw_psi_rank_of_314159": 1,
+      "best_by_psi_l1": [
+        {
+          "seed": 314167,
+          "vanilla_psi": 0.13267752989934728,
+          "drw_psi": 0.020775587204789163,
+          "vanilla_lambda": 0.14200612100816615,
+          "drw_lambda": 0.014930330818280801,
+          "van_psi_rel_dev": 0.006258676546174069,
+          "drw_psi_rel_dev": -0.012042450923391401,
+          "score_psi_l1": 0.01830112746956547,
+          "score_psi_linf": 0.012042450923391401,
+          "score_all_l1": 0.02334039096196372
+        },
+        {
+          "seed": 314165,
+          "vanilla_psi": 0.13154949252895548,
+          "drw_psi": 0.020649142996401637,
+          "vanilla_lambda": 0.14225602065162343,
+          "drw_lambda": 0.015007914408797944,
+          "van_psi_rel_dev": -0.0022966334018343915,
+          "drw_psi_rel_dev": -0.018055350052648023,
+          "score_psi_l1": 0.020351983454482414,
+          "score_psi_linf": 0.018055350052648023,
+          "score_all_l1": 0.026263035374720523
+        },
+        {
+          "seed": 314161,
+          "vanilla_psi": 0.13025681705828282,
+          "drw_psi": 0.019925778104663158,
+          "vanilla_lambda": 0.14095000159167542,
+          "drw_lambda": 0.015147550034291395,
+          "van_psi_rel_dev": -0.01210059877042069,
+          "drw_psi_rel_dev": -0.05245407960409354,
+          "score_psi_l1": 0.06455467837451423,
+          "score_psi_linf": 0.05245407960409354,
+          "score_all_l1": 0.08147213679076981
+        }
+      ],
+      "best_by_psi_linf": [
+        {
+          "seed": 314167,
+          "vanilla_psi": 0.13267752989934728,
+          "drw_psi": 0.020775587204789163,
+          "vanilla_lambda": 0.14200612100816615,
+          "drw_lambda": 0.014930330818280801,
+          "van_psi_rel_dev": 0.006258676546174069,
+          "drw_psi_rel_dev": -0.012042450923391401,
+          "score_psi_l1": 0.01830112746956547,
+          "score_psi_linf": 0.012042450923391401,
+          "score_all_l1": 0.02334039096196372
+        },
+        {
+          "seed": 314165,
+          "vanilla_psi": 0.13154949252895548,
+          "drw_psi": 0.020649142996401637,
+          "vanilla_lambda": 0.14225602065162343,
+          "drw_lambda": 0.015007914408797944,
+          "van_psi_rel_dev": -0.0022966334018343915,
+          "drw_psi_rel_dev": -0.018055350052648023,
+          "score_psi_l1": 0.020351983454482414,
+          "score_psi_linf": 0.018055350052648023,
+          "score_all_l1": 0.026263035374720523
+        },
+        {
+          "seed": 314172,
+          "vanilla_psi": 0.12526044862966187,
+          "drw_psi": 0.020601391592414465,
+          "vanilla_lambda": 0.14117787637347967,
+          "drw_lambda": 0.015075932380383747,
+          "van_psi_rel_dev": -0.049994272901490944,
+          "drw_psi_rel_dev": -0.02032610945805524,
+          "score_psi_l1": 0.07032038235954619,
+          "score_psi_linf": 0.049994272901490944,
+          "score_all_l1": 0.08084771729548401
+        }
+      ],
+      "best_by_all_l1": [
+        {
+          "seed": 314167,
+          "vanilla_psi": 0.13267752989934728,
+          "drw_psi": 0.020775587204789163,
+          "vanilla_lambda": 0.14200612100816615,
+          "drw_lambda": 0.014930330818280801,
+          "van_psi_rel_dev": 0.006258676546174069,
+          "drw_psi_rel_dev": -0.012042450923391401,
+          "score_psi_l1": 0.01830112746956547,
+          "score_psi_linf": 0.012042450923391401,
+          "score_all_l1": 0.02334039096196372
+        },
+        {
+          "seed": 314165,
+          "vanilla_psi": 0.13154949252895548,
+          "drw_psi": 0.020649142996401637,
+          "vanilla_lambda": 0.14225602065162343,
+          "drw_lambda": 0.015007914408797944,
+          "van_psi_rel_dev": -0.0022966334018343915,
+          "drw_psi_rel_dev": -0.018055350052648023,
+          "score_psi_l1": 0.020351983454482414,
+          "score_psi_linf": 0.018055350052648023,
+          "score_all_l1": 0.026263035374720523
+        },
+        {
+          "seed": 314172,
+          "vanilla_psi": 0.12526044862966187,
+          "drw_psi": 0.020601391592414465,
+          "vanilla_lambda": 0.14117787637347967,
+          "drw_lambda": 0.015075932380383747,
+          "van_psi_rel_dev": -0.049994272901490944,
+          "drw_psi_rel_dev": -0.02032610945805524,
+          "score_psi_l1": 0.07032038235954619,
+          "score_psi_linf": 0.049994272901490944,
+          "score_all_l1": 0.08084771729548401
+        }
+      ],
+      "all_16_seeds": [
+        {
+          "seed": 314159,
+          "vanilla_psi": 0.1255069508299832,
+          "drw_psi": 0.019519865198582575,
+          "vanilla_lambda": 0.1411257964045873,
+          "drw_lambda": 0.015088449345143709,
+          "van_psi_rel_dev": -0.048124740222903806,
+          "drw_psi_rel_dev": -0.0717567696256537,
+          "score_psi_l1": 0.1198815098485575,
+          "score_psi_linf": 0.0717567696256537,
+          "score_all_l1": 0.1316121368467591
+        },
+        {
+          "seed": 314160,
+          "vanilla_psi": 0.1272534842169223,
+          "drw_psi": 0.01980183969222986,
+          "vanilla_lambda": 0.1403842460422405,
+          "drw_lambda": 0.01475956220420298,
+          "van_psi_rel_dev": -0.03487860596174952,
+          "drw_psi_rel_dev": -0.058347818682420116,
+          "score_psi_l1": 0.09322642464416964,
+          "score_psi_linf": 0.058347818682420116,
+          "score_all_l1": 0.1171062904732787
+        },
+        {
+          "seed": 314161,
+          "vanilla_psi": 0.13025681705828282,
+          "drw_psi": 0.019925778104663158,
+          "vanilla_lambda": 0.14095000159167542,
+          "drw_lambda": 0.015147550034291395,
+          "van_psi_rel_dev": -0.01210059877042069,
+          "drw_psi_rel_dev": -0.05245407960409354,
+          "score_psi_l1": 0.06455467837451423,
+          "score_psi_linf": 0.05245407960409354,
+          "score_all_l1": 0.08147213679076981
+        },
+        {
+          "seed": 314162,
+          "vanilla_psi": 0.14395611092599198,
+          "drw_psi": 0.02148253994076037,
+          "vanilla_lambda": 0.14202766947383583,
+          "drw_lambda": 0.014889813777061263,
+          "van_psi_rel_dev": 0.09179817992553363,
+          "drw_psi_rel_dev": 0.02157581870520975,
+          "score_psi_l1": 0.11337399863074338,
+          "score_psi_linf": 0.09179817992553363,
+          "score_all_l1": 0.12127081059334177
+        },
+        {
+          "seed": 314163,
+          "vanilla_psi": 0.1281135136267862,
+          "drw_psi": 0.02233491734766622,
+          "vanilla_lambda": 0.14152940843811487,
+          "drw_lambda": 0.015013689268222639,
+          "van_psi_rel_dev": -0.02835593361160149,
+          "drw_psi_rel_dev": 0.06210958006242695,
+          "score_psi_l1": 0.09046551367402844,
+          "score_psi_linf": 0.06210958006242695,
+          "score_all_l1": 0.09435617179995226
+        },
+        {
+          "seed": 314164,
+          "vanilla_psi": 0.14770961720263243,
+          "drw_psi": 0.019537847410347947,
+          "vanilla_lambda": 0.14085292119126758,
+          "drw_lambda": 0.014817693231801777,
+          "van_psi_rel_dev": 0.12026568502006851,
+          "drw_psi_rel_dev": -0.0709016476169434,
+          "score_psi_l1": 0.1911673326370119,
+          "score_psi_linf": 0.12026568502006851,
+          "score_all_l1": 0.20785853543614952
+        },
+        {
+          "seed": 314165,
+          "vanilla_psi": 0.13154949252895548,
+          "drw_psi": 0.020649142996401637,
+          "vanilla_lambda": 0.14225602065162343,
+          "drw_lambda": 0.015007914408797944,
+          "van_psi_rel_dev": -0.0022966334018343915,
+          "drw_psi_rel_dev": -0.018055350052648023,
+          "score_psi_l1": 0.020351983454482414,
+          "score_psi_linf": 0.018055350052648023,
+          "score_all_l1": 0.026263035374720523
+        },
+        {
+          "seed": 314166,
+          "vanilla_psi": 0.11821166225990494,
+          "drw_psi": 0.02018770019618684,
+          "vanilla_lambda": 0.1419030058038353,
+          "drw_lambda": 0.015103481100246563,
+          "van_psi_rel_dev": -0.10345398419600471,
+          "drw_psi_rel_dev": -0.039998696031055214,
+          "score_psi_l1": 0.14345268022705993,
+          "score_psi_linf": 0.10345398419600471,
+          "score_all_l1": 0.1532542483201822
+        },
+        {
+          "seed": 314167,
+          "vanilla_psi": 0.13267752989934728,
+          "drw_psi": 0.020775587204789163,
+          "vanilla_lambda": 0.14200612100816615,
+          "drw_lambda": 0.014930330818280801,
+          "van_psi_rel_dev": 0.006258676546174069,
+          "drw_psi_rel_dev": -0.012042450923391401,
+          "score_psi_l1": 0.01830112746956547,
+          "score_psi_linf": 0.012042450923391401,
+          "score_all_l1": 0.02334039096196372
+        },
+        {
+          "seed": 314168,
+          "vanilla_psi": 0.10522500190936404,
+          "drw_psi": 0.02004586000195629,
+          "vanilla_lambda": 0.1424906386038935,
+          "drw_lambda": 0.014921273901875564,
+          "van_psi_rel_dev": -0.2019479768638185,
+          "drw_psi_rel_dev": -0.04674373236967955,
+          "score_psi_l1": 0.24869170923349804,
+          "score_psi_linf": 0.2019479768638185,
+          "score_all_l1": 0.2577545264262965
+        },
+        {
+          "seed": 314169,
+          "vanilla_psi": 0.14457428902941918,
+          "drw_psi": 0.020178093403025846,
+          "vanilla_lambda": 0.14246131652564312,
+          "drw_lambda": 0.015101764636429605,
+          "van_psi_rel_dev": 0.09648659310820573,
+          "drw_psi_rel_dev": -0.0404555352882211,
+          "score_psi_l1": 0.13694212839642683,
+          "score_psi_linf": 0.09648659310820573,
+          "score_all_l1": 0.15056855260938307
+        },
+        {
+          "seed": 314170,
+          "vanilla_psi": 0.14361633236870658,
+          "drw_psi": 0.024393672049197384,
+          "vanilla_lambda": 0.14179449562446977,
+          "drw_lambda": 0.014849381660898343,
+          "van_psi_rel_dev": 0.08922121665502236,
+          "drw_psi_rel_dev": 0.16001113292952507,
+          "score_psi_l1": 0.24923234958454743,
+          "score_psi_linf": 0.16001113292952507,
+          "score_all_l1": 0.2581837041640139
+        },
+        {
+          "seed": 314171,
+          "vanilla_psi": 0.1466461482134824,
+          "drw_psi": 0.021181454081812646,
+          "vanilla_lambda": 0.1412256172421611,
+          "drw_lambda": 0.015054799716285617,
+          "van_psi_rel_dev": 0.11220007738943338,
+          "drw_psi_rel_dev": 0.00725805024285564,
+          "score_psi_l1": 0.11945812763228902,
+          "score_psi_linf": 0.11220007738943338,
+          "score_all_l1": 0.12823747925346163
+        },
+        {
+          "seed": 314172,
+          "vanilla_psi": 0.12526044862966187,
+          "drw_psi": 0.020601391592414465,
+          "vanilla_lambda": 0.14117787637347967,
+          "drw_lambda": 0.015075932380383747,
+          "van_psi_rel_dev": -0.049994272901490944,
+          "drw_psi_rel_dev": -0.02032610945805524,
+          "score_psi_l1": 0.07032038235954619,
+          "score_psi_linf": 0.049994272901490944,
+          "score_all_l1": 0.08084771729548401
+        },
+        {
+          "seed": 314173,
+          "vanilla_psi": 0.12323825863466542,
+          "drw_psi": 0.022607044206925168,
+          "vanilla_lambda": 0.14328109446586532,
+          "drw_lambda": 0.014992147732687248,
+          "van_psi_rel_dev": -0.06533105396482353,
+          "drw_psi_rel_dev": 0.07505023883954243,
+          "score_psi_l1": 0.14038129280436595,
+          "score_psi_linf": 0.07505023883954243,
+          "score_all_l1": 0.1524725130199227
+        },
+        {
+          "seed": 314174,
+          "vanilla_psi": 0.12817348868230813,
+          "drw_psi": 0.022569575379736865,
+          "vanilla_lambda": 0.1420601997820251,
+          "drw_lambda": 0.01485201403373255,
+          "van_psi_rel_dev": -0.027901068194367107,
+          "drw_psi_rel_dev": 0.07326845475272759,
+          "score_psi_l1": 0.10116952294709469,
+          "score_psi_linf": 0.07326845475272759,
+          "score_all_l1": 0.11181992593340306
+        }
+      ]
+    },
+    "four_lobe_v1": {
+      "rms_targets": {
+        "vanilla_psi": 0.323682661080533,
+        "drw_psi": 0.05169137654975255,
+        "vanilla_lambda": 0.14246857586486708,
+        "drw_lambda": 0.015689090469319187
+      },
+      "seed_314159": {
+        "seed": 314159,
+        "vanilla_psi": 0.3812890907228804,
+        "drw_psi": 0.05183645443218443,
+        "vanilla_lambda": 0.1448619885610963,
+        "drw_lambda": 0.01563110842876105,
+        "van_psi_rel_dev": 0.17797193538276912,
+        "drw_psi_rel_dev": 0.002806616734074341,
+        "score_psi_l1": 0.18077855211684346,
+        "score_psi_linf": 0.17797193538276912,
+        "score_all_l1": 0.20127382697966179
+      },
+      "van_psi_rank_of_314159": 16,
+      "drw_psi_rank_of_314159": 10,
+      "best_by_psi_l1": [
+        {
+          "seed": 314166,
+          "vanilla_psi": 0.3206295686465519,
+          "drw_psi": 0.05332583505160775,
+          "vanilla_lambda": 0.1435263499786747,
+          "drw_lambda": 0.01571392772633902,
+          "van_psi_rel_dev": -0.009432363240555186,
+          "drw_psi_rel_dev": 0.0316195584437966,
+          "score_psi_l1": 0.04105192168435179,
+          "score_psi_linf": 0.0316195584437966,
+          "score_all_l1": 0.05005962614181503
+        },
+        {
+          "seed": 314169,
+          "vanilla_psi": 0.3253057612291364,
+          "drw_psi": 0.04920832295014075,
+          "vanilla_lambda": 0.14379418362946325,
+          "drw_lambda": 0.0156833730132181,
+          "van_psi_rel_dev": 0.005014479747494249,
+          "drw_psi_rel_dev": -0.048036128370887665,
+          "score_psi_l1": 0.053050608118381914,
+          "score_psi_linf": 0.048036128370887665,
+          "score_all_l1": 0.06271959299781193
+        },
+        {
+          "seed": 314163,
+          "vanilla_psi": 0.3270977502782376,
+          "drw_psi": 0.0488341835731299,
+          "vanilla_lambda": 0.1403340633190626,
+          "drw_lambda": 0.01591045091857472,
+          "van_psi_rel_dev": 0.010550732579571065,
+          "drw_psi_rel_dev": -0.05527407407834506,
+          "score_psi_l1": 0.06582480665791612,
+          "score_psi_linf": 0.05527407407834506,
+          "score_all_l1": 0.09491634176985642
+        }
+      ],
+      "best_by_psi_linf": [
+        {
+          "seed": 314166,
+          "vanilla_psi": 0.3206295686465519,
+          "drw_psi": 0.05332583505160775,
+          "vanilla_lambda": 0.1435263499786747,
+          "drw_lambda": 0.01571392772633902,
+          "van_psi_rel_dev": -0.009432363240555186,
+          "drw_psi_rel_dev": 0.0316195584437966,
+          "score_psi_l1": 0.04105192168435179,
+          "score_psi_linf": 0.0316195584437966,
+          "score_all_l1": 0.05005962614181503
+        },
+        {
+          "seed": 314172,
+          "vanilla_psi": 0.31145578005675295,
+          "drw_psi": 0.053538938143215725,
+          "vanilla_lambda": 0.14363066232780536,
+          "drw_lambda": 0.01574933771707702,
+          "van_psi_rel_dev": -0.03777428479784395,
+          "drw_psi_rel_dev": 0.03574216275097464,
+          "score_psi_l1": 0.07351644754881859,
+          "score_psi_linf": 0.03777428479784395,
+          "score_all_l1": 0.08551331169348075
+        },
+        {
+          "seed": 314169,
+          "vanilla_psi": 0.3253057612291364,
+          "drw_psi": 0.04920832295014075,
+          "vanilla_lambda": 0.14379418362946325,
+          "drw_lambda": 0.0156833730132181,
+          "van_psi_rel_dev": 0.005014479747494249,
+          "drw_psi_rel_dev": -0.048036128370887665,
+          "score_psi_l1": 0.053050608118381914,
+          "score_psi_linf": 0.048036128370887665,
+          "score_all_l1": 0.06271959299781193
+        }
+      ],
+      "best_by_all_l1": [
+        {
+          "seed": 314166,
+          "vanilla_psi": 0.3206295686465519,
+          "drw_psi": 0.05332583505160775,
+          "vanilla_lambda": 0.1435263499786747,
+          "drw_lambda": 0.01571392772633902,
+          "van_psi_rel_dev": -0.009432363240555186,
+          "drw_psi_rel_dev": 0.0316195584437966,
+          "score_psi_l1": 0.04105192168435179,
+          "score_psi_linf": 0.0316195584437966,
+          "score_all_l1": 0.05005962614181503
+        },
+        {
+          "seed": 314169,
+          "vanilla_psi": 0.3253057612291364,
+          "drw_psi": 0.04920832295014075,
+          "vanilla_lambda": 0.14379418362946325,
+          "drw_lambda": 0.0156833730132181,
+          "van_psi_rel_dev": 0.005014479747494249,
+          "drw_psi_rel_dev": -0.048036128370887665,
+          "score_psi_l1": 0.053050608118381914,
+          "score_psi_linf": 0.048036128370887665,
+          "score_all_l1": 0.06271959299781193
+        },
+        {
+          "seed": 314172,
+          "vanilla_psi": 0.31145578005675295,
+          "drw_psi": 0.053538938143215725,
+          "vanilla_lambda": 0.14363066232780536,
+          "drw_lambda": 0.01574933771707702,
+          "van_psi_rel_dev": -0.03777428479784395,
+          "drw_psi_rel_dev": 0.03574216275097464,
+          "score_psi_l1": 0.07351644754881859,
+          "score_psi_linf": 0.03777428479784395,
+          "score_all_l1": 0.08551331169348075
+        }
+      ],
+      "all_16_seeds": [
+        {
+          "seed": 314159,
+          "vanilla_psi": 0.3812890907228804,
+          "drw_psi": 0.05183645443218443,
+          "vanilla_lambda": 0.1448619885610963,
+          "drw_lambda": 0.01563110842876105,
+          "van_psi_rel_dev": 0.17797193538276912,
+          "drw_psi_rel_dev": 0.002806616734074341,
+          "score_psi_l1": 0.18077855211684346,
+          "score_psi_linf": 0.17797193538276912,
+          "score_all_l1": 0.20127382697966179
+        },
+        {
+          "seed": 314160,
+          "vanilla_psi": 0.29449280378606535,
+          "drw_psi": 0.05111653915230523,
+          "vanilla_lambda": 0.14069201062221612,
+          "drw_lambda": 0.01564056234394171,
+          "van_psi_rel_dev": -0.09018047861144207,
+          "drw_psi_rel_dev": -0.011120566636371954,
+          "score_psi_l1": 0.10130104524781403,
+          "score_psi_linf": 0.09018047861144207,
+          "score_all_l1": 0.11686403234261655
+        },
+        {
+          "seed": 314161,
+          "vanilla_psi": 0.3062918137330833,
+          "drw_psi": 0.054970994213471326,
+          "vanilla_lambda": 0.1412358271369217,
+          "drw_lambda": 0.015427904510195198,
+          "van_psi_rel_dev": -0.053728078264664414,
+          "drw_psi_rel_dev": 0.0634461274321485,
+          "score_psi_l1": 0.11717420569681292,
+          "score_psi_linf": 0.0634461274321485,
+          "score_all_l1": 0.14247459843250831
+        },
+        {
+          "seed": 314162,
+          "vanilla_psi": 0.3437647131290277,
+          "drw_psi": 0.0504283642533578,
+          "vanilla_lambda": 0.1416066778714431,
+          "drw_lambda": 0.01573115522442434,
+          "van_psi_rel_dev": 0.06204240901089908,
+          "drw_psi_rel_dev": -0.024433713719717032,
+          "score_psi_l1": 0.08647612273061611,
+          "score_psi_linf": 0.06204240901089908,
+          "score_all_l1": 0.09520701061779813
+        },
+        {
+          "seed": 314163,
+          "vanilla_psi": 0.3270977502782376,
+          "drw_psi": 0.0488341835731299,
+          "vanilla_lambda": 0.1403340633190626,
+          "drw_lambda": 0.01591045091857472,
+          "van_psi_rel_dev": 0.010550732579571065,
+          "drw_psi_rel_dev": -0.05527407407834506,
+          "score_psi_l1": 0.06582480665791612,
+          "score_psi_linf": 0.05527407407834506,
+          "score_all_l1": 0.09491634176985642
+        },
+        {
+          "seed": 314164,
+          "vanilla_psi": 0.336766621691598,
+          "drw_psi": 0.0446839141834373,
+          "vanilla_lambda": 0.1418536673535411,
+          "drw_lambda": 0.015621403701463782,
+          "van_psi_rel_dev": 0.04042218562893507,
+          "drw_psi_rel_dev": -0.13556346984821788,
+          "score_psi_l1": 0.17598565547715295,
+          "score_psi_linf": 0.13556346984821788,
+          "score_all_l1": 0.18461601167882813
+        },
+        {
+          "seed": 314165,
+          "vanilla_psi": 0.28580497712438657,
+          "drw_psi": 0.05691801224979526,
+          "vanilla_lambda": 0.14367870763568924,
+          "drw_lambda": 0.01576605447503108,
+          "van_psi_rel_dev": -0.11702104718770334,
+          "drw_psi_rel_dev": 0.10111233340849624,
+          "score_psi_l1": 0.21813338059619958,
+          "score_psi_linf": 0.11702104718770334,
+          "score_all_l1": 0.23153298120659938
+        },
+        {
+          "seed": 314166,
+          "vanilla_psi": 0.3206295686465519,
+          "drw_psi": 0.05332583505160775,
+          "vanilla_lambda": 0.1435263499786747,
+          "drw_lambda": 0.01571392772633902,
+          "van_psi_rel_dev": -0.009432363240555186,
+          "drw_psi_rel_dev": 0.0316195584437966,
+          "score_psi_l1": 0.04105192168435179,
+          "score_psi_linf": 0.0316195584437966,
+          "score_all_l1": 0.05005962614181503
+        },
+        {
+          "seed": 314167,
+          "vanilla_psi": 0.3386584258574528,
+          "drw_psi": 0.05799331198543703,
+          "vanilla_lambda": 0.14304058705729522,
+          "drw_lambda": 0.01562750865193159,
+          "van_psi_rel_dev": 0.046266811842583744,
+          "drw_psi_rel_dev": 0.12191463753376564,
+          "score_psi_l1": 0.16818144937634938,
+          "score_psi_linf": 0.12191463753376564,
+          "score_all_l1": 0.17612158462413163
+        },
+        {
+          "seed": 314168,
+          "vanilla_psi": 0.3272646042215586,
+          "drw_psi": 0.04767895357072577,
+          "vanilla_lambda": 0.14197221219229128,
+          "drw_lambda": 0.015874316218669658,
+          "van_psi_rel_dev": 0.01106621877448788,
+          "drw_psi_rel_dev": -0.07762267609888196,
+          "score_psi_l1": 0.08868889487336984,
+          "score_psi_linf": 0.07762267609888196,
+          "score_all_l1": 0.10397893914789746
+        },
+        {
+          "seed": 314169,
+          "vanilla_psi": 0.3253057612291364,
+          "drw_psi": 0.04920832295014075,
+          "vanilla_lambda": 0.14379418362946325,
+          "drw_lambda": 0.0156833730132181,
+          "van_psi_rel_dev": 0.005014479747494249,
+          "drw_psi_rel_dev": -0.048036128370887665,
+          "score_psi_l1": 0.053050608118381914,
+          "score_psi_linf": 0.048036128370887665,
+          "score_all_l1": 0.06271959299781193
+        },
+        {
+          "seed": 314170,
+          "vanilla_psi": 0.3653559045690699,
+          "drw_psi": 0.05090496802687042,
+          "vanilla_lambda": 0.14076905385647184,
+          "drw_lambda": 0.015479501407100218,
+          "van_psi_rel_dev": 0.12874722220035295,
+          "drw_psi_rel_dev": -0.015213534159323916,
+          "score_psi_l1": 0.14396075635967687,
+          "score_psi_linf": 0.12874722220035295,
+          "score_all_l1": 0.1692487617626789
+        },
+        {
+          "seed": 314171,
+          "vanilla_psi": 0.3046113148369373,
+          "drw_psi": 0.048719085749646396,
+          "vanilla_lambda": 0.14336387735392206,
+          "drw_lambda": 0.01593111569109941,
+          "van_psi_rel_dev": -0.058919888324974856,
+          "drw_psi_rel_dev": -0.05750070898664017,
+          "score_psi_l1": 0.11642059731161503,
+          "score_psi_linf": 0.058919888324974856,
+          "score_all_l1": 0.13813113916471909
+        },
+        {
+          "seed": 314172,
+          "vanilla_psi": 0.31145578005675295,
+          "drw_psi": 0.053538938143215725,
+          "vanilla_lambda": 0.14363066232780536,
+          "drw_lambda": 0.01574933771707702,
+          "van_psi_rel_dev": -0.03777428479784395,
+          "drw_psi_rel_dev": 0.03574216275097464,
+          "score_psi_l1": 0.07351644754881859,
+          "score_psi_linf": 0.03777428479784395,
+          "score_all_l1": 0.08551331169348075
+        },
+        {
+          "seed": 314173,
+          "vanilla_psi": 0.29566195276959756,
+          "drw_psi": 0.05844577464086244,
+          "vanilla_lambda": 0.14283617397636902,
+          "drw_lambda": 0.015623986901352764,
+          "van_psi_rel_dev": -0.08656845633125787,
+          "drw_psi_rel_dev": 0.1306677930042901,
+          "score_psi_l1": 0.21723624933554797,
+          "score_psi_linf": 0.1306677930042901,
+          "score_all_l1": 0.22396606172417366
+        },
+        {
+          "seed": 314174,
+          "vanilla_psi": 0.2983781707834642,
+          "drw_psi": 0.046014496813876926,
+          "vanilla_lambda": 0.14220908622084888,
+          "drw_lambda": 0.015604450806609028,
+          "van_psi_rel_dev": -0.07817684831370375,
+          "drw_psi_rel_dev": -0.10982256838162696,
+          "score_psi_l1": 0.1879994166953307,
+          "score_psi_linf": 0.10982256838162696,
+          "score_all_l1": 0.1952156083402733
+        }
+      ]
+    },
+    "four_lobe_v2b": {
+      "rms_targets": {
+        "vanilla_psi": 0.1333862356139441,
+        "drw_psi": 0.023100278542639668,
+        "vanilla_lambda": 0.14246857586486708,
+        "drw_lambda": 0.015689090469319187
+      },
+      "seed_314159": {
+        "seed": 314159,
+        "vanilla_psi": 0.13193743410276879,
+        "drw_psi": 0.021186662452588684,
+        "vanilla_lambda": 0.1448619885610963,
+        "drw_lambda": 0.01563110842876105,
+        "van_psi_rel_dev": -0.010861701767853726,
+        "drw_psi_rel_dev": -0.08283952448966081,
+        "score_psi_l1": 0.09370122625751454,
+        "score_psi_linf": 0.08283952448966081,
+        "score_all_l1": 0.11419650112033286
+      },
+      "van_psi_rank_of_314159": 8,
+      "drw_psi_rank_of_314159": 3,
+      "best_by_psi_l1": [
+        {
+          "seed": 314164,
+          "vanilla_psi": 0.1357533227028994,
+          "drw_psi": 0.023013143320075518,
+          "vanilla_lambda": 0.1418536673535411,
+          "drw_lambda": 0.015621403701463782,
+          "van_psi_rel_dev": 0.01774611209365151,
+          "drw_psi_rel_dev": -0.003772042073142634,
+          "score_psi_l1": 0.021518154166794146,
+          "score_psi_linf": 0.01774611209365151,
+          "score_all_l1": 0.030148510368469328
+        },
+        {
+          "seed": 314162,
+          "vanilla_psi": 0.13795186253360764,
+          "drw_psi": 0.023241926272074186,
+          "vanilla_lambda": 0.1416066778714431,
+          "drw_lambda": 0.01573115522442434,
+          "van_psi_rel_dev": 0.03422862110658631,
+          "drw_psi_rel_dev": 0.006131862400406085,
+          "score_psi_l1": 0.040360483506992395,
+          "score_psi_linf": 0.03422862110658631,
+          "score_all_l1": 0.04909137139417441
+        },
+        {
+          "seed": 314168,
+          "vanilla_psi": 0.13071636145451773,
+          "drw_psi": 0.022513632127664714,
+          "vanilla_lambda": 0.14197221219229128,
+          "drw_lambda": 0.015874316218669658,
+          "van_psi_rel_dev": -0.020016114459918577,
+          "drw_psi_rel_dev": -0.025395642476435554,
+          "score_psi_l1": 0.04541175693635413,
+          "score_psi_linf": 0.025395642476435554,
+          "score_all_l1": 0.060701801210881756
+        }
+      ],
+      "best_by_psi_linf": [
+        {
+          "seed": 314164,
+          "vanilla_psi": 0.1357533227028994,
+          "drw_psi": 0.023013143320075518,
+          "vanilla_lambda": 0.1418536673535411,
+          "drw_lambda": 0.015621403701463782,
+          "van_psi_rel_dev": 0.01774611209365151,
+          "drw_psi_rel_dev": -0.003772042073142634,
+          "score_psi_l1": 0.021518154166794146,
+          "score_psi_linf": 0.01774611209365151,
+          "score_all_l1": 0.030148510368469328
+        },
+        {
+          "seed": 314168,
+          "vanilla_psi": 0.13071636145451773,
+          "drw_psi": 0.022513632127664714,
+          "vanilla_lambda": 0.14197221219229128,
+          "drw_lambda": 0.015874316218669658,
+          "van_psi_rel_dev": -0.020016114459918577,
+          "drw_psi_rel_dev": -0.025395642476435554,
+          "score_psi_l1": 0.04541175693635413,
+          "score_psi_linf": 0.025395642476435554,
+          "score_all_l1": 0.060701801210881756
+        },
+        {
+          "seed": 314162,
+          "vanilla_psi": 0.13795186253360764,
+          "drw_psi": 0.023241926272074186,
+          "vanilla_lambda": 0.1416066778714431,
+          "drw_lambda": 0.01573115522442434,
+          "van_psi_rel_dev": 0.03422862110658631,
+          "drw_psi_rel_dev": 0.006131862400406085,
+          "score_psi_l1": 0.040360483506992395,
+          "score_psi_linf": 0.03422862110658631,
+          "score_all_l1": 0.04909137139417441
+        }
+      ],
+      "best_by_all_l1": [
+        {
+          "seed": 314164,
+          "vanilla_psi": 0.1357533227028994,
+          "drw_psi": 0.023013143320075518,
+          "vanilla_lambda": 0.1418536673535411,
+          "drw_lambda": 0.015621403701463782,
+          "van_psi_rel_dev": 0.01774611209365151,
+          "drw_psi_rel_dev": -0.003772042073142634,
+          "score_psi_l1": 0.021518154166794146,
+          "score_psi_linf": 0.01774611209365151,
+          "score_all_l1": 0.030148510368469328
+        },
+        {
+          "seed": 314162,
+          "vanilla_psi": 0.13795186253360764,
+          "drw_psi": 0.023241926272074186,
+          "vanilla_lambda": 0.1416066778714431,
+          "drw_lambda": 0.01573115522442434,
+          "van_psi_rel_dev": 0.03422862110658631,
+          "drw_psi_rel_dev": 0.006131862400406085,
+          "score_psi_l1": 0.040360483506992395,
+          "score_psi_linf": 0.03422862110658631,
+          "score_all_l1": 0.04909137139417441
+        },
+        {
+          "seed": 314168,
+          "vanilla_psi": 0.13071636145451773,
+          "drw_psi": 0.022513632127664714,
+          "vanilla_lambda": 0.14197221219229128,
+          "drw_lambda": 0.015874316218669658,
+          "van_psi_rel_dev": -0.020016114459918577,
+          "drw_psi_rel_dev": -0.025395642476435554,
+          "score_psi_l1": 0.04541175693635413,
+          "score_psi_linf": 0.025395642476435554,
+          "score_all_l1": 0.060701801210881756
+        }
+      ],
+      "all_16_seeds": [
+        {
+          "seed": 314159,
+          "vanilla_psi": 0.13193743410276879,
+          "drw_psi": 0.021186662452588684,
+          "vanilla_lambda": 0.1448619885610963,
+          "drw_lambda": 0.01563110842876105,
+          "van_psi_rel_dev": -0.010861701767853726,
+          "drw_psi_rel_dev": -0.08283952448966081,
+          "score_psi_l1": 0.09370122625751454,
+          "score_psi_linf": 0.08283952448966081,
+          "score_all_l1": 0.11419650112033286
+        },
+        {
+          "seed": 314160,
+          "vanilla_psi": 0.1482986108620216,
+          "drw_psi": 0.026256541794513033,
+          "vanilla_lambda": 0.14069201062221612,
+          "drw_lambda": 0.01564056234394171,
+          "van_psi_rel_dev": 0.11179845641073438,
+          "drw_psi_rel_dev": 0.13663312526935,
+          "score_psi_l1": 0.2484315816800844,
+          "score_psi_linf": 0.13663312526935,
+          "score_all_l1": 0.2639945687748869
+        },
+        {
+          "seed": 314161,
+          "vanilla_psi": 0.13019844683687146,
+          "drw_psi": 0.02429222596929834,
+          "vanilla_lambda": 0.1412358271369217,
+          "drw_lambda": 0.015427904510195198,
+          "van_psi_rel_dev": -0.023898933517390586,
+          "drw_psi_rel_dev": 0.051598833514432174,
+          "score_psi_l1": 0.07549776703182276,
+          "score_psi_linf": 0.051598833514432174,
+          "score_all_l1": 0.10079815976751816
+        },
+        {
+          "seed": 314162,
+          "vanilla_psi": 0.13795186253360764,
+          "drw_psi": 0.023241926272074186,
+          "vanilla_lambda": 0.1416066778714431,
+          "drw_lambda": 0.01573115522442434,
+          "van_psi_rel_dev": 0.03422862110658631,
+          "drw_psi_rel_dev": 0.006131862400406085,
+          "score_psi_l1": 0.040360483506992395,
+          "score_psi_linf": 0.03422862110658631,
+          "score_all_l1": 0.04909137139417441
+        },
+        {
+          "seed": 314163,
+          "vanilla_psi": 0.12146078521074942,
+          "drw_psi": 0.02303652494404046,
+          "vanilla_lambda": 0.1403340633190626,
+          "drw_lambda": 0.01591045091857472,
+          "van_psi_rel_dev": -0.089405404900324,
+          "drw_psi_rel_dev": -0.00275986276449125,
+          "score_psi_l1": 0.09216526766481525,
+          "score_psi_linf": 0.089405404900324,
+          "score_all_l1": 0.12125680277675555
+        },
+        {
+          "seed": 314164,
+          "vanilla_psi": 0.1357533227028994,
+          "drw_psi": 0.023013143320075518,
+          "vanilla_lambda": 0.1418536673535411,
+          "drw_lambda": 0.015621403701463782,
+          "van_psi_rel_dev": 0.01774611209365151,
+          "drw_psi_rel_dev": -0.003772042073142634,
+          "score_psi_l1": 0.021518154166794146,
+          "score_psi_linf": 0.01774611209365151,
+          "score_all_l1": 0.030148510368469328
+        },
+        {
+          "seed": 314165,
+          "vanilla_psi": 0.13692230694694071,
+          "drw_psi": 0.024851514760778817,
+          "vanilla_lambda": 0.14367870763568924,
+          "drw_lambda": 0.01576605447503108,
+          "van_psi_rel_dev": 0.026510016694908156,
+          "drw_psi_rel_dev": 0.07581017756589503,
+          "score_psi_l1": 0.10232019426080319,
+          "score_psi_linf": 0.07581017756589503,
+          "score_all_l1": 0.11571979487120299
+        },
+        {
+          "seed": 314166,
+          "vanilla_psi": 0.1364433634959046,
+          "drw_psi": 0.021922456385461066,
+          "vanilla_lambda": 0.1435263499786747,
+          "drw_lambda": 0.01571392772633902,
+          "van_psi_rel_dev": 0.02291936546442952,
+          "drw_psi_rel_dev": -0.050987357360410934,
+          "score_psi_l1": 0.07390672282484045,
+          "score_psi_linf": 0.050987357360410934,
+          "score_all_l1": 0.0829144272823037
+        },
+        {
+          "seed": 314167,
+          "vanilla_psi": 0.1294523110967052,
+          "drw_psi": 0.021555481490047566,
+          "vanilla_lambda": 0.14304058705729522,
+          "drw_lambda": 0.01562750865193159,
+          "van_psi_rel_dev": -0.029492732133357014,
+          "drw_psi_rel_dev": -0.06687352491185927,
+          "score_psi_l1": 0.09636625704521629,
+          "score_psi_linf": 0.06687352491185927,
+          "score_all_l1": 0.10430639229299854
+        },
+        {
+          "seed": 314168,
+          "vanilla_psi": 0.13071636145451773,
+          "drw_psi": 0.022513632127664714,
+          "vanilla_lambda": 0.14197221219229128,
+          "drw_lambda": 0.015874316218669658,
+          "van_psi_rel_dev": -0.020016114459918577,
+          "drw_psi_rel_dev": -0.025395642476435554,
+          "score_psi_l1": 0.04541175693635413,
+          "score_psi_linf": 0.025395642476435554,
+          "score_all_l1": 0.060701801210881756
+        },
+        {
+          "seed": 314169,
+          "vanilla_psi": 0.13972894667698704,
+          "drw_psi": 0.022943648376727487,
+          "vanilla_lambda": 0.14379418362946325,
+          "drw_lambda": 0.0156833730132181,
+          "van_psi_rel_dev": 0.04755146611529293,
+          "drw_psi_rel_dev": -0.006780444903426774,
+          "score_psi_l1": 0.0543319110187197,
+          "score_psi_linf": 0.04755146611529293,
+          "score_all_l1": 0.06400089589814972
+        },
+        {
+          "seed": 314170,
+          "vanilla_psi": 0.12392693692866451,
+          "drw_psi": 0.02135040572901894,
+          "vanilla_lambda": 0.14076905385647184,
+          "drw_lambda": 0.015479501407100218,
+          "van_psi_rel_dev": -0.07091660276445144,
+          "drw_psi_rel_dev": -0.07575115643695485,
+          "score_psi_l1": 0.1466677592014063,
+          "score_psi_linf": 0.07575115643695485,
+          "score_all_l1": 0.1719557646044083
+        },
+        {
+          "seed": 314171,
+          "vanilla_psi": 0.12048181548988614,
+          "drw_psi": 0.01904342233888562,
+          "vanilla_lambda": 0.14336387735392206,
+          "drw_lambda": 0.01593111569109941,
+          "van_psi_rel_dev": -0.09674476578982905,
+          "drw_psi_rel_dev": -0.1756193630421251,
+          "score_psi_l1": 0.27236412883195416,
+          "score_psi_linf": 0.1756193630421251,
+          "score_all_l1": 0.2940746706850582
+        },
+        {
+          "seed": 314172,
+          "vanilla_psi": 0.14336420891787455,
+          "drw_psi": 0.024446852264732657,
+          "vanilla_lambda": 0.14363066232780536,
+          "drw_lambda": 0.01574933771707702,
+          "van_psi_rel_dev": 0.07480511956877911,
+          "drw_psi_rel_dev": 0.05829253182412564,
+          "score_psi_l1": 0.13309765139290475,
+          "score_psi_linf": 0.07480511956877911,
+          "score_all_l1": 0.14509451553756691
+        },
+        {
+          "seed": 314173,
+          "vanilla_psi": 0.12754203150336976,
+          "drw_psi": 0.027636866619483585,
+          "vanilla_lambda": 0.14283617397636902,
+          "drw_lambda": 0.015623986901352764,
+          "van_psi_rel_dev": -0.04381414681713525,
+          "drw_psi_rel_dev": 0.19638672618038155,
+          "score_psi_l1": 0.2402008729975168,
+          "score_psi_linf": 0.19638672618038155,
+          "score_all_l1": 0.2469306853861425
+        },
+        {
+          "seed": 314174,
+          "vanilla_psi": 0.1366705027959093,
+          "drw_psi": 0.02081003567508028,
+          "vanilla_lambda": 0.14220908622084888,
+          "drw_lambda": 0.015604450806609028,
+          "van_psi_rel_dev": 0.024622234572019508,
+          "drw_psi_rel_dev": -0.09914351739663829,
+          "score_psi_l1": 0.1237657519686578,
+          "score_psi_linf": 0.09914351739663829,
+          "score_all_l1": 0.13098194361360038
+        }
+      ]
+    }
+  }
+}

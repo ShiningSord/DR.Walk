@@ -1,0 +1,3613 @@
+{
+  "experiment": "Blind 2D non-convex moving Robin cavity",
+  "all_checks_pass": true,
+  "checks": {
+    "frozen_before_after_identical": true,
+    "all_angle_geometry_bounds": true,
+    "curvature_sign_change": true,
+    "exact_comsol_protocol": true,
+    "shape_direction_rank_13": true,
+    "central_differences_recomputed": true,
+    "mesh_and_stencil_errors_recomputed": true,
+    "zero_walk_replay": true,
+    "exact_frozen_parameters": true,
+    "cpp_one_line_only": true,
+    "kernel_and_radius": true,
+    "zero_unsafe_excess": true,
+    "all_conditioned_inferences_replayed": true,
+    "paired_statistics_and_intervals_verified": true,
+    "walk_count": true,
+    "walk_diagnostics_clean": true
+  },
+  "verification_scope": "The checks cover sampling protocol, frozen input integrity, numerical consistency, kernel and safety assertions. The separate parent metadata observation is recorded under isolation. All measured errors are reported without any performance-based selection.",
+  "units": "Relative L2 quantities are fractions. psi and inner traces use analytic arc length. The Cartesian interior grid uses uniform cell area, and outer angles use uniform arc length. Times are seconds.",
+  "frozen": {
+    "before": {
+      "checked_utc": "2026-12-16T11:02:39.736253+00:00",
+      "manifest_entries": 7,
+      "files": {
+        "params.json": {
+          "expected": "f9fc31f740cb4907643d7711e27929342a38951575dad212d3e9f097a951340a",
+          "actual": "f9fc31f740cb4907643d7711e27929342a38951575dad212d3e9f097a951340a",
+          "verified": true,
+          "mtime_ns": 1797337914184623391
+        },
+        "ComsolExp1.java": {
+          "expected": "47c21f109ddcb493d0901fd07106f7e66217df5447031a79c08342746bae8aae",
+          "actual": "47c21f109ddcb493d0901fd07106f7e66217df5447031a79c08342746bae8aae",
+          "verified": true,
+          "mtime_ns": 1797338049240979555
+        },
+        "results/gt.npz": {
+          "expected": "b615fb776aaf6afc91e437e373b5570e48225089c57cd52e5a2dccf925be2b83",
+          "actual": "b615fb776aaf6afc91e437e373b5570e48225089c57cd52e5a2dccf925be2b83",
+          "verified": true,
+          "mtime_ns": 1797338096230954064
+        },
+        "results/coarse.npz": {
+          "expected": "e0319844fb4802495f4f6b50d51b10d7a9d32a232af0b12accd9db039931c9a2",
+          "actual": "e0319844fb4802495f4f6b50d51b10d7a9d32a232af0b12accd9db039931c9a2",
+          "verified": true,
+          "mtime_ns": 1797338096213768316
+        },
+        "results/comsol.json": {
+          "expected": "75cedd72bb2633c4d667de1383da4d3f75a98c66dba3e9d80bd3a09684ab4c3f",
+          "actual": "75cedd72bb2633c4d667de1383da4d3f75a98c66dba3e9d80bd3a09684ab4c3f",
+          "verified": true,
+          "mtime_ns": 1797338096241886729
+        },
+        "wost2d_robin.cpp": {
+          "expected": "ea25fda44685df006acd2604e15dcc9c4b4b5cc29c873209969714aecee303bf",
+          "actual": "ea25fda44685df006acd2604e15dcc9c4b4b5cc29c873209969714aecee303bf",
+          "verified": true,
+          "mtime_ns": 1797338726771390868
+        },
+        "build/wost2d.dylib": {
+          "expected": "671dfcc8a68193e1c9404183ad2a3656f787c0aef00b83a5400c9fa26c3567bc",
+          "actual": "671dfcc8a68193e1c9404183ad2a3656f787c0aef00b83a5400c9fa26c3567bc",
+          "verified": true,
+          "mtime_ns": 1797338727249919639
+        },
+        "results/prior.pt": {
+          "expected": "83e54e37b62a7e99107c4326afe3c7d50816537ece29cf85216fe8a1442a103d",
+          "actual": "83e54e37b62a7e99107c4326afe3c7d50816537ece29cf85216fe8a1442a103d",
+          "verified": true,
+          "mtime_ns": 1797340628303460823
+        },
+        "results/filter.json": {
+          "expected": "06d59b48163382e8d0c0fa9e60044106652289cfe69fdb5c8123d3bd091c5ef5",
+          "actual": "06d59b48163382e8d0c0fa9e60044106652289cfe69fdb5c8123d3bd091c5ef5",
+          "verified": true,
+          "mtime_ns": 1797340629625320106
+        }
+      },
+      "train_model_sha256": "83e54e37b62a7e99107c4326afe3c7d50816537ece29cf85216fe8a1442a103d",
+      "gamma": 16.0,
+      "all_verified": true,
+      "additional_source_sha256": {
+        "problem.py": "1b75b88ef609899ad9cb660d78acc96c57831f5dc40a049e5bbb7599a1057c56",
+        "run_comsol.py": "aa1d7ed9b2f4cbb26d76ce76f4336cd74c79cfc72e670d8002a9c01edd6d9bde",
+        "prior.py": "63974ccf02616e4f61f368252a44ceed2b40422872f5e15eb6853b8449dbfa32",
+        "benchmark.py": "02419f4d5bba54c2ec35e99a37716dea07dc1160140e7f749a22d7bfb83b2a6c",
+        "experiment.py": "3ddf62eeb5b6c3e2fa0575d14142c808c07195f47710b942895cf5023636a27d",
+        "walks.py": "11079e4be38736ea6254b8012e9e97f262a9ebbec219bb4c3cec555e653855cf",
+        "train.py": "4ca402f6883e2ce7aba650c1ffd7fb1eb2bfc6c6d06f7a1c71711204c4df0083",
+        "data2d.py": "29bb26994837caea9dd4db6f78a24a079a970b0e48ba2a3a3fd907924525e249",
+        "spline.py": "d89340bb3d4102c260c5e2dbd5266d400811adf9b819156727521415cbcd7ca6",
+        "verify.py": "21c76e1891b6f2aa76eb96f5d696f198b583cdb6383a844912711bc4012957ff",
+        "results/train.json": "5b67de7684300d8285b100fe24ffbaa2964395be7816c7cf51fe565c22e69610",
+        "frozen.sha256": "54b039a8646cea76f234b33d85ecb914443c7e5cb1f48a23792cc7515372d84f"
+      }
+    },
+    "after": {
+      "checked_utc": "2026-12-16T11:09:05.952989+00:00",
+      "manifest_entries": 7,
+      "files": {
+        "params.json": {
+          "expected": "f9fc31f740cb4907643d7711e27929342a38951575dad212d3e9f097a951340a",
+          "actual": "f9fc31f740cb4907643d7711e27929342a38951575dad212d3e9f097a951340a",
+          "verified": true,
+          "mtime_ns": 1797337914184623391
+        },
+        "ComsolExp1.java": {
+          "expected": "47c21f109ddcb493d0901fd07106f7e66217df5447031a79c08342746bae8aae",
+          "actual": "47c21f109ddcb493d0901fd07106f7e66217df5447031a79c08342746bae8aae",
+          "verified": true,
+          "mtime_ns": 1797338049240979555
+        },
+        "results/gt.npz": {
+          "expected": "b615fb776aaf6afc91e437e373b5570e48225089c57cd52e5a2dccf925be2b83",
+          "actual": "b615fb776aaf6afc91e437e373b5570e48225089c57cd52e5a2dccf925be2b83",
+          "verified": true,
+          "mtime_ns": 1797338096230954064
+        },
+        "results/coarse.npz": {
+          "expected": "e0319844fb4802495f4f6b50d51b10d7a9d32a232af0b12accd9db039931c9a2",
+          "actual": "e0319844fb4802495f4f6b50d51b10d7a9d32a232af0b12accd9db039931c9a2",
+          "verified": true,
+          "mtime_ns": 1797338096213768316
+        },
+        "results/comsol.json": {
+          "expected": "75cedd72bb2633c4d667de1383da4d3f75a98c66dba3e9d80bd3a09684ab4c3f",
+          "actual": "75cedd72bb2633c4d667de1383da4d3f75a98c66dba3e9d80bd3a09684ab4c3f",
+          "verified": true,
+          "mtime_ns": 1797338096241886729
+        },
+        "wost2d_robin.cpp": {
+          "expected": "ea25fda44685df006acd2604e15dcc9c4b4b5cc29c873209969714aecee303bf",
+          "actual": "ea25fda44685df006acd2604e15dcc9c4b4b5cc29c873209969714aecee303bf",
+          "verified": true,
+          "mtime_ns": 1797338726771390868
+        },
+        "build/wost2d.dylib": {
+          "expected": "671dfcc8a68193e1c9404183ad2a3656f787c0aef00b83a5400c9fa26c3567bc",
+          "actual": "671dfcc8a68193e1c9404183ad2a3656f787c0aef00b83a5400c9fa26c3567bc",
+          "verified": true,
+          "mtime_ns": 1797338727249919639
+        },
+        "results/prior.pt": {
+          "expected": "83e54e37b62a7e99107c4326afe3c7d50816537ece29cf85216fe8a1442a103d",
+          "actual": "83e54e37b62a7e99107c4326afe3c7d50816537ece29cf85216fe8a1442a103d",
+          "verified": true,
+          "mtime_ns": 1797340628303460823
+        },
+        "results/filter.json": {
+          "expected": "06d59b48163382e8d0c0fa9e60044106652289cfe69fdb5c8123d3bd091c5ef5",
+          "actual": "06d59b48163382e8d0c0fa9e60044106652289cfe69fdb5c8123d3bd091c5ef5",
+          "verified": true,
+          "mtime_ns": 1797340629625320106
+        }
+      },
+      "train_model_sha256": "83e54e37b62a7e99107c4326afe3c7d50816537ece29cf85216fe8a1442a103d",
+      "gamma": 16.0,
+      "all_verified": true,
+      "additional_source_sha256": {
+        "problem.py": "1b75b88ef609899ad9cb660d78acc96c57831f5dc40a049e5bbb7599a1057c56",
+        "run_comsol.py": "aa1d7ed9b2f4cbb26d76ce76f4336cd74c79cfc72e670d8002a9c01edd6d9bde",
+        "prior.py": "63974ccf02616e4f61f368252a44ceed2b40422872f5e15eb6853b8449dbfa32",
+        "benchmark.py": "02419f4d5bba54c2ec35e99a37716dea07dc1160140e7f749a22d7bfb83b2a6c",
+        "experiment.py": "3ddf62eeb5b6c3e2fa0575d14142c808c07195f47710b942895cf5023636a27d",
+        "walks.py": "11079e4be38736ea6254b8012e9e97f262a9ebbec219bb4c3cec555e653855cf",
+        "train.py": "4ca402f6883e2ce7aba650c1ffd7fb1eb2bfc6c6d06f7a1c71711204c4df0083",
+        "data2d.py": "29bb26994837caea9dd4db6f78a24a079a970b0e48ba2a3a3fd907924525e249",
+        "spline.py": "d89340bb3d4102c260c5e2dbd5266d400811adf9b819156727521415cbcd7ca6",
+        "verify.py": "21c76e1891b6f2aa76eb96f5d696f198b583cdb6383a844912711bc4012957ff",
+        "results/train.json": "5b67de7684300d8285b100fe24ffbaa2964395be7816c7cf51fe565c22e69610",
+        "frozen.sha256": "54b039a8646cea76f234b33d85ecb914443c7e5cb1f48a23792cc7515372d84f"
+      }
+    },
+    "unchanged": true
+  },
+  "problem": {
+    "h": 1.5,
+    "ur": 0.0,
+    "g": [
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "tgt": [
+      0,
+      0,
+      0,
+      0,
+      -2,
+      0,
+      0
+    ],
+    "g_expression": "4*cos(2*theta)",
+    "target_expression": "-2*sin(2*theta)",
+    "h_out": 2,
+    "sigma": 4,
+    "k": 1,
+    "source": "2+1.5*cos(pi*x)*sin(pi*y)",
+    "domain": "r(theta)<rho<1",
+    "r": "0.44*(1+0.16*cos(4*theta-0.5)+0.11*sin(3*theta+0.3))",
+    "normal": "conductor outward, into cavity",
+    "basis": [
+      "1",
+      "cos(theta)",
+      "sin(theta)",
+      "cos(2*theta)",
+      "sin(2*theta)",
+      "cos(3*theta)",
+      "sin(3*theta)"
+    ],
+    "objective": "0.5 * integral over rho=1 of (u + 2*sin(2*theta))^2 ds",
+    "equation": "-div(k grad u) + sigma*u = f",
+    "inner": "dn u + 1.5*u = 0",
+    "outer": "dn u + 2*u = 4*cos(2*theta)",
+    "adjoint": "-Delta lambda + 4*lambda = 0, same inner Robin, outer Robin load u + 2*sin(2*theta).",
+    "density": "psi = lambda*(f - 4*u + (H - 1.5)*1.5*(0-u)) - u_s*lambda_s"
+  },
+  "geometry": {
+    "radius": "0.44*(1+0.16*cos(4*theta-0.5)+0.11*sin(3*theta+0.3))",
+    "angles": 2048,
+    "r_min": 0.32141265772683836,
+    "r_max": 0.5509736037366104,
+    "r_min_squared": 0.10330609654702974,
+    "all_angle_bounds": [
+      0.3212,
+      0.5588
+    ],
+    "all_angle_r_squared_lower_bound": 0.10316943999999999,
+    "absolute_x_max": 0.5369451838233736,
+    "absolute_y_max": 0.5501627693317808,
+    "inside_B1": true,
+    "inside_COMSOL_box": true,
+    "r_min_squared_exceeds_0_065": true,
+    "nonconvex": true,
+    "H_min": -6.68914948269955,
+    "H_max": 11.986473836025526,
+    "H_sign_changes": 8,
+    "integrated_signed_curvature": -6.2831853071795845,
+    "curvature_convention": "Outward normal of the PDE domain points into the cavity. H=-(r^2+2 dr^2-r ddr)/(r^2+dr^2)^(3/2).",
+    "area": 2.521915513288505,
+    "cavity_area": 0.6196771403012884,
+    "inner_perimeter": 3.0902145156586984,
+    "outer_perimeter": 6.283185307179586,
+    "area_formula": "Domain area = pi - pi*0.44^2*(1+(0.16^2+0.11^2)/2).",
+    "perimeter_rule": "Periodic trapezoid of analytic sqrt(r^2 + dr^2) at 2048 angles.",
+    "perimeter_8192_abs_difference": 0.0,
+    "min_interior_grid_radial_clearance": 3.807266120853248e-05,
+    "max_normal_velocity_identity_error": 3.3306690738754696e-16
+  },
+  "comsol": {
+    "version": "COMSOL Multiphysics 6.2 (\u5f00\u53d1\u7248\u672c: 290)",
+    "order": 4,
+    "geometry_order": "quartic",
+    "curve_rtol": 1e-10,
+    "base": {
+      "0.05": {
+        "triangles": 4904.0,
+        "dof": 82220.0,
+        "J": 7.561843742991122,
+        "perimeter_out": 6.283185307180886,
+        "perimeter_in": 3.0902145163805175,
+        "area": 2.5219155131818014,
+        "flux": -1.7535972673954348e-12,
+        "energy": -9.553469126899472e-13,
+        "seconds": 1.28345375,
+        "adj_flux": -6.111777750561487e-14,
+        "adj_energy": -6.572520305780927e-14,
+        "lambda_l2": 0.332900979438657
+      },
+      "0.025": {
+        "triangles": 13289.0,
+        "dof": 217976.0,
+        "J": 7.561843742945558,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.090214515776147,
+        "area": 2.5219155132766997,
+        "flux": 4.404254738687996e-13,
+        "energy": 8.493206138382448e-15,
+        "seconds": 1.431175708,
+        "adj_flux": -7.18258785781245e-13,
+        "adj_energy": -4.3498538104813633e-13,
+        "lambda_l2": 0.3329009794357734
+      }
+    },
+    "coarse_vs_fine_rel": {
+      "u": 1.939672406571368e-08,
+      "l": 2.8094121712783743e-08,
+      "us": 2.1569300490325097e-06,
+      "ls": 2.220412332470444e-06,
+      "psi": 2.2802529872692386e-06,
+      "outer": 3.963544428782605e-10,
+      "U": 3.525463300399056e-09,
+      "L": 4.182723340710546e-09
+    },
+    "max_abs_forward_flux": 7.026601522852616e-12,
+    "max_abs_forward_energy": 6.9290129189880645e-12,
+    "forward_only_solves": 59,
+    "independent_shape_directions": 13,
+    "shape_velocity": "0.4 times constant, sin/cos m=1..4, or ((1+cos(theta-center))/2)^8 at centers j*pi/6, j=1,4,7,10",
+    "shape_fd": [
+      {
+        "name": "constant",
+        "t": 0.001,
+        "Jplus": 7.561835511929071,
+        "Jminus": 7.561852088932051,
+        "fd": -0.008288501490039124,
+        "adjoint": -0.00828856869680271,
+        "rel_error": 8.108367806917961e-06
+      },
+      {
+        "name": "constant",
+        "t": 0.002,
+        "Jplus": 7.561827396272647,
+        "Jminus": 7.561860549500774,
+        "fd": -0.008288307031811826,
+        "adjoint": -0.00828856869680271,
+        "rel_error": 3.1569381935131304e-05
+      },
+      {
+        "name": "cos1",
+        "t": 0.001,
+        "Jplus": 7.56179449202691,
+        "Jminus": 7.561892968509721,
+        "fd": -0.04923824140545818,
+        "adjoint": -0.049238231787863636,
+        "rel_error": 1.953277808307004e-07
+      },
+      {
+        "name": "cos1",
+        "t": 0.002,
+        "Jplus": 7.561745215713722,
+        "Jminus": 7.561942168760666,
+        "fd": -0.049238261736084254,
+        "adjoint": -0.049238231787863636,
+        "rel_error": 6.082310337162343e-07
+      },
+      {
+        "name": "sin1",
+        "t": 0.001,
+        "Jplus": 7.561834218742502,
+        "Jminus": 7.561853413091648,
+        "fd": -0.009597174573272582,
+        "adjoint": -0.009597183317949563,
+        "rel_error": 9.111711937856512e-07
+      },
+      {
+        "name": "sin1",
+        "t": 0.002,
+        "Jplus": 7.56182484053454,
+        "Jminus": 7.561863229125254,
+        "fd": -0.009597147678341855,
+        "adjoint": -0.009597183317949563,
+        "rel_error": 3.71354870767955e-06
+      },
+      {
+        "name": "cos2",
+        "t": 0.001,
+        "Jplus": 7.561746460815668,
+        "Jminus": 7.5619411197722215,
+        "fd": -0.09732947827689742,
+        "adjoint": -0.09732944171549829,
+        "rel_error": 3.7564583219652395e-07
+      },
+      {
+        "name": "cos2",
+        "t": 0.002,
+        "Jplus": 7.5616492731561795,
+        "Jminus": 7.562038591516722,
+        "fd": -0.09732959013564191,
+        "adjoint": -0.09732944171549829,
+        "rel_error": 1.5249254593851835e-06
+      },
+      {
+        "name": "sin2",
+        "t": 0.001,
+        "Jplus": 7.561737150493347,
+        "Jminus": 7.561950388620622,
+        "fd": -0.10661906363784723,
+        "adjoint": -0.10661899472941136,
+        "rel_error": 6.463054359959089e-07
+      },
+      {
+        "name": "sin2",
+        "t": 0.002,
+        "Jplus": 7.561630610847693,
+        "Jminus": 7.562057087931141,
+        "fd": -0.10661927086186296,
+        "adjoint": -0.10661899472941136,
+        "rel_error": 2.58989922292496e-06
+      },
+      {
+        "name": "cos3",
+        "t": 0.001,
+        "Jplus": 7.561887355955066,
+        "Jminus": 7.561800237423957,
+        "fd": 0.04355926555454914,
+        "adjoint": 0.04355928696939383,
+        "rel_error": 4.91625234918368e-07
+      },
+      {
+        "name": "cos3",
+        "t": 0.002,
+        "Jplus": 7.56193107633661,
+        "Jminus": 7.561756839501621,
+        "fd": 0.04355920874732355,
+        "adjoint": 0.04355928696939383,
+        "rel_error": 1.7957610356287844e-06
+      },
+      {
+        "name": "sin3",
+        "t": 0.001,
+        "Jplus": 7.561834935080568,
+        "Jminus": 7.5618526040814285,
+        "fd": -0.008834500430321413,
+        "adjoint": -0.008834439219096843,
+        "rel_error": 6.9287051562504565e-06
+      },
+      {
+        "name": "sin3",
+        "t": 0.002,
+        "Jplus": 7.5618261801271265,
+        "Jminus": 7.561861518846861,
+        "fd": -0.008834679933622525,
+        "adjoint": -0.008834439219096843,
+        "rel_error": 2.7247289806652338e-05
+      },
+      {
+        "name": "cos4",
+        "t": 0.001,
+        "Jplus": 7.561803614706851,
+        "Jminus": 7.56188391566148,
+        "fd": -0.04015047731442678,
+        "adjoint": -0.04015044185660692,
+        "rel_error": 8.831240260677765e-07
+      },
+      {
+        "name": "cos4",
+        "t": 0.002,
+        "Jplus": 7.561763530720094,
+        "Jminus": 7.561924133077814,
+        "fd": -0.04015058943007688,
+        "adjoint": -0.04015044185660692,
+        "rel_error": 3.6755129740543457e-06
+      },
+      {
+        "name": "sin4",
+        "t": 0.001,
+        "Jplus": 7.5617352635197985,
+        "Jminus": 7.5619522924643094,
+        "fd": -0.10851447225546096,
+        "adjoint": -0.10851449307728188,
+        "rel_error": 1.9188055281607404e-07
+      },
+      {
+        "name": "sin4",
+        "t": 0.002,
+        "Jplus": 7.5616268543070335,
+        "Jminus": 7.562060911947722,
+        "fd": -0.10851441017201147,
+        "adjoint": -0.10851449307728188,
+        "rel_error": 7.640018218913415e-07
+      },
+      {
+        "name": "bump_1pi_6",
+        "t": 0.001,
+        "Jplus": 7.561785437841593,
+        "Jminus": 7.561901958977642,
+        "fd": -0.058260568024604,
+        "adjoint": -0.058260560840242455,
+        "rel_error": 1.233143217223413e-07
+      },
+      {
+        "name": "bump_1pi_6",
+        "t": 0.002,
+        "Jplus": 7.561727043629699,
+        "Jminus": 7.561960085975821,
+        "fd": -0.058260586530467506,
+        "adjoint": -0.058260560840242455,
+        "rel_error": 4.4095396063711617e-07
+      },
+      {
+        "name": "bump_4pi_6",
+        "t": 0.001,
+        "Jplus": 7.561884308367905,
+        "Jminus": 7.561803293064373,
+        "fd": 0.04050765176577542,
+        "adjoint": 0.04050761995435248,
+        "rel_error": 7.853194775732193e-07
+      },
+      {
+        "name": "bump_4pi_6",
+        "t": 0.002,
+        "Jplus": 7.561924989523084,
+        "Jminus": 7.561762958527233,
+        "fd": 0.04050774896291465,
+        "adjoint": 0.04050761995435248,
+        "rel_error": 3.184797386559199e-06
+      },
+      {
+        "name": "bump_7pi_6",
+        "t": 0.001,
+        "Jplus": 7.561821600525213,
+        "Jminus": 7.5618658342052,
+        "fd": -0.022116839993646664,
+        "adjoint": -0.022116831598277313,
+        "rel_error": 3.7959186485615566e-07
+      },
+      {
+        "name": "bump_7pi_6",
+        "t": 0.002,
+        "Jplus": 7.561799406876768,
+        "Jminus": 7.561887874367387,
+        "fd": -0.022116872654631692,
+        "adjoint": -0.022116831598277313,
+        "rel_error": 1.8563397834041579e-06
+      },
+      {
+        "name": "bump_10pi_6",
+        "t": 0.001,
+        "Jplus": 7.561860719680934,
+        "Jminus": 7.561826813762846,
+        "fd": 0.016952959043692317,
+        "adjoint": 0.01695293760546358,
+        "rel_error": 1.2645730926577462e-06
+      },
+      {
+        "name": "bump_10pi_6",
+        "t": 0.002,
+        "Jplus": 7.561877744096536,
+        "Jminus": 7.561809932007328,
+        "fd": 0.016953022301979814,
+        "adjoint": 0.01695293760546358,
+        "rel_error": 4.995978762239479e-06
+      }
+    ],
+    "max_shape_rel": {
+      "0.001": 8.108367806917961e-06,
+      "0.002": 3.1569381935131304e-05
+    },
+    "source_fd": [
+      {
+        "name": "1",
+        "t": 0.001,
+        "Jplus": 7.561930525537044,
+        "Jminus": 7.561757003571741,
+        "fd": 0.08676098265159027,
+        "adjoint": 0.08676098265004588,
+        "rel_error": 1.780050858139762e-11
+      },
+      {
+        "name": "x",
+        "t": 0.001,
+        "Jplus": 7.561839618101407,
+        "Jminus": 7.561847877743685,
+        "fd": -0.004129821138842971,
+        "adjoint": -0.004129821880715576,
+        "rel_error": 1.796379181578713e-07
+      },
+      {
+        "name": "y",
+        "t": 0.001,
+        "Jplus": 7.561845965038041,
+        "Jminus": 7.561841530807696,
+        "fd": 0.0022171151727867766,
+        "adjoint": 0.002217114446407209,
+        "rel_error": 3.276238485492262e-07
+      }
+    ],
+    "max_source_rel": 3.276238485492262e-07,
+    "tangent_truncation": {
+      "2": {
+        "delta_theta": 0.006135923151542565,
+        "du": 0.0001325321370143442,
+        "dlambda": 0.00011977446973010257,
+        "psi": 0.00015745515572291352
+      },
+      "4": {
+        "delta_theta": 0.01227184630308513,
+        "du": 0.000530043853786684,
+        "dlambda": 0.00047903232102565306,
+        "psi": 0.0006296569191405257
+      },
+      "6": {
+        "delta_theta": 0.018407769454627694,
+        "du": 0.0011921403138435782,
+        "dlambda": 0.0010774049068956635,
+        "psi": 0.0014157834427465502
+      },
+      "8": {
+        "delta_theta": 0.02454369260617026,
+        "du": 0.002118241185676077,
+        "dlambda": 0.0019143488334625812,
+        "psi": 0.0025145524586612715
+      },
+      "10": {
+        "delta_theta": 0.030679615757712823,
+        "du": 0.0033075262574054983,
+        "dlambda": 0.002989084140906866,
+        "psi": 0.0039241897655177245
+      },
+      "12": {
+        "delta_theta": 0.03681553890925539,
+        "du": 0.004758930123025963,
+        "dlambda": 0.004300603618015807,
+        "psi": 0.005642403448917844
+      },
+      "16": {
+        "delta_theta": 0.04908738521234052,
+        "du": 0.008442668886227401,
+        "dlambda": 0.007628876826544824,
+        "psi": 0.009992900405968364
+      }
+    },
+    "omission_rel": 0.6123668667702394,
+    "sign_flip_ds_fraction": 0.22628793611125697,
+    "psi_range": [
+      -0.4906147241682696,
+      0.9904060568982246
+    ],
+    "balance_ratio": 0.49536724937323945,
+    "lambda_range": [
+      -0.43128332677234177,
+      0.5267514062395944
+    ],
+    "grid_points": 10312,
+    "solves": [
+      {
+        "hmax": 0.05,
+        "adjoint": true,
+        "direction": -1,
+        "t": 0.0,
+        "triangles": 4904.0,
+        "dof": 82220.0,
+        "J": 7.561843742991122,
+        "perimeter_out": 6.283185307180886,
+        "perimeter_in": 3.0902145163805175,
+        "area": 2.5219155131818014,
+        "flux": -1.7535972673954348e-12,
+        "energy": -9.553469126899472e-13,
+        "seconds": 1.28345375
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": true,
+        "direction": -1,
+        "t": 0.0,
+        "triangles": 13289.0,
+        "dof": 217976.0,
+        "J": 7.561843742945558,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.090214515776147,
+        "area": 2.5219155132766997,
+        "flux": 4.404254738687996e-13,
+        "energy": 8.493206138382448e-15,
+        "seconds": 1.431175708
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": -1,
+        "t": 0.0,
+        "triangles": 13289.0,
+        "dof": 108988.0,
+        "J": 7.561843742946959,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.090214515776147,
+        "area": 2.5219155132766997,
+        "flux": 7.026601522852616e-12,
+        "energy": 6.792566509261633e-12,
+        "seconds": 0.724173708
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 13,
+        "t": 0.001,
+        "triangles": 13289.0,
+        "dof": 108988.0,
+        "J": 7.561930525537044,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.090214515776147,
+        "area": 2.5219155132766997,
+        "flux": 7.022049608451653e-12,
+        "energy": 6.809830477294554e-12,
+        "seconds": 0.619835625
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 13,
+        "t": -0.001,
+        "triangles": 13289.0,
+        "dof": 108988.0,
+        "J": 7.561757003571741,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.090214515776147,
+        "area": 2.5219155132766997,
+        "flux": 7.025935389037841e-12,
+        "energy": 6.734113267015118e-12,
+        "seconds": 0.610923666
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 14,
+        "t": 0.001,
+        "triangles": 13289.0,
+        "dof": 108988.0,
+        "J": 7.561839618101407,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.090214515776147,
+        "area": 2.5219155132766997,
+        "flux": 6.998179813422212e-12,
+        "energy": 6.83259004929937e-12,
+        "seconds": 0.602321917
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 14,
+        "t": -0.001,
+        "triangles": 13289.0,
+        "dof": 108988.0,
+        "J": 7.561847877743685,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.090214515776147,
+        "area": 2.5219155132766997,
+        "flux": -5.007105841059456e-14,
+        "energy": -3.448907825998049e-13,
+        "seconds": 0.619964084
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 15,
+        "t": 0.001,
+        "triangles": 13289.0,
+        "dof": 108988.0,
+        "J": 7.561845965038041,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.090214515776147,
+        "area": 2.5219155132766997,
+        "flux": 7.019163028587627e-12,
+        "energy": 6.868672297599687e-12,
+        "seconds": 0.605442792
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 15,
+        "t": -0.001,
+        "triangles": 13289.0,
+        "dof": 108988.0,
+        "J": 7.561841530807696,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.090214515776147,
+        "area": 2.5219155132766997,
+        "flux": -6.972200594645983e-14,
+        "energy": -3.2429614549300823e-13,
+        "seconds": 0.610966333
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 0,
+        "t": 0.002,
+        "triangles": 13189.0,
+        "dof": 108188.0,
+        "J": 7.561827396272647,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.0947450655686426,
+        "area": 2.519701821428286,
+        "flux": 6.846856415165803e-12,
+        "energy": 6.838030142120033e-12,
+        "seconds": 0.80794575
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 0,
+        "t": -0.002,
+        "triangles": 13272.0,
+        "dof": 108858.0,
+        "J": 7.561860549500774,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.085685380676189,
+        "area": 2.5241251838850953,
+        "flux": 3.411715354673106e-13,
+        "energy": -1.5537571229629066e-13,
+        "seconds": 0.803592542
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 0,
+        "t": 0.001,
+        "triangles": 13205.0,
+        "dof": 108316.0,
+        "J": 7.561835511929071,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.0924796141929622,
+        "area": 2.5208091700072512,
+        "flux": 4.835021272242557e-13,
+        "energy": 1.3933298959045715e-14,
+        "seconds": 0.850813583
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 0,
+        "t": -0.001,
+        "triangles": 13257.0,
+        "dof": 108732.0,
+        "J": 7.561852088932051,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.087949771029171,
+        "area": 2.523020851236497,
+        "flux": -9.869882688917642e-14,
+        "energy": -1.7613688285678109e-13,
+        "seconds": 0.812277417
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 1,
+        "t": 0.002,
+        "triangles": 13249.0,
+        "dof": 108668.0,
+        "J": 7.561745215713722,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.090078050654448,
+        "area": 2.521914507964063,
+        "flux": 6.328271240363392e-15,
+        "energy": -2.408628851924277e-13,
+        "seconds": 0.817540709
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 1,
+        "t": -0.002,
+        "triangles": 13276.0,
+        "dof": 108890.0,
+        "J": 7.561942168760666,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.0903551331886012,
+        "area": 2.5219145079704166,
+        "flux": 6.552314246732749e-12,
+        "energy": 6.5085159484112864e-12,
+        "seconds": 0.799931125
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 1,
+        "t": 0.001,
+        "triangles": 13189.0,
+        "dof": 108188.0,
+        "J": 7.56179449202691,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.0901457641119356,
+        "area": 2.5219152619476946,
+        "flux": 2.6423307986078726e-13,
+        "energy": -2.645661467681748e-13,
+        "seconds": 0.876081084
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 1,
+        "t": -0.001,
+        "triangles": 13277.0,
+        "dof": 108892.0,
+        "J": 7.561892968509721,
+        "perimeter_out": 6.2831853071796155,
+        "perimeter_in": 3.0902843055140328,
+        "area": 2.521915261950492,
+        "flux": -3.1386004906153175e-13,
+        "energy": -3.959055305813308e-13,
+        "seconds": 0.907848333
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 2,
+        "t": 0.002,
+        "triangles": 13243.0,
+        "dof": 108620.0,
+        "J": 7.56182484053454,
+        "perimeter_out": 6.2831853071796155,
+        "perimeter_in": 3.090350101179709,
+        "area": 2.5219145079646523,
+        "flux": 6.706413202550721e-12,
+        "energy": 6.55014931183473e-12,
+        "seconds": 0.804246
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 2,
+        "t": -0.002,
+        "triangles": 13235.0,
+        "dof": 108556.0,
+        "J": 7.561863229125254,
+        "perimeter_out": 6.2831853071796155,
+        "perimeter_in": 3.0900831588289583,
+        "area": 2.52191450796957,
+        "flux": 1.7430501486614958e-14,
+        "energy": -5.35682609381638e-14,
+        "seconds": 0.768424833
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 2,
+        "t": 0.001,
+        "triangles": 13245.0,
+        "dof": 108636.0,
+        "J": 7.561834218742502,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.0902817800378637,
+        "area": 2.521915261948082,
+        "flux": 6.31494856406789e-12,
+        "energy": 6.743050562363351e-12,
+        "seconds": 0.777457708
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 2,
+        "t": -0.001,
+        "triangles": 13285.0,
+        "dof": 108956.0,
+        "J": 7.561853413091648,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.0901483086286157,
+        "area": 2.5219152619504963,
+        "flux": -3.3151259515307174e-13,
+        "energy": -3.692046668390958e-13,
+        "seconds": 0.798939334
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 3,
+        "t": 0.002,
+        "triangles": 13255.0,
+        "dof": 108716.0,
+        "J": 7.5616492731561795,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.09024698104041,
+        "area": 2.5219145079657235,
+        "flux": 2.1105339698124226e-13,
+        "energy": -2.5479618415147343e-14,
+        "seconds": 0.806274042
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 3,
+        "t": -0.002,
+        "triangles": 13279.0,
+        "dof": 108908.0,
+        "J": 7.562038591516722,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.090194276718011,
+        "area": 2.5219145079683227,
+        "flux": 6.9081407261251115e-12,
+        "energy": 6.8263172892102375e-12,
+        "seconds": 0.886481583
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 3,
+        "t": 0.001,
+        "triangles": 13295.0,
+        "dof": 109036.0,
+        "J": 7.561746460815668,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.090229220192456,
+        "area": 2.521915261948253,
+        "flux": -3.022027073029676e-13,
+        "energy": -2.8371749394295875e-13,
+        "seconds": 0.810024875
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 3,
+        "t": -0.001,
+        "triangles": 13233.0,
+        "dof": 108540.0,
+        "J": 7.5619411197722215,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.0902028679126685,
+        "area": 2.5219152619501672,
+        "flux": 6.3481442325041826e-12,
+        "energy": 6.632472349110685e-12,
+        "seconds": 0.842770625
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 4,
+        "t": 0.002,
+        "triangles": 13261.0,
+        "dof": 108764.0,
+        "J": 7.561630610847693,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.0901548375291448,
+        "area": 2.521914507970348,
+        "flux": 1.6486811915683575e-13,
+        "energy": -8.848477506262498e-14,
+        "seconds": 0.798789709
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 4,
+        "t": -0.002,
+        "triangles": 13298.0,
+        "dof": 109066.0,
+        "J": 7.562057087931141,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.0902912467557497,
+        "area": 2.5219145079655467,
+        "flux": -1.978417429882029e-13,
+        "energy": -1.056932319443149e-13,
+        "seconds": 0.833976166
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 4,
+        "t": 0.001,
+        "triangles": 13289.0,
+        "dof": 108988.0,
+        "J": 7.561737150493347,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.0901825447478215,
+        "area": 2.521915261951744,
+        "flux": 6.893596804502522e-12,
+        "energy": 6.888378756286784e-12,
+        "seconds": 0.776853792
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 4,
+        "t": -0.001,
+        "triangles": 13304.0,
+        "dof": 109114.0,
+        "J": 7.561950388620622,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.090250749990933,
+        "area": 2.5219152619481897,
+        "flux": 1.9328982858723975e-13,
+        "energy": -5.134781488891349e-14,
+        "seconds": 0.783399875
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 5,
+        "t": 0.002,
+        "triangles": 13278.0,
+        "dof": 108906.0,
+        "J": 7.56193107633661,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.0908125886959894,
+        "area": 2.5218785601559417,
+        "flux": 2.510214258677479e-13,
+        "energy": -7.821521208484228e-14,
+        "seconds": 0.804192791
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 5,
+        "t": -0.002,
+        "triangles": 13281.0,
+        "dof": 108924.0,
+        "J": 7.561756839501621,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.089648776013214,
+        "area": 2.5219504557688626,
+        "flux": 1.6631140908884845e-13,
+        "energy": 1.3261614029147495e-13,
+        "seconds": 0.845920708
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 5,
+        "t": 0.001,
+        "triangles": 13244.0,
+        "dof": 108634.0,
+        "J": 7.561887355955066,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.0905095115604366,
+        "area": 2.521897288046975,
+        "flux": 2.9976021664879227e-13,
+        "energy": 6.572520305780927e-14,
+        "seconds": 0.799869333
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 5,
+        "t": -0.001,
+        "triangles": 13265.0,
+        "dof": 108796.0,
+        "J": 7.561800237423957,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.089927603311841,
+        "area": 2.521933235846746,
+        "flux": -4.425348976155874e-13,
+        "energy": -3.7492231541591536e-13,
+        "seconds": 0.831278958
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 6,
+        "t": 0.002,
+        "triangles": 13245.0,
+        "dof": 108636.0,
+        "J": 7.5618261801271265,
+        "perimeter_out": 6.2831853071796155,
+        "perimeter_in": 3.0921083175790165,
+        "area": 2.521798298481125,
+        "flux": 4.1322500976548326e-13,
+        "energy": 8.670841822322473e-14,
+        "seconds": 0.85307425
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 6,
+        "t": -0.002,
+        "triangles": 13309.0,
+        "dof": 109148.0,
+        "J": 7.561861518846861,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.0883524900419177,
+        "area": 2.522030717454432,
+        "flux": -4.9960036108132044e-15,
+        "energy": -1.4510614931850796e-13,
+        "seconds": 0.819793791
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 6,
+        "t": 0.001,
+        "triangles": 13323.0,
+        "dof": 109260.0,
+        "J": 7.561834935080568,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.0911574470725784,
+        "area": 2.5218571572067896,
+        "flux": 3.3717473257866004e-13,
+        "energy": 7.288614156664153e-14,
+        "seconds": 0.869707542
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 6,
+        "t": -0.001,
+        "triangles": 13275.0,
+        "dof": 108876.0,
+        "J": 7.5618526040814285,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.089279528512595,
+        "area": 2.5219733666936417,
+        "flux": 4.312106227644108e-13,
+        "energy": 1.226796442210798e-13,
+        "seconds": 0.819319666
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 7,
+        "t": 0.002,
+        "triangles": 13327.0,
+        "dof": 109304.0,
+        "J": 7.561763530720094,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.0950263522253225,
+        "area": 2.5217592333413017,
+        "flux": 1.3156142841808105e-13,
+        "energy": -1.5593082380860324e-13,
+        "seconds": 0.809953916
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 7,
+        "t": -0.002,
+        "triangles": 13304.0,
+        "dof": 109102.0,
+        "J": 7.561924133077814,
+        "perimeter_out": 6.2831853071796155,
+        "perimeter_in": 3.0854561448767335,
+        "area": 2.5220697825950062,
+        "flux": -5.472289288377397e-13,
+        "energy": -4.756750549006483e-13,
+        "seconds": 0.791109292
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 7,
+        "t": 0.001,
+        "triangles": 13276.0,
+        "dof": 108890.0,
+        "J": 7.561803614706851,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.0926137686663298,
+        "area": 2.5218376246335983,
+        "flux": -1.0691447727140257e-13,
+        "energy": -3.215760990826766e-13,
+        "seconds": 0.807259125
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 7,
+        "t": -0.001,
+        "triangles": 13249.0,
+        "dof": 108668.0,
+        "J": 7.56188391566148,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.087828629305856,
+        "area": 2.52199289926563,
+        "flux": 4.4297898682543746e-13,
+        "energy": 1.0796918914479647e-13,
+        "seconds": 0.796724958
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 8,
+        "t": 0.002,
+        "triangles": 13208.0,
+        "dof": 108346.0,
+        "J": 7.5616268543070335,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.092858891269246,
+        "area": 2.521829681049448,
+        "flux": -3.922417946000678e-13,
+        "energy": -4.91329199547863e-13,
+        "seconds": 0.8346135
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 8,
+        "t": -0.002,
+        "triangles": 13217.0,
+        "dof": 108412.0,
+        "J": 7.562060911947722,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.087629546126424,
+        "area": 2.5219993348834593,
+        "flux": 6.963651877356369e-12,
+        "energy": 6.7132965853033966e-12,
+        "seconds": 0.842709584
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 8,
+        "t": 0.001,
+        "triangles": 13242.0,
+        "dof": 108618.0,
+        "J": 7.5617352635197985,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.0915292886410026,
+        "area": 2.521872848489681,
+        "flux": 6.561085008627288e-12,
+        "energy": 6.583844580632103e-12,
+        "seconds": 0.788166625
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 8,
+        "t": -0.001,
+        "triangles": 13265.0,
+        "dof": 108796.0,
+        "J": 7.5619522924643094,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.0889145944403755,
+        "area": 2.5219576754062327,
+        "flux": 3.5771385853422544e-13,
+        "energy": -6.733502644351574e-14,
+        "seconds": 0.791324292
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 9,
+        "t": 0.002,
+        "triangles": 13263.0,
+        "dof": 108780.0,
+        "J": 7.561727043629699,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.0913240144877445,
+        "area": 2.5214656416453676,
+        "flux": 6.8471894820731904e-12,
+        "energy": 6.9290129189880645e-12,
+        "seconds": 0.810801541
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 9,
+        "t": -0.002,
+        "triangles": 13241.0,
+        "dof": 108604.0,
+        "J": 7.561960085975821,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.089106881085739,
+        "area": 2.522364822136699,
+        "flux": 5.0737192225369654e-14,
+        "energy": -1.7602586055431857e-13,
+        "seconds": 0.890703667
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 9,
+        "t": 0.001,
+        "triangles": 13233.0,
+        "dof": 108540.0,
+        "J": 7.561785437841593,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.0907690324175903,
+        "area": 2.521690647807449,
+        "flux": -5.24913446042774e-13,
+        "energy": -4.2588155224621005e-13,
+        "seconds": 0.804135875
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 9,
+        "t": -0.001,
+        "triangles": 13251.0,
+        "dof": 108684.0,
+        "J": 7.561901958977642,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.089660465139929,
+        "area": 2.5221402380531206,
+        "flux": 3.5083047578154947e-14,
+        "energy": 8.393286066166183e-14,
+        "seconds": 0.803315834
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 10,
+        "t": 0.002,
+        "triangles": 13303.0,
+        "dof": 109100.0,
+        "J": 7.561924989523084,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.091253124739438,
+        "area": 2.5214763405902088,
+        "flux": 1.667554982986985e-13,
+        "energy": -2.2648549702353193e-14,
+        "seconds": 0.838174667
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 10,
+        "t": -0.002,
+        "triangles": 13215.0,
+        "dof": 108396.0,
+        "J": 7.561762958527233,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.0891781541595673,
+        "area": 2.522354123191107,
+        "flux": 9.992007221626409e-15,
+        "energy": -5.762057497804562e-14,
+        "seconds": 0.807409583
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 10,
+        "t": 0.001,
+        "triangles": 13281.0,
+        "dof": 108924.0,
+        "J": 7.561884308367905,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.090733539718242,
+        "area": 2.521695997279941,
+        "flux": 2.106093077713922e-13,
+        "energy": 4.1522341120980855e-14,
+        "seconds": 0.789830375
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 10,
+        "t": -0.001,
+        "triangles": 13301.0,
+        "dof": 109084.0,
+        "J": 7.561803293064373,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.089696053670533,
+        "area": 2.5221348885803754,
+        "flux": 6.4510619068869346e-12,
+        "energy": 6.605660463065988e-12,
+        "seconds": 0.831554208
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 11,
+        "t": 0.002,
+        "triangles": 13263.0,
+        "dof": 108780.0,
+        "J": 7.561799406876768,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.0908491024271414,
+        "area": 2.5214966232789524,
+        "flux": 8.881784197001252e-15,
+        "energy": -1.3705703238997557e-13,
+        "seconds": 0.793729458
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 11,
+        "t": -0.002,
+        "triangles": 13251.0,
+        "dof": 108684.0,
+        "J": 7.561887874367387,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.08958264857855,
+        "area": 2.5223338405022826,
+        "flux": 6.1814997565079466e-12,
+        "energy": 6.591782675258173e-12,
+        "seconds": 0.801620583
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 11,
+        "t": 0.001,
+        "triangles": 13253.0,
+        "dof": 108700.0,
+        "J": 7.561821600525213,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.0905314694361072,
+        "area": 2.5217061386243973,
+        "flux": 6.800227048131546e-12,
+        "energy": 6.730116464126468e-12,
+        "seconds": 0.901055333
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 11,
+        "t": -0.001,
+        "triangles": 13289.0,
+        "dof": 108988.0,
+        "J": 7.5618658342052,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.089898241979747,
+        "area": 2.5221247472359183,
+        "flux": 3.750333377183779e-13,
+        "energy": 2.3092638912203256e-14,
+        "seconds": 0.828916583
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 12,
+        "t": 0.002,
+        "triangles": 13259.0,
+        "dof": 108748.0,
+        "J": 7.561877744096536,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.09096624633619,
+        "area": 2.521485924329513,
+        "flux": 6.189826429192635e-12,
+        "energy": 6.521838624706788e-12,
+        "seconds": 0.824721083
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 12,
+        "t": -0.002,
+        "triangles": 13247.0,
+        "dof": 108652.0,
+        "J": 7.561809932007328,
+        "perimeter_out": 6.283185307179614,
+        "perimeter_in": 3.089465051409358,
+        "area": 2.522344539451179,
+        "flux": 2.9809488211185453e-13,
+        "energy": 6.061817714453355e-14,
+        "seconds": 0.856547625
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 12,
+        "t": 0.001,
+        "triangles": 13227.0,
+        "dof": 108492.0,
+        "J": 7.561860719680934,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.0905900980088328,
+        "area": 2.521700789149723,
+        "flux": -4.729550084903167e-13,
+        "energy": -3.470002063465927e-13,
+        "seconds": 0.797352
+      },
+      {
+        "hmax": 0.025,
+        "adjoint": false,
+        "direction": 12,
+        "t": -0.001,
+        "triangles": 13287.0,
+        "dof": 108972.0,
+        "J": 7.561826813762846,
+        "perimeter_out": 6.283185307179615,
+        "perimeter_in": 3.0898395000918386,
+        "area": 2.522130096710455,
+        "flux": -4.3076653355456074e-14,
+        "energy": -1.634803403760543e-13,
+        "seconds": 0.825455708
+      }
+    ],
+    "total_solves": 61,
+    "coupled_solves": 2,
+    "forward_only_baseline": 1,
+    "shape_perturbation_solves": 52,
+    "source_perturbation_solves": 6,
+    "max_abs_adjoint_flux": 7.18258785781245e-13,
+    "max_abs_adjoint_energy": 4.3498538104813633e-13,
+    "objective_forward_vs_coupled_abs_difference": 1.4006573678670975e-12,
+    "mesh_errors": {
+      "0.05": {
+        "area": {
+          "analytic": 2.521915513288505,
+          "measured": 2.5219155131818014,
+          "abs_error": 1.067035348967238e-10,
+          "rel_error": 4.231051132937656e-11
+        },
+        "perimeter_in": {
+          "analytic": 3.0902145156586984,
+          "measured": 3.0902145163805175,
+          "abs_error": 7.21819048976613e-10,
+          "rel_error": 2.335821818579325e-10
+        },
+        "perimeter_out": {
+          "analytic": 6.283185307179586,
+          "measured": 6.283185307180886,
+          "abs_error": 1.2994050280212832e-12,
+          "rel_error": 2.0680673328805e-13
+        }
+      },
+      "0.025": {
+        "area": {
+          "analytic": 2.521915513288505,
+          "measured": 2.5219155132766997,
+          "abs_error": 1.1805223465444215e-11,
+          "rel_error": 4.681054303064477e-12
+        },
+        "perimeter_in": {
+          "analytic": 3.0902145156586984,
+          "measured": 3.090214515776147,
+          "abs_error": 1.174487174182559e-10,
+          "rel_error": 3.800665514420477e-11
+        },
+        "perimeter_out": {
+          "analytic": 6.283185307179586,
+          "measured": 6.283185307179615,
+          "abs_error": 2.842170943040401e-14,
+          "rel_error": 4.523455546970335e-15
+        }
+      }
+    },
+    "mesh_area_abs_error": 1.1805223465444215e-11,
+    "mesh_perimeter_abs_error": 1.174487174182559e-10,
+    "sampled_sensor_objective": 7.561843742945633,
+    "sampled_objective_abs_error": 7.460698725481052e-14,
+    "tangential_product_norm_rel": 0.6123668667702394,
+    "shape_direction_rank": 13
+  },
+  "neural_prior": {
+    "ood": {
+      "u": 0.24112269333039812,
+      "lambda": 0.19193164470678042,
+      "psi": 0.7104013477149363,
+      "alpha_opt": {
+        "u": 0.8276372241630737,
+        "lambda": 0.8643823924281241,
+        "psi": 0.6280751641629598
+      },
+      "scaled_rel": {
+        "u": 0.12424965607024782,
+        "lambda": 0.1119376435461506,
+        "psi": 0.48700981547709865
+      },
+      "trace_u": 0.571041790567766,
+      "trace_l": 0.41152124532011863,
+      "tangent_u": 0.3919426126079304,
+      "tangent_l": 0.2907099363000237,
+      "Lu_minus_f_rel": 0.5722793837553394,
+      "Llambda_l2": 1.0050054650298215,
+      "psi_128": 0.7104015952263467,
+      "walks": 0,
+      "gamma": 16.0,
+      "radius_samples": 512,
+      "sensor_bins": 128,
+      "architecture": "FNO2d",
+      "device": "cpu",
+      "config": {
+        "width": 24,
+        "modes": 3,
+        "layers": 4
+      },
+      "model_sha256": "83e54e37b62a7e99107c4326afe3c7d50816537ece29cf85216fe8a1442a103d",
+      "filter_sha256": "06d59b48163382e8d0c0fa9e60044106652289cfe69fdb5c8123d3bd091c5ef5",
+      "zero_sha256": "5008858de4cfc6047a5eb4bbcf4b02fbe7a8ac2d1dc4a6cbaaae1173fe2fa85f",
+      "definition": "Direct relative L2 errors without rescaling. u and lambda use the strict interior grid. psi and the traces use analytic ds at 2048 angles. alpha_opt=<truth,pred>/<pred,pred> is diagnostic only. The adjoint input uses the lifted predicted primal on 128 outer sensor bins.",
+      "unfiltered": {
+        "u": 0.24098682566657334,
+        "lambda": 0.18998186772195494,
+        "psi": 0.7015237774964738,
+        "alpha_opt": {
+          "u": 0.8286695411878893,
+          "lambda": 0.8669676326567672,
+          "psi": 0.6310598680641658
+        },
+        "scaled_rel": {
+          "u": 0.12653870201466177,
+          "lambda": 0.11335837657925106,
+          "psi": 0.4779178031694472
+        },
+        "trace_u": 0.5719655319314806,
+        "trace_l": 0.41316984363302806,
+        "tangent_u": 0.3763248214633166,
+        "tangent_l": 0.28168332022288606,
+        "Lu_minus_f_rel": 3.4752560215399435,
+        "Llambda_l2": 4.077706381416596,
+        "psi_128": 0.7015240367754237,
+        "gamma": 0.0,
+        "definition": "Unfiltered cubic interpolation of the same two raw grids with the same sensor conditioning. Diagnostic only."
+      }
+    },
+    "archived_dataset": {
+      "sha256": "f9f5f82ff0e70b4c7dbcf4767d29250a9167827f9fdbef91770951404ca81d2d",
+      "matched_train_json": true,
+      "training_count": 352,
+      "validation_count": 32,
+      "geometry_basis": [
+        "1",
+        "cos(theta)",
+        "sin(theta)",
+        "cos(2 theta)",
+        "sin(2 theta)"
+      ],
+      "minimum_certified_r_minus_rpp": 0.020368909565169867,
+      "all_convex": true,
+      "sigma_range": [
+        1.7508482539301955,
+        2.749174630874318
+      ],
+      "h_range": [
+        0.80069042740289,
+        0.999959071131335
+      ],
+      "geometry_separation": "All archived training and validation geometries have orders 0 through 2 only. The blind radius has nonzero orders 3 and 4."
+    },
+    "parameters": 63721,
+    "retraining_steps": 0,
+    "parameter_tensors_exactly_equal_to_checkpoint": true,
+    "zero_walk_replay_bitwise_equal": true,
+    "gamma": 16.0,
+    "filter": "Frozen biharmonic filter and C2 cardinal cubic spline. Gamma zero is solely an evaluation diagnostic.",
+    "model_read_path": "checkpoints/prior.pt",
+    "filter_read_path": "references/filter.json"
+  },
+  "solver": {
+    "source_checks": {
+      "cpp_only_radius_changed": true,
+      "cpp_changed_lines": [
+        112
+      ],
+      "cpp_diff": "--- ../wost2d_robin.cpp\t2026-12-15 20:45:26\n+++ wost2d_robin_blind.cpp\t2026-12-16 19:02:39\n@@ -109,7 +109,7 @@\n     double clearance[2*N];\n     static V vertex(int j,bool outer){\n         double a=(j-.5)*DA;\n-        return unit(a)*(outer?1.:.45*(1+.22*cos(3*a)+.08*sin(2*a)));\n+        return unit(a)*(outer?1.:.44*(1+.16*cos(4*a-.5)+.11*sin(3*a+.3)));\n     }\n     Geometry(){\n         for(int j=0;j<2*N;j++){\n",
+      "comsol_only_class_name_and_geometry_and_sample_radii_changed": true,
+      "java_diff": "--- ../ComsolExp1.java\t2026-12-15 20:34:09\n+++ ComsolBlind.java\t2026-12-16 19:02:39\n@@ -3,8 +3,8 @@\n \n /** All solves use the same SI-scaled Cartesian problem. The perturbation model\n  * has no adjoint physics, objective derivative or stored adjoint solution. */\n-public class ComsolExp1 {\n-    static final String R=\"0.45*(1+0.22*cos(3*s)+0.08*sin(2*s))\";\n+public class ComsolBlind {\n+    static final String R=\"0.44*(1+0.16*cos(4*s-0.5)+0.11*sin(3*s+0.3))\";\n     static final String F=\"(2+1.5*cos(pi*x)*sin(pi*y))\";\n     static final String G=\"(4*(x^2-y^2)/(x^2+y^2))\";\n     static final String E=\"(u+4*x*y/(x^2+y^2))\";\n@@ -122,7 +122,7 @@\n         double[][] xy=new double[2][2*n+N*N];\n         for(int j=0;j<2*n;j++){\n             double t=2*Math.PI*(j%n)/n;\n-            double r=j<n?.45*(1+.22*Math.cos(3*t)+.08*Math.sin(2*t)):1.;\n+            double r=j<n?.44*(1+.16*Math.cos(4*t-.5)+.11*Math.sin(3*t+.3)):1.;\n             xy[0][j]=r*Math.cos(t);xy[1][j]=r*Math.sin(t);\n         }\n         for(int j=0;j<N*N;j++){\n",
+      "comsol_driver_only_class_name_changed": true,
+      "benchmark_sampling_and_summary_unchanged": true,
+      "cpp_compile_command": "/usr/bin/clang++ -O3 -std=c++17 -pthread -fPIC -dynamiclib wost2d_robin_blind.cpp -o build/wost2d_blind.dylib",
+      "compiled_library_sha256": "5afd93843eadd22f95e4baa460059ebd91d0de1ab6c0dc6b99b2e24e5252923d"
+    },
+    "kernel_tests": {
+      "max_2pi_G": 4.440892098500626e-15,
+      "max_Q": 7.771561172376096e-16,
+      "max_Qdisk": 8.881784197001252e-16,
+      "max_G_ratio_vs_50digits": 3.1086244689504383e-15,
+      "max_flat_mass": 8.673617379884035e-19,
+      "radius_max_abs_vs_exhaustive": 1.2501111257279263e-13,
+      "max_unsafe_excess": 0.0,
+      "random_points": 10000,
+      "segments_per_contour": 512,
+      "tolerance": 2e-13,
+      "all_below_tolerance": true,
+      "max_error": 1.2501111257279263e-13,
+      "ball_points": 10000,
+      "rng_seed": 0,
+      "geometry_sampling": "Original walks.check sampler in the blind PDE domain. Uniform angle and conditional radius from r(theta)+0.0001 to 0.9999.",
+      "exhaustive_comparison": "All 512 inner and 512 outer segments per probe. Accelerated radii include the original 1 - 2e-13 safety factor."
+    },
+    "random": "Philox4x32-10. Stream 0 sensors, stream 1 adjoint with a disjoint field key, stream 2 primal.",
+    "numerical_limitations": "The reference, polygonal boundaries, flat-segment feedback, interpolated sensor loads and angular stencil have finite resolution. Bootstrap intervals quantify variation across seeds conditional on this cavity and reference."
+  },
+  "benchmark": {
+    "matched": {
+      "sensor_bins": 128,
+      "N_sensor": 512,
+      "boundary_sites": 128,
+      "queries_per_site_per_field": 3,
+      "N_shape": 16384,
+      "N_field": 192,
+      "interior_pixels": 10312,
+      "delta_theta": 0.03681553890925539,
+      "stream0_walks": 65536,
+      "stream1_walks": 8271360,
+      "stream2_walks": 6291456,
+      "walks_per_method": 14628352,
+      "threads": 18,
+      "timing": "Paired scoring on one common path set, wall time includes conditional neural inference, spline lift, all three streams and reduction. No duplicated timing attributed to individual methods.",
+      "N0": 512,
+      "Nb": 16384,
+      "Nf": 192,
+      "rr": 1.0,
+      "grid": [
+        129,
+        129
+      ],
+      "strict_interior": true,
+      "shared_physical_paths_per_seed": 14628352,
+      "shared_physical_paths_total": 234053632,
+      "central_truncation": {
+        "delta_theta": 0.03681553890925539,
+        "du": 0.004758930123025963,
+        "dlambda": 0.004300603618015807,
+        "psi": 0.005642403448917844
+      }
+    },
+    "seed_policy": "First seed fixed before run for both figure rows",
+    "figure_seed": 314159,
+    "repeats": 16,
+    "mean_seconds": 4.822132546749344,
+    "mean_beta": {
+      "beta_sensor": 0.910278593918791,
+      "beta_lambda_boundary": 0.8949467441327055,
+      "beta_lambda_field": 0.912141836761587,
+      "beta_u": 0.8693845667467437
+    },
+    "beta_range": {
+      "beta_sensor": [
+        0.9080286096369782,
+        0.9126860081926885
+      ],
+      "beta_lambda_boundary": [
+        0.8947458242031439,
+        0.8953691389356614
+      ],
+      "beta_lambda_field": [
+        0.9118105222107842,
+        0.9125704059601812
+      ],
+      "beta_u": [
+        0.8688847649119111,
+        0.8697664379709285
+      ]
+    },
+    "estimators": "Direct pointwise differences, analytic prior derivative, no smoothing of sampled traces or fields. Clipped pooled within-site covariance slope estimated on opposite fold. Relative MSE normalized by GT squared norm. Weighted pointwise sample variance with ddof=1.",
+    "psi": {
+      "Vanilla WoSt": {
+        "first_seed_rel": 0.3812890907228804,
+        "mean_rel": 0.32267682833973754,
+        "rms_rel": 0.323682661080533,
+        "relative_mse": 0.1047704650841752,
+        "relative_variance": 0.10544554611859219,
+        "ensemble_mean_rel": 0.07691076386303163,
+        "mc_se_of_mean": 0.08118094993538824,
+        "per_seed_min_rel": 0.28580497712438657,
+        "per_seed_max_rel": 0.38128909072288053,
+        "min_seed": 314165,
+        "max_seed": 314159
+      },
+      "DR.Walk": {
+        "first_seed_rel": 0.05183645443218443,
+        "mean_rel": 0.05153863431187902,
+        "rms_rel": 0.05169137654975255,
+        "relative_mse": 0.0026719984096083083,
+        "relative_variance": 0.002648274669623037,
+        "ensemble_mean_rel": 0.013756485991586324,
+        "mc_se_of_mean": 0.012865347521596135,
+        "per_seed_min_rel": 0.0446839141834373,
+        "per_seed_max_rel": 0.058445774640862445,
+        "min_seed": 314164,
+        "max_seed": 314173
+      },
+      "mse_ratio": 39.21052673812543,
+      "variance_ratio": 39.81669549918763,
+      "mse_ratio_95pct_bootstrap": [
+        34.73462658389499,
+        44.01636933534831
+      ],
+      "variance_ratio_95pct_bootstrap": [
+        35.079905419811105,
+        44.88988677878226
+      ],
+      "weighting": "Inner boundary, analytic ds at 128 sites."
+    },
+    "lambda": {
+      "Vanilla WoSt": {
+        "first_seed_rel": 0.1448619885610963,
+        "mean_rel": 0.1424628205683195,
+        "rms_rel": 0.14246857586486708,
+        "relative_mse": 0.020297295108963387,
+        "relative_variance": 0.020318370996489827,
+        "ensemble_mean_rel": 0.03533867993791189,
+        "mc_se_of_mean": 0.03563563086688117,
+        "per_seed_min_rel": 0.1403340633190626,
+        "per_seed_max_rel": 0.14486198856109633,
+        "min_seed": 314163,
+        "max_seed": 314159
+      },
+      "DR.Walk": {
+        "first_seed_rel": 0.01563110842876105,
+        "mean_rel": 0.015688509858486792,
+        "rms_rel": 0.015689090469319187,
+        "relative_mse": 0.00024614755975448213,
+        "relative_variance": 0.0002456832178483683,
+        "ensemble_mean_rel": 0.003977378913510364,
+        "mc_se_of_mean": 0.003918571310506294,
+        "per_seed_min_rel": 0.015427904510195198,
+        "per_seed_max_rel": 0.01593111569109941,
+        "min_seed": 314161,
+        "max_seed": 314171
+      },
+      "mse_ratio": 82.45986728127127,
+      "variance_ratio": 82.7015014474045,
+      "mse_ratio_95pct_bootstrap": [
+        81.4881488957452,
+        83.35699544485443
+      ],
+      "variance_ratio_95pct_bootstrap": [
+        81.84778721461373,
+        83.61312669852899
+      ],
+      "weighting": "Strict interior, uniform area weights with spacing 1/64."
+    },
+    "diagnostics": {
+      "walks": 234053632,
+      "steps": 5454053811,
+      "walls": 1683676045,
+      "flats": 1712963237,
+      "invalid": 0,
+      "negative": 0,
+      "overshoot": 0,
+      "vertex_sectors": 658,
+      "rho_min": 0.008284785632989233,
+      "rho_max": 0.9999999999999751,
+      "steps_per_walk": 23.302581397241468
+    },
+    "per_seed": [
+      {
+        "seed": 314159,
+        "run_id": "04345ef6f6728cc361c60de87bf2f91eebe93a34cd3ff8aebab48803e7671b09",
+        "seconds": 4.001326124998741,
+        "vanilla": {
+          "psi": 0.3812890907228804,
+          "field": 0.1448619885610963,
+          "outer": 0.02378222505434914
+        },
+        "dr_walk": {
+          "psi": 0.05183645443218443,
+          "field": 0.01563110842876105,
+          "outer": 0.0028093294336238904
+        },
+        "beta_sensor": [
+          0.9099476355908572,
+          0.9091260040584992
+        ],
+        "beta_lambda_boundary": [
+          0.8949243101310975,
+          0.8949564807123368
+        ],
+        "beta_lambda_field": [
+          0.9119857444224877,
+          0.9121997085256233
+        ],
+        "beta_u": [
+          0.8694436005881127,
+          0.8692230760129139
+        ],
+        "stream0": {
+          "steps": 941475.0,
+          "walls": 303773.0,
+          "flats": 318537.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 0.0,
+          "rho_min": 0.010143851246722346,
+          "rho_max": 0.9999999998327782,
+          "queries": 128,
+          "N": 512,
+          "walks": 65536,
+          "seconds": 0.06692075001774356,
+          "steps_per_walk": 14.365768432617188
+        },
+        "stream1_boundary": {
+          "steps": 156183142.0,
+          "walls": 47852361.0,
+          "flats": 49496303.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 30.0,
+          "rho_min": 0.009903410956201897,
+          "rho_max": 0.99999999999989,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 1.7489146669977345,
+          "steps_per_walk": 24.824641863505047
+        },
+        "stream1_field": {
+          "steps": 27521027.0,
+          "walls": 9210122.0,
+          "flats": 7735038.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 1.0,
+          "rho_min": 0.009958703244140943,
+          "rho_max": 0.9999999999902424,
+          "queries": 10312,
+          "N": 192,
+          "walks": 1979904,
+          "seconds": 0.33240258297882974,
+          "steps_per_walk": 13.900182534102663
+        },
+        "stream2": {
+          "steps": 156229869.0,
+          "walls": 47867108.0,
+          "flats": 49513906.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 17.0,
+          "rho_min": 0.009901579985728826,
+          "rho_max": 0.9999999999993194,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 1.8422887080232613,
+          "steps_per_walk": 24.832068920135498
+        }
+      },
+      {
+        "seed": 314160,
+        "run_id": "04345ef6f6728cc361c60de87bf2f91eebe93a34cd3ff8aebab48803e7671b09",
+        "seconds": 4.220002833986655,
+        "vanilla": {
+          "psi": 0.29449280378606535,
+          "field": 0.14069201062221612,
+          "outer": 0.02189900388729049
+        },
+        "dr_walk": {
+          "psi": 0.05111653915230523,
+          "field": 0.01564056234394171,
+          "outer": 0.003031087336079131
+        },
+        "beta_sensor": [
+          0.908717339158167,
+          0.9108492416961107
+        ],
+        "beta_lambda_boundary": [
+          0.8948519701328397,
+          0.894795258283598
+        ],
+        "beta_lambda_field": [
+          0.9122253456436423,
+          0.9123308856982706
+        ],
+        "beta_u": [
+          0.8691037786519472,
+          0.8692459065649824
+        ],
+        "stream0": {
+          "steps": 946111.0,
+          "walls": 305541.0,
+          "flats": 320312.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 0.0,
+          "rho_min": 0.010094914141338562,
+          "rho_max": 0.999999999234529,
+          "queries": 128,
+          "N": 512,
+          "walks": 65536,
+          "seconds": 0.012211541994474828,
+          "steps_per_walk": 14.436508178710938
+        },
+        "stream1_boundary": {
+          "steps": 156271840.0,
+          "walls": 47881818.0,
+          "flats": 49526793.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 24.0,
+          "rho_min": 0.00877673301215151,
+          "rho_max": 0.9999999999999697,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 1.944362625014037,
+          "steps_per_walk": 24.83874003092448
+        },
+        "stream1_field": {
+          "steps": 27497516.0,
+          "walls": 9200426.0,
+          "flats": 7726186.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 3.0,
+          "rho_min": 0.009914853351348563,
+          "rho_max": 0.9999999999969617,
+          "queries": 10312,
+          "N": 192,
+          "walks": 1979904,
+          "seconds": 0.3459999999613501,
+          "steps_per_walk": 13.888307715929662
+        },
+        "stream2": {
+          "steps": 156210081.0,
+          "walls": 47860664.0,
+          "flats": 49504668.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 17.0,
+          "rho_min": 0.0099036361599944,
+          "rho_max": 0.9999999999997855,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 1.9066817499697208,
+          "steps_per_walk": 24.82892370223999
+        }
+      },
+      {
+        "seed": 314161,
+        "run_id": "04345ef6f6728cc361c60de87bf2f91eebe93a34cd3ff8aebab48803e7671b09",
+        "seconds": 4.30500429100357,
+        "vanilla": {
+          "psi": 0.3062918137330833,
+          "field": 0.1412358271369217,
+          "outer": 0.023409176985346683
+        },
+        "dr_walk": {
+          "psi": 0.054970994213471326,
+          "field": 0.015427904510195198,
+          "outer": 0.0029044593153873324
+        },
+        "beta_sensor": [
+          0.9093633689359744,
+          0.912104603627022
+        ],
+        "beta_lambda_boundary": [
+          0.8950110815841446,
+          0.894951179602028
+        ],
+        "beta_lambda_field": [
+          0.912172879601237,
+          0.9121283182763498
+        ],
+        "beta_u": [
+          0.8694187775116271,
+          0.8693868343431737
+        ],
+        "stream0": {
+          "steps": 948452.0,
+          "walls": 306547.0,
+          "flats": 321310.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 0.0,
+          "rho_min": 0.009947618533198699,
+          "rho_max": 0.9999999993661152,
+          "queries": 128,
+          "N": 512,
+          "walks": 65536,
+          "seconds": 0.012458499986678362,
+          "steps_per_walk": 14.47222900390625
+        },
+        "stream1_boundary": {
+          "steps": 156283355.0,
+          "walls": 47881107.0,
+          "flats": 49524134.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 22.0,
+          "rho_min": 0.008284785632989233,
+          "rho_max": 0.9999999999993979,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 1.8767212080419995,
+          "steps_per_walk": 24.84057029088338
+        },
+        "stream1_field": {
+          "steps": 27503119.0,
+          "walls": 9202499.0,
+          "flats": 7728046.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 3.0,
+          "rho_min": 0.009907879315213364,
+          "rho_max": 0.9999999999969879,
+          "queries": 10312,
+          "N": 192,
+          "walks": 1979904,
+          "seconds": 0.38331087498227134,
+          "steps_per_walk": 13.891137651118438
+        },
+        "stream2": {
+          "steps": 156190312.0,
+          "walls": 47850908.0,
+          "flats": 49495742.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 7.0,
+          "rho_min": 0.009902158341948464,
+          "rho_max": 0.9999999999984371,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.021120624965988,
+          "steps_per_walk": 24.825781504313152
+        }
+      },
+      {
+        "seed": 314162,
+        "run_id": "04345ef6f6728cc361c60de87bf2f91eebe93a34cd3ff8aebab48803e7671b09",
+        "seconds": 4.722257875022478,
+        "vanilla": {
+          "psi": 0.3437647131290277,
+          "field": 0.1416066778714431,
+          "outer": 0.02275738166239082
+        },
+        "dr_walk": {
+          "psi": 0.0504283642533578,
+          "field": 0.01573115522442434,
+          "outer": 0.0034365806255906646
+        },
+        "beta_sensor": [
+          0.9097901455237255,
+          0.9112483632944421
+        ],
+        "beta_lambda_boundary": [
+          0.8950075215638497,
+          0.8949691399841561
+        ],
+        "beta_lambda_field": [
+          0.912352165592776,
+          0.9118670065211631
+        ],
+        "beta_u": [
+          0.8695039350001251,
+          0.8694963778728217
+        ],
+        "stream0": {
+          "steps": 946754.0,
+          "walls": 305848.0,
+          "flats": 320548.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 0.0,
+          "rho_min": 0.010001904054681487,
+          "rho_max": 0.999999999809622,
+          "queries": 128,
+          "N": 512,
+          "walks": 65536,
+          "seconds": 0.01320458302507177,
+          "steps_per_walk": 14.446319580078125
+        },
+        "stream1_boundary": {
+          "steps": 156189781.0,
+          "walls": 47849287.0,
+          "flats": 49493766.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 20.0,
+          "rho_min": 0.009905981059252611,
+          "rho_max": 0.9999999999997604,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.104084749997128,
+          "steps_per_walk": 24.82569710413615
+        },
+        "stream1_field": {
+          "steps": 27526571.0,
+          "walls": 9207614.0,
+          "flats": 7733965.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 1.0,
+          "rho_min": 0.009907953305869133,
+          "rho_max": 0.9999999999997093,
+          "queries": 10312,
+          "N": 192,
+          "walks": 1979904,
+          "seconds": 0.37639312498504296,
+          "steps_per_walk": 13.902982669866821
+        },
+        "stream2": {
+          "steps": 156163654.0,
+          "walls": 47845308.0,
+          "flats": 49491378.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 15.0,
+          "rho_min": 0.009910595118923393,
+          "rho_max": 0.9999999999991653,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.215447625028901,
+          "steps_per_walk": 24.82154432932536
+        }
+      },
+      {
+        "seed": 314163,
+        "run_id": "04345ef6f6728cc361c60de87bf2f91eebe93a34cd3ff8aebab48803e7671b09",
+        "seconds": 4.7933767499635,
+        "vanilla": {
+          "psi": 0.3270977502782376,
+          "field": 0.1403340633190626,
+          "outer": 0.02168109414387844
+        },
+        "dr_walk": {
+          "psi": 0.0488341835731299,
+          "field": 0.01591045091857472,
+          "outer": 0.002808171393679958
+        },
+        "beta_sensor": [
+          0.912536110934114,
+          0.9096560300815492
+        ],
+        "beta_lambda_boundary": [
+          0.8949285410994575,
+          0.8949435836345145
+        ],
+        "beta_lambda_field": [
+          0.9118938778538404,
+          0.9118285199344275
+        ],
+        "beta_u": [
+          0.8691073484932366,
+          0.8695361276082347
+        ],
+        "stream0": {
+          "steps": 939477.0,
+          "walls": 302905.0,
+          "flats": 317794.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 0.0,
+          "rho_min": 0.010216715960564837,
+          "rho_max": 0.999999999926819,
+          "queries": 128,
+          "N": 512,
+          "walks": 65536,
+          "seconds": 0.01187574997311458,
+          "steps_per_walk": 14.335281372070312
+        },
+        "stream1_boundary": {
+          "steps": 156229455.0,
+          "walls": 47866470.0,
+          "flats": 49511540.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 18.0,
+          "rho_min": 0.009904186765580802,
+          "rho_max": 0.9999999999998964,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.0933424580143765,
+          "steps_per_walk": 24.832003116607666
+        },
+        "stream1_field": {
+          "steps": 27533187.0,
+          "walls": 9209884.0,
+          "flats": 7735603.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 3.0,
+          "rho_min": 0.009924684190480648,
+          "rho_max": 0.9999999999931066,
+          "queries": 10312,
+          "N": 192,
+          "walks": 1979904,
+          "seconds": 0.5206263330182992,
+          "steps_per_walk": 13.906324246024049
+        },
+        "stream2": {
+          "steps": 156209486.0,
+          "walls": 47864339.0,
+          "flats": 49508432.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 24.0,
+          "rho_min": 0.009907908631917262,
+          "rho_max": 0.99999999999901,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.1553236670442857,
+          "steps_per_walk": 24.828829129536945
+        }
+      },
+      {
+        "seed": 314164,
+        "run_id": "04345ef6f6728cc361c60de87bf2f91eebe93a34cd3ff8aebab48803e7671b09",
+        "seconds": 4.721274207986426,
+        "vanilla": {
+          "psi": 0.336766621691598,
+          "field": 0.1418536673535411,
+          "outer": 0.02246452196662971
+        },
+        "dr_walk": {
+          "psi": 0.0446839141834373,
+          "field": 0.015621403701463782,
+          "outer": 0.002922463631556689
+        },
+        "beta_sensor": [
+          0.9080286096369782,
+          0.909699770130004
+        ],
+        "beta_lambda_boundary": [
+          0.8950211769269293,
+          0.8951374639626086
+        ],
+        "beta_lambda_field": [
+          0.912286003783348,
+          0.9119920992218339
+        ],
+        "beta_u": [
+          0.8688847649119111,
+          0.8693147171934416
+        ],
+        "stream0": {
+          "steps": 945692.0,
+          "walls": 305491.0,
+          "flats": 320274.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 0.0,
+          "rho_min": 0.010103404888101353,
+          "rho_max": 0.999999999250073,
+          "queries": 128,
+          "N": 512,
+          "walks": 65536,
+          "seconds": 0.013243791996501386,
+          "steps_per_walk": 14.43011474609375
+        },
+        "stream1_boundary": {
+          "steps": 156214616.0,
+          "walls": 47863194.0,
+          "flats": 49508661.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 21.0,
+          "rho_min": 0.0099052820055609,
+          "rho_max": 0.9999999999990072,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.1107432919670828,
+          "steps_per_walk": 24.829644521077473
+        },
+        "stream1_field": {
+          "steps": 27488871.0,
+          "walls": 9198489.0,
+          "flats": 7723433.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 4.0,
+          "rho_min": 0.009905232863625879,
+          "rho_max": 0.9999999999990662,
+          "queries": 10312,
+          "N": 192,
+          "walks": 1979904,
+          "seconds": 0.3890136660193093,
+          "steps_per_walk": 13.883941342610552
+        },
+        "stream2": {
+          "steps": 156246019.0,
+          "walls": 47862521.0,
+          "flats": 49508021.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 16.0,
+          "rho_min": 0.009904823855703682,
+          "rho_max": 0.9999999999990696,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.1967149590491317,
+          "steps_per_walk": 24.834635893503826
+        }
+      },
+      {
+        "seed": 314165,
+        "run_id": "04345ef6f6728cc361c60de87bf2f91eebe93a34cd3ff8aebab48803e7671b09",
+        "seconds": 4.512287583027501,
+        "vanilla": {
+          "psi": 0.28580497712438657,
+          "field": 0.14367870763568924,
+          "outer": 0.024465388025401928
+        },
+        "dr_walk": {
+          "psi": 0.05691801224979526,
+          "field": 0.01576605447503108,
+          "outer": 0.0031349744130152292
+        },
+        "beta_sensor": [
+          0.9113922444047104,
+          0.9107305459850302
+        ],
+        "beta_lambda_boundary": [
+          0.8948920203581645,
+          0.895140579895973
+        ],
+        "beta_lambda_field": [
+          0.9123022051891617,
+          0.9121949670772391
+        ],
+        "beta_u": [
+          0.8694922209831834,
+          0.869384295699198
+        ],
+        "stream0": {
+          "steps": 944963.0,
+          "walls": 304860.0,
+          "flats": 319710.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 0.0,
+          "rho_min": 0.009955523460832505,
+          "rho_max": 0.9999999988532942,
+          "queries": 128,
+          "N": 512,
+          "walks": 65536,
+          "seconds": 0.0136400829651393,
+          "steps_per_walk": 14.418991088867188
+        },
+        "stream1_boundary": {
+          "steps": 156188246.0,
+          "walls": 47856914.0,
+          "flats": 49501821.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 23.0,
+          "rho_min": 0.009907745100263377,
+          "rho_max": 0.9999999999999074,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.061825749988202,
+          "steps_per_walk": 24.825453122456867
+        },
+        "stream1_field": {
+          "steps": 27492668.0,
+          "walls": 9196046.0,
+          "flats": 7723438.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 5.0,
+          "rho_min": 0.009909599955832515,
+          "rho_max": 0.9999999999964949,
+          "queries": 10312,
+          "N": 192,
+          "walks": 1979904,
+          "seconds": 0.3722049160278402,
+          "steps_per_walk": 13.885859112361004
+        },
+        "stream2": {
+          "steps": 156217370.0,
+          "walls": 47862696.0,
+          "flats": 49507254.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 18.0,
+          "rho_min": 0.009870450304115153,
+          "rho_max": 0.9999999999992558,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.0514656659797765,
+          "steps_per_walk": 24.830082257588703
+        }
+      },
+      {
+        "seed": 314166,
+        "run_id": "04345ef6f6728cc361c60de87bf2f91eebe93a34cd3ff8aebab48803e7671b09",
+        "seconds": 4.534830624994356,
+        "vanilla": {
+          "psi": 0.3206295686465519,
+          "field": 0.1435263499786747,
+          "outer": 0.024817172133092168
+        },
+        "dr_walk": {
+          "psi": 0.05332583505160775,
+          "field": 0.01571392772633902,
+          "outer": 0.0033882405205549167
+        },
+        "beta_sensor": [
+          0.908691618871369,
+          0.910913373372692
+        ],
+        "beta_lambda_boundary": [
+          0.8949057054443431,
+          0.894866473732637
+        ],
+        "beta_lambda_field": [
+          0.9121905240626946,
+          0.9122883068202243
+        ],
+        "beta_u": [
+          0.8693739015929227,
+          0.8691267746663417
+        ],
+        "stream0": {
+          "steps": 953475.0,
+          "walls": 308837.0,
+          "flats": 323614.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 1.0,
+          "rho_min": 0.009946721690065052,
+          "rho_max": 0.9999999999935215,
+          "queries": 128,
+          "N": 512,
+          "walks": 65536,
+          "seconds": 0.013773875019978732,
+          "steps_per_walk": 14.548873901367188
+        },
+        "stream1_boundary": {
+          "steps": 156257220.0,
+          "walls": 47871671.0,
+          "flats": 49516549.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 16.0,
+          "rho_min": 0.009901972912960466,
+          "rho_max": 0.9999999999996609,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.012749125016853,
+          "steps_per_walk": 24.836416244506836
+        },
+        "stream1_field": {
+          "steps": 27511035.0,
+          "walls": 9205175.0,
+          "flats": 7730020.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 4.0,
+          "rho_min": 0.009911787524736149,
+          "rho_max": 0.9999999999913544,
+          "queries": 10312,
+          "N": 192,
+          "walks": 1979904,
+          "seconds": 0.3790103340288624,
+          "steps_per_walk": 13.895135824767262
+        },
+        "stream2": {
+          "steps": 156233344.0,
+          "walls": 47874731.0,
+          "flats": 49518690.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 15.0,
+          "rho_min": 0.008774494702630031,
+          "rho_max": 0.9999999999995839,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.1162471669958904,
+          "steps_per_walk": 24.832621256510418
+        }
+      },
+      {
+        "seed": 314167,
+        "run_id": "04345ef6f6728cc361c60de87bf2f91eebe93a34cd3ff8aebab48803e7671b09",
+        "seconds": 4.5420051659457386,
+        "vanilla": {
+          "psi": 0.3386584258574528,
+          "field": 0.14304058705729522,
+          "outer": 0.02180042783750115
+        },
+        "dr_walk": {
+          "psi": 0.05799331198543703,
+          "field": 0.01562750865193159,
+          "outer": 0.0029435099391376157
+        },
+        "beta_sensor": [
+          0.9105935594448079,
+          0.9088000578670384
+        ],
+        "beta_lambda_boundary": [
+          0.8948159346084713,
+          0.8948544371631789
+        ],
+        "beta_lambda_field": [
+          0.9119190299675282,
+          0.9125704059601812
+        ],
+        "beta_u": [
+          0.8691899047572814,
+          0.8692149364197725
+        ],
+        "stream0": {
+          "steps": 951689.0,
+          "walls": 307451.0,
+          "flats": 322273.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 0.0,
+          "rho_min": 0.009940154599229867,
+          "rho_max": 0.9999999983084948,
+          "queries": 128,
+          "N": 512,
+          "walks": 65536,
+          "seconds": 0.0139073749887757,
+          "steps_per_walk": 14.521621704101562
+        },
+        "stream1_boundary": {
+          "steps": 156236322.0,
+          "walls": 47862930.0,
+          "flats": 49507613.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 22.0,
+          "rho_min": 0.009905105787637702,
+          "rho_max": 0.9999999999996755,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.0526509580085985,
+          "steps_per_walk": 24.833094596862793
+        },
+        "stream1_field": {
+          "steps": 27492631.0,
+          "walls": 9199617.0,
+          "flats": 7725438.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 3.0,
+          "rho_min": 0.009903110052818631,
+          "rho_max": 0.9999999999933386,
+          "queries": 10312,
+          "N": 192,
+          "walks": 1979904,
+          "seconds": 0.38806883298093453,
+          "steps_per_walk": 13.885840424586242
+        },
+        "stream2": {
+          "steps": 156205128.0,
+          "walls": 47854669.0,
+          "flats": 49500763.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 29.0,
+          "rho_min": 0.009907964044616635,
+          "rho_max": 0.9999999999993021,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.0750107080093585,
+          "steps_per_walk": 24.828136444091797
+        }
+      },
+      {
+        "seed": 314168,
+        "run_id": "04345ef6f6728cc361c60de87bf2f91eebe93a34cd3ff8aebab48803e7671b09",
+        "seconds": 4.643947542004753,
+        "vanilla": {
+          "psi": 0.3272646042215586,
+          "field": 0.14197221219229128,
+          "outer": 0.020208134210731123
+        },
+        "dr_walk": {
+          "psi": 0.04767895357072577,
+          "field": 0.015874316218669658,
+          "outer": 0.0032734678715439116
+        },
+        "beta_sensor": [
+          0.9100328456614849,
+          0.9126860081926885
+        ],
+        "beta_lambda_boundary": [
+          0.8949620122249368,
+          0.894927069308943
+        ],
+        "beta_lambda_field": [
+          0.9120944134325074,
+          0.9120844724897551
+        ],
+        "beta_u": [
+          0.8696746375941126,
+          0.8692872879142807
+        ],
+        "stream0": {
+          "steps": 952770.0,
+          "walls": 308127.0,
+          "flats": 322818.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 0.0,
+          "rho_min": 0.010319649529247299,
+          "rho_max": 0.9999999998568263,
+          "queries": 128,
+          "N": 512,
+          "walks": 65536,
+          "seconds": 0.015433833992574364,
+          "steps_per_walk": 14.538116455078125
+        },
+        "stream1_boundary": {
+          "steps": 156203281.0,
+          "walls": 47856430.0,
+          "flats": 49500624.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 11.0,
+          "rho_min": 0.009906620980464409,
+          "rho_max": 0.9999999999993358,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.0762005830183625,
+          "steps_per_walk": 24.827842871348064
+        },
+        "stream1_field": {
+          "steps": 27475057.0,
+          "walls": 9191436.0,
+          "flats": 7717312.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 4.0,
+          "rho_min": 0.009904956859983216,
+          "rho_max": 0.9999999999995773,
+          "queries": 10312,
+          "N": 192,
+          "walks": 1979904,
+          "seconds": 0.4153354169684462,
+          "steps_per_walk": 13.876964236649858
+        },
+        "stream2": {
+          "steps": 156212513.0,
+          "walls": 47865781.0,
+          "flats": 49508278.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 23.0,
+          "rho_min": 0.009904103840090717,
+          "rho_max": 0.9999999999990081,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.1239595420192927,
+          "steps_per_walk": 24.829310258229572
+        }
+      },
+      {
+        "seed": 314169,
+        "run_id": "04345ef6f6728cc361c60de87bf2f91eebe93a34cd3ff8aebab48803e7671b09",
+        "seconds": 4.9797677919850685,
+        "vanilla": {
+          "psi": 0.3253057612291364,
+          "field": 0.14379418362946325,
+          "outer": 0.022106878111660202
+        },
+        "dr_walk": {
+          "psi": 0.04920832295014075,
+          "field": 0.0156833730132181,
+          "outer": 0.0031598520887631313
+        },
+        "beta_sensor": [
+          0.911720908221354,
+          0.9102371789663198
+        ],
+        "beta_lambda_boundary": [
+          0.8949195231609554,
+          0.8949034273045907
+        ],
+        "beta_lambda_field": [
+          0.912376453156597,
+          0.9121185642367428
+        ],
+        "beta_u": [
+          0.8694650377021802,
+          0.8697590760625326
+        ],
+        "stream0": {
+          "steps": 948225.0,
+          "walls": 306160.0,
+          "flats": 321091.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 0.0,
+          "rho_min": 0.01013022561191701,
+          "rho_max": 0.9999999999838246,
+          "queries": 128,
+          "N": 512,
+          "walks": 65536,
+          "seconds": 0.02065704099368304,
+          "steps_per_walk": 14.468765258789062
+        },
+        "stream1_boundary": {
+          "steps": 156246937.0,
+          "walls": 47871923.0,
+          "flats": 49515681.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 19.0,
+          "rho_min": 0.00990523603129878,
+          "rho_max": 0.9999999999996642,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.0758718340075575,
+          "steps_per_walk": 24.834781805674236
+        },
+        "stream1_field": {
+          "steps": 27555686.0,
+          "walls": 9219555.0,
+          "flats": 7746551.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 0.0,
+          "rho_min": 0.009907802283399936,
+          "rho_max": 0.9999999999999751,
+          "queries": 10312,
+          "N": 192,
+          "walks": 1979904,
+          "seconds": 0.44966433296212927,
+          "steps_per_walk": 13.917687928303595
+        },
+        "stream2": {
+          "steps": 156266234.0,
+          "walls": 47876024.0,
+          "flats": 49521794.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 22.0,
+          "rho_min": 0.009907100261007107,
+          "rho_max": 0.9999999999998832,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.420581583981402,
+          "steps_per_walk": 24.837848981221516
+        }
+      },
+      {
+        "seed": 314170,
+        "run_id": "04345ef6f6728cc361c60de87bf2f91eebe93a34cd3ff8aebab48803e7671b09",
+        "seconds": 5.00460775004467,
+        "vanilla": {
+          "psi": 0.3653559045690699,
+          "field": 0.14076905385647184,
+          "outer": 0.021672959008430328
+        },
+        "dr_walk": {
+          "psi": 0.05090496802687042,
+          "field": 0.015479501407100218,
+          "outer": 0.0032735806017468636
+        },
+        "beta_sensor": [
+          0.9089675000994126,
+          0.910029919975004
+        ],
+        "beta_lambda_boundary": [
+          0.8948858749259782,
+          0.8950375578485652
+        ],
+        "beta_lambda_field": [
+          0.9120100210506172,
+          0.9123605640551964
+        ],
+        "beta_u": [
+          0.8695508032852612,
+          0.8694818160064663
+        ],
+        "stream0": {
+          "steps": 949780.0,
+          "walls": 306781.0,
+          "flats": 321604.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 0.0,
+          "rho_min": 0.00996425577644977,
+          "rho_max": 0.9999999973557484,
+          "queries": 128,
+          "N": 512,
+          "walks": 65536,
+          "seconds": 0.013934083050116897,
+          "steps_per_walk": 14.49249267578125
+        },
+        "stream1_boundary": {
+          "steps": 156168612.0,
+          "walls": 47848624.0,
+          "flats": 49493668.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 14.0,
+          "rho_min": 0.009902098561058115,
+          "rho_max": 0.9999999999995023,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.3311314589809626,
+          "steps_per_walk": 24.82233238220215
+        },
+        "stream1_field": {
+          "steps": 27540317.0,
+          "walls": 9211227.0,
+          "flats": 7738294.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 3.0,
+          "rho_min": 0.009919190476379791,
+          "rho_max": 0.9999999999998002,
+          "queries": 10312,
+          "N": 192,
+          "walks": 1979904,
+          "seconds": 0.41426695900736377,
+          "steps_per_walk": 13.909925430727954
+        },
+        "stream2": {
+          "steps": 156157578.0,
+          "walls": 47840868.0,
+          "flats": 49486292.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 14.0,
+          "rho_min": 0.009901392167592837,
+          "rho_max": 0.9999999999992516,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.231569541967474,
+          "steps_per_walk": 24.820578575134277
+        }
+      },
+      {
+        "seed": 314171,
+        "run_id": "04345ef6f6728cc361c60de87bf2f91eebe93a34cd3ff8aebab48803e7671b09",
+        "seconds": 5.115768207993824,
+        "vanilla": {
+          "psi": 0.3046113148369373,
+          "field": 0.14336387735392206,
+          "outer": 0.021908338334638774
+        },
+        "dr_walk": {
+          "psi": 0.048719085749646396,
+          "field": 0.01593111569109941,
+          "outer": 0.002883900367464931
+        },
+        "beta_sensor": [
+          0.9085911870525317,
+          0.9116557501113828
+        ],
+        "beta_lambda_boundary": [
+          0.8951289857492258,
+          0.8947458242031439
+        ],
+        "beta_lambda_field": [
+          0.9122349443977326,
+          0.9122808011094077
+        ],
+        "beta_u": [
+          0.8694186291145142,
+          0.8697664379709285
+        ],
+        "stream0": {
+          "steps": 941711.0,
+          "walls": 303638.0,
+          "flats": 318429.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 0.0,
+          "rho_min": 0.010006689924582868,
+          "rho_max": 0.9999999993970777,
+          "queries": 128,
+          "N": 512,
+          "walks": 65536,
+          "seconds": 0.014293790969531983,
+          "steps_per_walk": 14.369369506835938
+        },
+        "stream1_boundary": {
+          "steps": 156200352.0,
+          "walls": 47857903.0,
+          "flats": 49501488.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 22.0,
+          "rho_min": 0.009905435956426012,
+          "rho_max": 0.9999999999999583,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.1731674160109833,
+          "steps_per_walk": 24.827377319335938
+        },
+        "stream1_field": {
+          "steps": 27513212.0,
+          "walls": 9206263.0,
+          "flats": 7732064.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 5.0,
+          "rho_min": 0.0099342609461055,
+          "rho_max": 0.999999999993772,
+          "queries": 10312,
+          "N": 192,
+          "walks": 1979904,
+          "seconds": 0.4464906249777414,
+          "steps_per_walk": 13.896235373028187
+        },
+        "stream2": {
+          "steps": 156225110.0,
+          "walls": 47863089.0,
+          "flats": 49508648.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 16.0,
+          "rho_min": 0.009905203677219587,
+          "rho_max": 0.9999999999998218,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.467512250004802,
+          "steps_per_walk": 24.831312497456867
+        }
+      },
+      {
+        "seed": 314172,
+        "run_id": "04345ef6f6728cc361c60de87bf2f91eebe93a34cd3ff8aebab48803e7671b09",
+        "seconds": 5.613511250005104,
+        "vanilla": {
+          "psi": 0.31145578005675295,
+          "field": 0.14363066232780536,
+          "outer": 0.02427251705580395
+        },
+        "dr_walk": {
+          "psi": 0.053538938143215725,
+          "field": 0.01574933771707702,
+          "outer": 0.0029627406308419288
+        },
+        "beta_sensor": [
+          0.9107999486116991,
+          0.9097015277731778
+        ],
+        "beta_lambda_boundary": [
+          0.8948121990635295,
+          0.894863182449824
+        ],
+        "beta_lambda_field": [
+          0.912120632003889,
+          0.9118265823417203
+        ],
+        "beta_u": [
+          0.8695595933956729,
+          0.8693170032607309
+        ],
+        "stream0": {
+          "steps": 943386.0,
+          "walls": 304860.0,
+          "flats": 319560.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 0.0,
+          "rho_min": 0.010480320359734452,
+          "rho_max": 0.9999999998113727,
+          "queries": 128,
+          "N": 512,
+          "walks": 65536,
+          "seconds": 0.015755917003843933,
+          "steps_per_walk": 14.394927978515625
+        },
+        "stream1_boundary": {
+          "steps": 156165519.0,
+          "walls": 47847024.0,
+          "flats": 49492376.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 17.0,
+          "rho_min": 0.009902057338358694,
+          "rho_max": 0.9999999999991982,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.3869087909697555,
+          "steps_per_walk": 24.82184076309204
+        },
+        "stream1_field": {
+          "steps": 27509072.0,
+          "walls": 9204989.0,
+          "flats": 7730516.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 2.0,
+          "rho_min": 0.00990620082385063,
+          "rho_max": 0.9999999999943829,
+          "queries": 10312,
+          "N": 192,
+          "walks": 1979904,
+          "seconds": 0.5274582499987446,
+          "steps_per_walk": 13.894144362554952
+        },
+        "stream2": {
+          "steps": 156086249.0,
+          "walls": 47820930.0,
+          "flats": 49466808.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 23.0,
+          "rho_min": 0.00983070637791611,
+          "rho_max": 0.9999999999995104,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.669131250004284,
+          "steps_per_walk": 24.80924113591512
+        }
+      },
+      {
+        "seed": 314173,
+        "run_id": "04345ef6f6728cc361c60de87bf2f91eebe93a34cd3ff8aebab48803e7671b09",
+        "seconds": 5.597389041038696,
+        "vanilla": {
+          "psi": 0.29566195276959756,
+          "field": 0.14283617397636902,
+          "outer": 0.023810694037378947
+        },
+        "dr_walk": {
+          "psi": 0.05844577464086244,
+          "field": 0.015623986901352764,
+          "outer": 0.002662763459606551
+        },
+        "beta_sensor": [
+          0.9115853165805696,
+          0.9086038930061443
+        ],
+        "beta_lambda_boundary": [
+          0.8953691389356614,
+          0.8949775701487537
+        ],
+        "beta_lambda_field": [
+          0.91229878284411,
+          0.9120246874815826
+        ],
+        "beta_u": [
+          0.8696279345892662,
+          0.8694753194993936
+        ],
+        "stream0": {
+          "steps": 944505.0,
+          "walls": 304674.0,
+          "flats": 319481.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 0.0,
+          "rho_min": 0.010095996714320044,
+          "rho_max": 0.9999999999989813,
+          "queries": 128,
+          "N": 512,
+          "walks": 65536,
+          "seconds": 0.019128208979964256,
+          "steps_per_walk": 14.412002563476562
+        },
+        "stream1_boundary": {
+          "steps": 156203455.0,
+          "walls": 47859192.0,
+          "flats": 49504224.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 22.0,
+          "rho_min": 0.008763266769691969,
+          "rho_max": 0.9999999999998356,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.615092124964576,
+          "steps_per_walk": 24.82787052790324
+        },
+        "stream1_field": {
+          "steps": 27514023.0,
+          "walls": 9205806.0,
+          "flats": 7731890.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 3.0,
+          "rho_min": 0.009905648419713975,
+          "rho_max": 0.9999999999958793,
+          "queries": 10312,
+          "N": 192,
+          "walks": 1979904,
+          "seconds": 0.4380072909989394,
+          "steps_per_walk": 13.896644988847944
+        },
+        "stream2": {
+          "steps": 156221084.0,
+          "walls": 47859246.0,
+          "flats": 49504761.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 20.0,
+          "rho_min": 0.009909829515857727,
+          "rho_max": 0.999999999999645,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.5113584169885144,
+          "steps_per_walk": 24.83067258199056
+        }
+      },
+      {
+        "seed": 314174,
+        "run_id": "04345ef6f6728cc361c60de87bf2f91eebe93a34cd3ff8aebab48803e7671b09",
+        "seconds": 5.84676370798843,
+        "vanilla": {
+          "psi": 0.2983781707834642,
+          "field": 0.14220908622084888,
+          "outer": 0.02226534558921956
+        },
+        "dr_walk": {
+          "psi": 0.046014496813876926,
+          "field": 0.015604450806609028,
+          "outer": 0.0030232053247095866
+        },
+        "beta_sensor": [
+          0.9106043352780566,
+          0.9115100632583943
+        ],
+        "beta_lambda_boundary": [
+          0.8949509380304186,
+          0.8948396500717214
+        ],
+        "beta_lambda_field": [
+          0.9121693414081136,
+          0.9118105222107842
+        ],
+        "beta_u": [
+          0.8692230181958169,
+          0.8692522624334114
+        ],
+        "stream0": {
+          "steps": 945523.0,
+          "walls": 305397.0,
+          "flats": 320248.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 0.0,
+          "rho_min": 0.011092977149471106,
+          "rho_max": 0.9999999978756263,
+          "queries": 128,
+          "N": 512,
+          "walks": 65536,
+          "seconds": 0.01651533297263086,
+          "steps_per_walk": 14.427536010742188
+        },
+        "stream1_boundary": {
+          "steps": 156217733.0,
+          "walls": 47863139.0,
+          "flats": 49507839.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 18.0,
+          "rho_min": 0.009902695370229364,
+          "rho_max": 0.9999999999998804,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.4627356250421144,
+          "steps_per_walk": 24.830139954884846
+        },
+        "stream1_field": {
+          "steps": 27469193.0,
+          "walls": 9192327.0,
+          "flats": 7718372.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 2.0,
+          "rho_min": 0.009906298303778094,
+          "rho_max": 0.9999999999950504,
+          "queries": 10312,
+          "N": 192,
+          "walks": 1979904,
+          "seconds": 0.4180582500412129,
+          "steps_per_walk": 13.874002476887767
+        },
+        "stream2": {
+          "steps": 156232741.0,
+          "walls": 47864811.0,
+          "flats": 49510953.0,
+          "invalid": 0.0,
+          "negative": 0.0,
+          "overshoot": 0.0,
+          "vertex_sectors": 16.0,
+          "rho_min": 0.009909618844082368,
+          "rho_max": 0.9999999999983904,
+          "queries": 384,
+          "N": 16384,
+          "walks": 6291456,
+          "seconds": 2.935353583015967,
+          "steps_per_walk": 24.83252541224162
+        }
+      }
+    ],
+    "diagnostics_by_stream": {
+      "stream0": {
+        "walks": 1048576,
+        "steps": 15143988,
+        "walls": 4890890,
+        "flats": 5127603,
+        "invalid": 0,
+        "negative": 0,
+        "overshoot": 0,
+        "vertex_sectors": 1,
+        "rho_min": 0.009940154599229867,
+        "rho_max": 0.9999999999989813
+      },
+      "stream1_boundary": {
+        "walks": 100663296,
+        "steps": 2499459866,
+        "walls": 765789987,
+        "flats": 792103080,
+        "invalid": 0,
+        "negative": 0,
+        "overshoot": 0,
+        "vertex_sectors": 319,
+        "rho_min": 0.008284785632989233,
+        "rho_max": 0.9999999999999697
+      },
+      "stream1_field": {
+        "walks": 31678464,
+        "steps": 440143185,
+        "walls": 147261475,
+        "flats": 123676166,
+        "invalid": 0,
+        "negative": 0,
+        "overshoot": 0,
+        "vertex_sectors": 46,
+        "rho_min": 0.009903110052818631,
+        "rho_max": 0.9999999999999751
+      },
+      "stream2": {
+        "walks": 100663296,
+        "steps": 2499306772,
+        "walls": 765733693,
+        "flats": 792056388,
+        "invalid": 0,
+        "negative": 0,
+        "overshoot": 0,
+        "vertex_sectors": 292,
+        "rho_min": 0.008774494702630031,
+        "rho_max": 0.9999999999998832
+      }
+    },
+    "outer": {
+      "Vanilla WoSt": {
+        "first_seed_rel": 0.02378222505434914,
+        "mean_rel": 0.02270757862773396,
+        "rms_rel": 0.02274052565519384,
+        "relative_mse": 0.0005171315070745293,
+        "relative_variance": 0.000522472486152287,
+        "ensemble_mean_rel": 0.00522623682076883,
+        "mc_se_of_mean": 0.005714414264342229,
+        "per_seed_min_rel": 0.020208134210731123,
+        "per_seed_max_rel": 0.024817172133092168,
+        "min_seed": 314168,
+        "max_seed": 314166
+      },
+      "DR.Walk": {
+        "first_seed_rel": 0.0028093294336238904,
+        "mean_rel": 0.0030386454345813956,
+        "rms_rel": 0.003046168517222035,
+        "relative_mse": 9.27914263531469e-06,
+        "relative_variance": 9.229507384907602e-06,
+        "ensemble_mean_rel": 0.0007915045558705469,
+        "mc_se_of_mean": 0.000759502607998633,
+        "per_seed_min_rel": 0.002662763459606551,
+        "per_seed_max_rel": 0.003436580625590665,
+        "min_seed": 314173,
+        "max_seed": 314162
+      },
+      "mse_ratio": 55.73052677371539,
+      "variance_ratio": 56.60892443800971,
+      "mse_ratio_95pct_bootstrap": [
+        50.91667583831132,
+        61.19121539577497
+      ],
+      "variance_ratio_95pct_bootstrap": [
+        51.624677219162095,
+        62.52529057490638
+      ],
+      "weighting": "Outer sensor residual u + 2 sin(2 theta), uniform arc length at 128 bins."
+    },
+    "seeds": [
+      314159,
+      314160,
+      314161,
+      314162,
+      314163,
+      314164,
+      314165,
+      314166,
+      314167,
+      314168,
+      314169,
+      314170,
+      314171,
+      314172,
+      314173,
+      314174
+    ],
+    "first_seed": 314159,
+    "baseline": "Vanilla WoSt (Ours w/o prior, beta=0)",
+    "method": "DR.Walk (Ours)",
+    "paired_paths": "Both scores accumulate on each shared C++ path. Frozen sensor residuals are method-specific. The two field and boundary adjoint queries use disjoint Philox keys.",
+    "bootstrap": {
+      "resamples": 4000,
+      "rng_seed": 44001,
+      "rng": "numpy.random.default_rng",
+      "cluster": "One whole seed for both methods, all locations and all outputs. Sample 16 seeds with replacement per draw.",
+      "interval": "95% percentile interval, linear quantiles 0.025 and 0.975. Numerator is Vanilla WoSt. Denominator is DR.Walk.",
+      "variance": "Recenter each resample and use ddof=1. All replicates verified using the weighted pair-distance identity and a separate centered Gram matrix.",
+      "draws": "results/paired_bootstrap.npz"
+    },
+    "inference_replay_seeds": 16
+  },
+  "artifacts": {
+    "ground_truth": "results/gt.npz",
+    "coarse": "results/coarse.npz",
+    "solves": "results/comsol_solves.csv",
+    "log": "build/batch.log",
+    "prior": "results/zero.npz",
+    "draws": "results/repeat_<seed>.npz",
+    "bootstrap": "results/paired_bootstrap.npz",
+    "summary": "summary.txt",
+    "verify": "zsh -f run_blind.sh --verify-only",
+    "reproduce": "zsh -f run_blind.sh",
+    "sha256": {
+      "ComsolBlind.java": "0117484283dba43dd90960666edff7ffb833a2e2bb9d09c43398ca46088765ff",
+      "benchmark.py": "708ebb8c2dfce2fb29777d810408c77b120c887a5813968bf316aadd112445df",
+      "evaluate_blind.py": "fac4a704d695181e5b0ed1f845fd4d5ac22e850145b4c1ae8a18157d0d2e3fd3",
+      "geometry_check.py": "da098e58399134879389cf190439ee7114a16cee2cd888d28d58ff808dac32b1",
+      "integrity.py": "40fcd69dcbf7864b03a82afd36992e351875ce39799912205e7cbd35ddbe3b4a",
+      "paired.py": "cbf49d6d87f2eb822cf900f5104e3708005617e221ff39a0310edf0f76b3a935",
+      "prior.py": "db6dfb095a6c5ff233086e7927e04c73fa813eb5a5bf71988fa3cf62d706dd37",
+      "problem.py": "62610c7134da2907c4356a721640bada3a5d87ce6e0bfa08fadfa92c1f8cd0fb",
+      "results/benchmark.json": "5df2f0b86a2f00ac1ef2415d18b38b4049f9a6d6472e0d3f38d2c274e10f03f8",
+      "results/coarse.npz": "82e0582b4483f28ab74bed9f1c3ad7081fd80c4248a4977d6567e0189f9b6923",
+      "results/comsol.diff": "9de4c7a90ec5717dcbf687a0b2cdef8e18a78e401189634bba24887bc914ef8b",
+      "results/comsol.json": "27cf8239b77111c25491508556bd79d32fe9663eaf8600c740d5daee3815da0a",
+      "results/comsol_solves.csv": "a1e0ae9ce0175270735671366343c262a3791457b2e693a89c670666d292313d",
+      "results/frozen_after.json": "76399070c29f19bdce9db27f5c05ed731e21c3029e1698425888bcd66fc12c69",
+      "results/frozen_before.json": "749733a3754b324c7a32aac60de8ba5429269c43fcda73bf70cf78d4ba54e040",
+      "results/geometry.json": "e091c7dfb4b4ab88c88eab27d55ddc82c3cfa0de9d74ef1ae22c2046fd445551",
+      "results/gt.npz": "59e38bf53be1838d639d8890291a91953602b679915726655217fa629456df6b",
+      "results/kernel.json": "d7555eb223feafb5073291c575160b2e5a0bcaf74c0c15472d4c1f224ac219d1",
+      "results/ood.json": "54cbd8a1c1447bce2682abcaa2889c8bdd8a153dda3ae0cbf852ff17e8bad8d2",
+      "results/paired_bootstrap.npz": "20f60ebfbe2d153d7c9f2ee738d5b287df8b3de8d784e27c2e3a0d60c07c1036",
+      "results/repeat_314159.json": "9d193a035ade8ad974c75cc005e22be5aed2782e7d64a1ca93d0ab7a417e1beb",
+      "results/repeat_314159.npz": "bcce3adb3b0233c78704cdab909f8d5252123cd121318aba48567439f2b6b228",
+      "results/repeat_314160.json": "58613066ba5e8532d08909429946384cefc30fffc7bcefd81ca748b0c90cf75f",
+      "results/repeat_314160.npz": "173dd3f63b496b572bb361db10316910732b746d5f5a9b89e3c0533523158067",
+      "results/repeat_314161.json": "79f1ed905e57b11a4591c066f7fd7c7a0482685bd99f0dfc5f0876c5f66ca9eb",
+      "results/repeat_314161.npz": "79596d7902fcd4afa6bc541993fb06997fd981d39a51a328955e37621920a6c7",
+      "results/repeat_314162.json": "5eb04af753f86a47d824ac948b2c4c8d0f97c9350f61a074d6ac9fc562b6139a",
+      "results/repeat_314162.npz": "b30200e94eb0dd634f8382f70084ff99f479b64a1a66bcd04cf311a86570b202",
+      "results/repeat_314163.json": "170b7d805d0756aedda37cd88646f1abb58f64239229d328bdf45c9c78c5b3fb",
+      "results/repeat_314163.npz": "7bbc59378fbb4f9a9798e73b6172ea97640a032e9d04c7fa02cc59f01c8e90ba",
+      "results/repeat_314164.json": "3a392dc7b3bb480bb6f346c39ada63c435934e0850854764a7df538480871c0c",
+      "results/repeat_314164.npz": "5547f1b8e4c406d724184ccc945287ffaa1bd266898a9dd2da2292a6deac9dea",
+      "results/repeat_314165.json": "2986e0354cdccbcf58f27686b9c59cf7af8918c2ee961cdb0bda225153721e3a",
+      "results/repeat_314165.npz": "8c8e378fe91aaa15616c3eb6bc41ce7645ce990f9e95337278e226e95b59e217",
+      "results/repeat_314166.json": "b10ce531a271895710dd35bfb3ded4a833b23516b1a5463caf35cb133c15c134",
+      "results/repeat_314166.npz": "00697d782080bc1da99738beba4d621c1bbc399a2f12ca64665ec94beff5d441",
+      "results/repeat_314167.json": "a80f69ad523bf8485008c1dc625ce6e7605589764be489d5d6326bd505f66b97",
+      "results/repeat_314167.npz": "8727eae8ad3c02a8f32f66bb451b640cd40c08e14b695d21642a8a0a7de3bfb4",
+      "results/repeat_314168.json": "e8ef8f87b455d4411f65cb6757583dbb9fb490faff380655a17b5df9129e87e2",
+      "results/repeat_314168.npz": "9ec12a38f74b511a29b1f22ab62012e8652f6cf86b8bb5def4938e7c5feae29d",
+      "results/repeat_314169.json": "9d9999cda9741531c13d42fb8c7fd5654c926f249a6a36612afccc83f62f9c5e",
+      "results/repeat_314169.npz": "a03d3f1ef2b835feea3909f39f9518ca0704e290675217a365bab12a2227ebd2",
+      "results/repeat_314170.json": "8f243c924bc32113061f1347e298dafa626a6175fadf150b7c8d3acdc53966c6",
+      "results/repeat_314170.npz": "0c402104a905b156bef6429a1026eb570a19865135e0ee48b2b80d18d180f553",
+      "results/repeat_314171.json": "47fb1e46fa2b478d9c0de66a07a87a694504b75add7ad1f4754e37b0daac512d",
+      "results/repeat_314171.npz": "41c2d98e2c5c2cd35c108bdf77df960c538295a5c995e812efb8c77326dd5df7",
+      "results/repeat_314172.json": "7ad6a7a0dc79b59686c06f0840c917b523e45bfc472c14361a3992098034709e",
+      "results/repeat_314172.npz": "c6b278527aa9f72fdf8dc3867c9dfe66bb193bc5c230be4d795442cf3edd2931",
+      "results/repeat_314173.json": "1ea8eeaeac24cab1eccb1e01828dea63f41346241b4ac611850c3c97a27f4439",
+      "results/repeat_314173.npz": "b7259db3f309314c7a8ae08a941ec4ca98c67fbf32adff3ae9167d63c01fa72d",
+      "results/repeat_314174.json": "288a2df3bff2fcc71c8a45cf5cc7e07e9dead8e9911bf234f250de04ceb90722",
+      "results/repeat_314174.npz": "c479ffbe14191ef39ed3dfa3a0d9cbd21bdb017f463c1d90750c99034fc07084",
+      "results/trace_128.csv": "d06e6fbc0d9a16606984e2bc25aeb1d32f991df4099b358f3fafeb33bc1f0662",
+      "results/trace_2048.csv": "46f13d23648af672ae23bc8f4b2f2d5b2dc07683beaf00e6741949408a3c31fd",
+      "results/trace_256.csv": "dc8d26da1c35ef563507eccb42c38334d2447f522a0b171940226d4c81935597",
+      "results/walker.diff": "e2ecef32647fd0c40a099e0117085c9d530ab8d7664673ba7851ef65d15d6932",
+      "results/zero.npz": "5008858de4cfc6047a5eb4bbcf4b02fbe7a8ac2d1dc4a6cbaaae1173fe2fa85f",
+      "run_comsol.py": "ff34109e31a6d3c1460ab170f95582d03929c3fbd4cd04be7a90564d7f9fca03",
+      "verify_blind.py": "e247c863ef421a8f61a7bcc05a29acee4b603f4f67aba2d2e7ca29de87440b2a",
+      "verify_reference.py": "2841a5a5a995f0af9538d6a55864bfdf97180590bc80dbb66cd68372b8fad845",
+      "walks.py": "dca15e7e9919184418f0d14d1a90a8e1b58e1793622a7e7649db89441e5bc9cc",
+      "wost2d_robin_blind.cpp": "388b541d8e04611c85bf2a6f928285c34159b578da61267fb64120505515ec46"
+    }
+  }
+}

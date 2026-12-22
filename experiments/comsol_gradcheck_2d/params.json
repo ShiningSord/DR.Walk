@@ -1,0 +1,3 @@
+{"h":1.5,"ur":0.0,"g":[0,0,0,4,0,0,0],"tgt":[0,0,0,0,-2,0,0],
+"g_expression":"4*cos(2*theta)","target_expression":"-2*sin(2*theta)","h_out":2,"sigma":4,"k":1,
+"source":"2+1.5*cos(pi*x)*sin(pi*y)","domain":"r(theta)<rho<1","r":"0.45*(1+0.22*cos(3*theta)+0.08*sin(2*theta))","normal":"conductor outward, into cavity","basis":["1","cos(theta)","sin(theta)","cos(2*theta)","sin(2*theta)","cos(3*theta)","sin(3*theta)"]}

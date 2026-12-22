@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "paper_ref": "Sec. 5.1, Fig. 6a-b, App. C.2, Tab. 2",
+  "note": "Frozen 2D Cartesian FNO prior trained exclusively on 352/32 strictly convex P1 FEM cases (zero m>=3 harmonics). Excluded from git and managed via setup_checkpoints.py, or retrained from scratch via `./reproduce.sh --mode train`.",
+  "checkpoints": {
+    "prior.pt": {
+      "family": "fno2d",
+      "role": "shared_primal_adjoint",
+      "model_class": "FNO2d",
+      "params": 58441,
+      "grid_shape": [97, 97],
+      "training_data": "352/32 strictly convex P1 FEM geometries (m<=2 only; sigma in [1.75, 2.75], h_R in [0.8, 1.0])",
+      "sha256": "83e54e37b62a7e99107c4326afe3c7d50816537ece29cf85216fe8a1442a103d",
+      "aliases": ["prior.pt"],
+      "url": "https://github.com/shiningsord/DR.Walk/releases/download/v1.0-phase2/prior.pt"
+    }
+  }
+}

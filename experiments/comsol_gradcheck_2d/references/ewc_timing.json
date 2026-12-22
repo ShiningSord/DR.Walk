@@ -1,0 +1,229 @@
+{
+  "note": "Frozen wost2d_robin.cpp has NO use_prior=0 / null-spline skip switch: build/wost2d.dylib unconditionally evaluates sp.eval<0..3> in paired mode on shared paths. Standalone C++ timings below come from ephemeral /tmp timing-only binaries compiled with identical clang++ -O3 flags (verified bitwise identical step counts and scores), deleted on exit.",
+  "python_overhead_sec": {
+    "fno_u_median": 0.010844437463674694,
+    "fno_lambda_median": 0.010649270552676171,
+    "lift_u_median": 0.0010681460262276232,
+    "lift_lambda_median": 0.0010490419808775187,
+    "online_1_fno_plus_lift": 0.01169831253355369,
+    "online_2_fno_plus_lift": 0.023610896023456007,
+    "trace_and_shape_reduction": 0.00032516702776774764
+  },
+  "frozen_paired_walk_sec": {
+    "lobe3_v1_k12": {
+      "median_sec": 5.840628125006333,
+      "mean_sec": 5.836005375254899,
+      "min_sec": 5.803793875849806,
+      "runs": [
+        {
+          "stream0": 0.013538833009079099,
+          "stream1_boundary": 2.5126606669509783,
+          "stream1_field": 0.48152016603853554,
+          "stream2": 2.83290845900774,
+          "total_walks_sec": 5.840628125006333,
+          "steps": 306909786
+        },
+        {
+          "stream0": 0.018687625066377223,
+          "stream1_boundary": 2.6157921669073403,
+          "stream1_field": 0.4785896249813959,
+          "stream2": 2.7505247079534456,
+          "total_walks_sec": 5.863594124908559,
+          "steps": 306909786
+        },
+        {
+          "stream0": 0.016831708955578506,
+          "stream1_boundary": 2.570496166939847,
+          "stream1_field": 0.4584640829125419,
+          "stream2": 2.758001917041838,
+          "total_walks_sec": 5.803793875849806,
+          "steps": 306909786
+        }
+      ]
+    },
+    "lobe3_v2b_k16": {
+      "median_sec": 5.859942707931623,
+      "mean_sec": 5.900795319195216,
+      "min_sec": 5.798605000716634,
+      "runs": [
+        {
+          "stream0": 0.017256332910619676,
+          "stream1_boundary": 2.755967332981527,
+          "stream1_field": 0.3920435830950737,
+          "stream2": 2.8785709999501705,
+          "total_walks_sec": 6.043838248937391,
+          "steps": 306872469
+        },
+        {
+          "stream0": 0.01622320804744959,
+          "stream1_boundary": 2.637266332982108,
+          "stream1_field": 0.38940729189198464,
+          "stream2": 2.8170458750100806,
+          "total_walks_sec": 5.859942707931623,
+          "steps": 306872469
+        },
+        {
+          "stream0": 0.01461708394344896,
+          "stream1_boundary": 2.6221712499391288,
+          "stream1_field": 0.3874664169270545,
+          "stream2": 2.774350249907002,
+          "total_walks_sec": 5.798605000716634,
+          "steps": 306872469
+        }
+      ]
+    },
+    "lobe4_v2b_k16": {
+      "median_sec": 6.200235583819449,
+      "mean_sec": 6.22305508357628,
+      "min_sec": 6.165614540921524,
+      "runs": [
+        {
+          "stream0": 0.014562209020368755,
+          "stream1_boundary": 2.819286833051592,
+          "stream1_field": 0.44540941691957414,
+          "stream2": 3.02405666699633,
+          "total_walks_sec": 6.303315125987865,
+          "steps": 340761296
+        },
+        {
+          "stream0": 0.014145666966214776,
+          "stream1_boundary": 2.7551640840247273,
+          "stream1_field": 0.4064292919356376,
+          "stream2": 3.0244965408928692,
+          "total_walks_sec": 6.200235583819449,
+          "steps": 340761296
+        },
+        {
+          "stream0": 0.013702791999094188,
+          "stream1_boundary": 2.767162207979709,
+          "stream1_field": 0.3980158749036491,
+          "stream2": 2.986733666039072,
+          "total_walks_sec": 6.165614540921524,
+          "steps": 340761296
+        }
+      ]
+    }
+  },
+  "standalone_3lobe_v2b_k16": {
+    "vanilla_walk_median_sec": 4.745781749836169,
+    "drw_walk_median_sec": 5.335569125018083,
+    "spline_eval_walk_ratio": 1.124276126942052,
+    "drw_total_online1_sec": 5.347592604579404,
+    "drw_total_online2_sec": 5.359505188069306,
+    "ewc_wall_ratio_online1": 1.1268096356862618,
+    "ewc_wall_ratio_online2": 1.1293197771377337,
+    "vanilla_runs": [
+      {
+        "stream0": 0.009401415940374136,
+        "stream1_boundary": 1.8927238329779357,
+        "stream1_field": 0.343616749974899,
+        "stream2": 2.401209875009954,
+        "total_walks_sec": 4.646951873903163,
+        "steps": 306872469
+      },
+      {
+        "stream0": 0.011980541050434113,
+        "stream1_boundary": 2.109228332992643,
+        "stream1_field": 0.36129262507893145,
+        "stream2": 2.344114665989764,
+        "total_walks_sec": 4.826616165111773,
+        "steps": 306872469
+      },
+      {
+        "stream0": 0.013312208000570536,
+        "stream1_boundary": 2.1527452919399366,
+        "stream1_field": 0.3217392499791458,
+        "stream2": 2.2579849999165162,
+        "total_walks_sec": 4.745781749836169,
+        "steps": 306872469
+      }
+    ],
+    "drw_runs": [
+      {
+        "stream0": 0.015123374992981553,
+        "stream1_boundary": 2.557770207989961,
+        "stream1_field": 0.37363141600508243,
+        "stream2": 2.6455327910371125,
+        "total_walks_sec": 5.592057790025137,
+        "steps": 306872469
+      },
+      {
+        "stream0": 0.013758249930106103,
+        "stream1_boundary": 2.401619208045304,
+        "stream1_field": 0.36314475000835955,
+        "stream2": 2.557046917034313,
+        "total_walks_sec": 5.335569125018083,
+        "steps": 306872469
+      },
+      {
+        "stream0": 0.013663916965015233,
+        "stream1_boundary": 2.4270122919697315,
+        "stream1_field": 0.3715311660198495,
+        "stream2": 2.5049771670019254,
+        "total_walks_sec": 5.317184541956522,
+        "steps": 306872469
+      }
+    ]
+  },
+  "standalone_3lobe_v1_k12": {
+    "vanilla_walk_median_sec": 4.480939040891826,
+    "drw_walk_median_sec": 5.145586124970578,
+    "spline_eval_walk_ratio": 1.148327633563716,
+    "drw_total_online1_sec": 5.157609604531899,
+    "drw_total_online2_sec": 5.169522188021801,
+    "ewc_wall_ratio_online1": 1.151010883536902,
+    "ewc_wall_ratio_online2": 1.153669385110164,
+    "vanilla_runs": [
+      {
+        "stream0": 0.013078040909022093,
+        "stream1_boundary": 1.9701090840389952,
+        "stream1_field": 0.3747472909744829,
+        "stream2": 2.123004624969326,
+        "total_walks_sec": 4.480939040891826,
+        "steps": 306909786
+      },
+      {
+        "stream0": 0.013971292064525187,
+        "stream1_boundary": 2.048767125001177,
+        "stream1_field": 0.37200541608035564,
+        "stream2": 2.3729629170848057,
+        "total_walks_sec": 4.807706750230864,
+        "steps": 306909786
+      },
+      {
+        "stream0": 0.014408833114430308,
+        "stream1_boundary": 2.036500124959275,
+        "stream1_field": 0.35108945902902633,
+        "stream2": 2.069639040972106,
+        "total_walks_sec": 4.471637458074838,
+        "steps": 306909786
+      }
+    ],
+    "drw_runs": [
+      {
+        "stream0": 0.015680457931011915,
+        "stream1_boundary": 2.308212500065565,
+        "stream1_field": 0.39933749998454005,
+        "stream2": 2.4223556669894606,
+        "total_walks_sec": 5.145586124970578,
+        "steps": 306909786
+      },
+      {
+        "stream0": 0.015763791045174003,
+        "stream1_boundary": 2.449517917004414,
+        "stream1_field": 0.4078811670187861,
+        "stream2": 2.382291750051081,
+        "total_walks_sec": 5.255454625119455,
+        "steps": 306909786
+      },
+      {
+        "stream0": 0.015178750036284328,
+        "stream1_boundary": 2.281710874987766,
+        "stream1_field": 0.4175304160453379,
+        "stream2": 2.4040826249402016,
+        "total_walks_sec": 5.11850266600959,
+        "steps": 306909786
+      }
+    ]
+  }
+}
