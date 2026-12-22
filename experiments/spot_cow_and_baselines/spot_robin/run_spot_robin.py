@@ -1192,7 +1192,7 @@ def main() -> None:
             v_ck, f_ck = load_obj(ck_mesh_path)
             sc_ck = scene_from_params_dict(ck["scene_params"], sc_gt)
             tag = str(ck["tag"])
-            lbl = f"{run_key}_{tag}"
+            lbl = run_key if run_key.endswith(f"_{tag}") else f"{run_key}_{tag}"
             rec, u_ck_cv, _ = score_l4_checkpoint(
                 sc_ck, sc_gt, v_spot, f_spot, m_spot, u_ref, se_ref, areas_box, v_ck, f_ck,
                 label=lbl,

@@ -223,7 +223,12 @@ def main() -> None:
         jobs.append(("reswost_360", scene_from_params_dict(rw_map["reswost_l4_100"]["scene_params"], sc_gt), rw360_obj))
     ceil_obj = args.mesh_dir / "reswost_l4_ceiling.obj"
     if ceil_obj.exists():
-        jobs.append(("reswost_ceiling", scene_from_params_dict(cl_map["reswost_l4_ceiling"]["scene_params"], sc_gt), ceil_obj))
+        ceil_entry = (
+            cl_map.get("reswost_l4_ceiling")
+            or cl_map.get("reswost_l4_ceiling_ceiling")
+            or bs["reswost_l4_ceiling"][-1]
+        )
+        jobs.append(("reswost_ceiling", scene_from_params_dict(ceil_entry["scene_params"], sc_gt), ceil_obj))
 
     for idx, (pref, sc, obj_p) in enumerate(jobs):
         v, f = load_obj(obj_p)

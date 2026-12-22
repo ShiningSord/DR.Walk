@@ -426,7 +426,11 @@ def build_showcase_figure(
     r_mid = rw_map["reswost_l4_004"]
     r100 = rw_map["reswost_l4_100"]
     v100 = van_map["vanilla_l4_100"]
-    c725 = ceil_map["reswost_l4_ceiling"]
+    c725 = (
+        ceil_map.get("reswost_l4_ceiling")
+        or ceil_map.get("reswost_l4_ceiling_ceiling")
+        or bs["reswost_l4_ceiling"][-1]
+    )
 
     ratio_360 = float(v100["loss_cv"]["unbiased"]) / max(float(r100["loss_cv"]["unbiased"]), 1e-30)
     if verify_locked:
