@@ -1,0 +1,127 @@
+{
+  "benchmark": "icml_sculpt_3d_360s",
+  "paper_ref": "Fig. 1, Sec. 5.3, Fig. 8a-b, Tab. 4 (App. D.2)",
+  "budget_s": 360.0,
+  "grid_shape": [108, 18, 36],
+  "geometry_pipeline": {
+    "d_min_grad": 0.042,
+    "d_min_step": 0.012,
+    "area_reg_start": 0.00035,
+    "area_reg_end": 0.00010,
+    "area_reg_zero_frac": 0.85,
+    "wall_margin_y": 0.016,
+    "wall_margin_z": 0.025,
+    "wall_cushion": 0.008,
+    "min_normal_dot": 0.05,
+    "min_dihedral_dot": -0.85,
+    "min_dihedral_deg": 36.0,
+    "stage_cuts": [0.25, 0.50, 0.75],
+    "disp_stages": [0.0090, 0.0060, 0.0035, 0.0020],
+    "remesh_events": [
+      [0.06, 0.0220, 2, 0.30],
+      [0.14, 0.0200, 2, 0.28],
+      [0.22, 0.0185, 2, 0.26],
+      [0.31, 0.0172, 2, 0.24],
+      [0.40, 0.0160, 2, 0.22],
+      [0.50, 0.0150, 2, 0.20],
+      [0.60, 0.0143, 2, 0.18],
+      [0.70, 0.0138, 2, 0.16],
+      [0.80, 0.0135, 2, 0.14]
+    ],
+    "checkpoint_milestones": [
+      [0.00, "000"],
+      [0.06, "006"],
+      [0.30, "030"],
+      [0.50, "050"],
+      [1.00, "100"]
+    ]
+  },
+  "methods": {
+    "pure_fno": {
+      "label": "Fast Pure 3D FNO (LR-tuned, 360 s)",
+      "kind": "pure_neural",
+      "surrogate": "fno",
+      "lr_init": 0.0006,
+      "lr_min": 0.00006,
+      "decay_start": 0.12,
+      "lam_stages": [9.0, 6.0, 4.0, 2.8]
+    },
+    "pure_resunet": {
+      "label": "Fast Pure 3D ResUNet (LR-tuned, 360 s)",
+      "kind": "pure_neural",
+      "surrogate": "resunet",
+      "lr_init": 0.0050,
+      "lr_min": 0.00050,
+      "decay_start": 0.12,
+      "lam_stages": [9.0, 6.0, 4.0, 2.8]
+    },
+    "no_prior": {
+      "label": "Ours w/o prior (No CV, 360 s)",
+      "kind": "walk",
+      "prior_kind": "none",
+      "surface_control": false,
+      "lr_init": 0.0160,
+      "lr_min": 0.00040,
+      "decay_start": 0.12,
+      "lam_stages": [10.0, 6.5, 4.5, 3.2],
+      "walk_stages": [
+        {"walks_box": 32,  "walks_src": 16, "walks_robin_scalar": 12, "walks_robin_tan": 6, "walks_neumann_scalar": 12, "walks_neumann_tan": 6, "walks_dirichlet": 16, "batch_C": 320, "batch_L": 320},
+        {"walks_box": 64,  "walks_src": 24, "walks_robin_scalar": 16, "walks_robin_tan": 8, "walks_neumann_scalar": 16, "walks_neumann_tan": 8, "walks_dirichlet": 24, "batch_C": 384, "batch_L": 384},
+        {"walks_box": 144, "walks_src": 24, "walks_robin_scalar": 16, "walks_robin_tan": 8, "walks_neumann_scalar": 16, "walks_neumann_tan": 8, "walks_dirichlet": 24, "batch_C": 384, "batch_L": 384},
+        {"walks_box": 384, "walks_src": 32, "walks_robin_scalar": 16, "walks_robin_tan": 8, "walks_neumann_scalar": 16, "walks_neumann_tan": 8, "walks_dirichlet": 32, "batch_C": 448, "batch_L": 448}
+      ],
+      "seed_offset": 510000
+    },
+    "drwalk_fno": {
+      "label": "DR.Walk + 3D FNO (Convex-OOD, 360 s)",
+      "kind": "walk",
+      "prior_kind": "fno",
+      "surface_control": true,
+      "lr_init": 0.0180,
+      "lr_min": 0.00040,
+      "decay_start": 0.12,
+      "lam_stages": [8.5, 5.4, 3.4, 2.2],
+      "walk_stages": [
+        {"walks_box": 24,  "walks_src": 16, "walks_robin_scalar": 10, "walks_robin_tan": 6, "walks_neumann_scalar": 10, "walks_neumann_tan": 6, "walks_dirichlet": 16, "batch_C": 256, "batch_L": 256},
+        {"walks_box": 64,  "walks_src": 16, "walks_robin_scalar": 12, "walks_robin_tan": 6, "walks_neumann_scalar": 12, "walks_neumann_tan": 6, "walks_dirichlet": 16, "batch_C": 320, "batch_L": 320},
+        {"walks_box": 128, "walks_src": 24, "walks_robin_scalar": 16, "walks_robin_tan": 8, "walks_neumann_scalar": 16, "walks_neumann_tan": 8, "walks_dirichlet": 24, "batch_C": 384, "batch_L": 384},
+        {"walks_box": 384, "walks_src": 24, "walks_robin_scalar": 16, "walks_robin_tan": 8, "walks_neumann_scalar": 16, "walks_neumann_tan": 8, "walks_dirichlet": 24, "batch_C": 384, "batch_L": 384}
+      ],
+      "seed_offset": 610000
+    },
+    "drwalk_resunet": {
+      "label": "DR.Walk + OOD 3D ResUNet (360 s)",
+      "kind": "walk",
+      "prior_kind": "resunet",
+      "surface_control": true,
+      "lr_init": 0.0180,
+      "lr_min": 0.00040,
+      "decay_start": 0.12,
+      "lam_stages": [8.5, 5.2, 3.2, 2.0],
+      "walk_stages": [
+        {"walks_box": 24,  "walks_src": 16, "walks_robin_scalar": 10, "walks_robin_tan": 6, "walks_neumann_scalar": 10, "walks_neumann_tan": 6, "walks_dirichlet": 16, "batch_C": 256, "batch_L": 256},
+        {"walks_box": 48,  "walks_src": 16, "walks_robin_scalar": 12, "walks_robin_tan": 6, "walks_neumann_scalar": 12, "walks_neumann_tan": 6, "walks_dirichlet": 16, "batch_C": 320, "batch_L": 320},
+        {"walks_box": 112, "walks_src": 24, "walks_robin_scalar": 16, "walks_robin_tan": 8, "walks_neumann_scalar": 16, "walks_neumann_tan": 8, "walks_dirichlet": 24, "batch_C": 384, "batch_L": 384},
+        {"walks_box": 320, "walks_src": 24, "walks_robin_scalar": 16, "walks_robin_tan": 8, "walks_neumann_scalar": 16, "walks_neumann_tan": 8, "walks_dirichlet": 24, "batch_C": 384, "batch_L": 384}
+      ],
+      "seed_offset": 710000
+    },
+    "drwalk_fvm": {
+      "label": "DR.Walk + Coarse FVM Prior (360 s)",
+      "kind": "walk",
+      "prior_kind": "fvm",
+      "surface_control": true,
+      "lr_init": 0.0180,
+      "lr_min": 0.00040,
+      "decay_start": 0.12,
+      "lam_stages": [8.5, 5.2, 3.2, 2.0],
+      "walk_stages": [
+        {"walks_box": 24,  "walks_src": 16, "walks_robin_scalar": 10, "walks_robin_tan": 6, "walks_neumann_scalar": 10, "walks_neumann_tan": 6, "walks_dirichlet": 16, "batch_C": 256, "batch_L": 256},
+        {"walks_box": 48,  "walks_src": 16, "walks_robin_scalar": 12, "walks_robin_tan": 6, "walks_neumann_scalar": 12, "walks_neumann_tan": 6, "walks_dirichlet": 16, "batch_C": 320, "batch_L": 320},
+        {"walks_box": 112, "walks_src": 24, "walks_robin_scalar": 16, "walks_robin_tan": 8, "walks_neumann_scalar": 16, "walks_neumann_tan": 8, "walks_dirichlet": 24, "batch_C": 384, "batch_L": 384},
+        {"walks_box": 320, "walks_src": 24, "walks_robin_scalar": 16, "walks_robin_tan": 8, "walks_neumann_scalar": 16, "walks_neumann_tan": 8, "walks_dirichlet": 24, "batch_C": 384, "batch_L": 384}
+      ],
+      "seed_offset": 810000
+    }
+  }
+}

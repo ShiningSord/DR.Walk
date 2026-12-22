@@ -1,0 +1,25 @@
+{
+  "experiment": "dual_channel_split_ablation",
+  "paper_ref": "Tab. 3 (App. D.1)",
+  "repeats": 16,
+  "faces_per_block": 192,
+  "walks_box": 24,
+  "slot_src_mult": 3,
+  "beta_max": 1.25,
+  "grid_shape": [108, 18, 36],
+  "states": ["000", "050"],
+  "walks_surface": {
+    "walks_src": 24,
+    "walks_robin_scalar": 8,
+    "walks_robin_tan": 4,
+    "walks_neumann_scalar": 6,
+    "walks_neumann_tan": 4,
+    "walks_dirichlet": 16
+  },
+  "stencil": {
+    "ell_dir": 0.002,
+    "quad_order_dir": 2,
+    "delta_n_s": 0.0001,
+    "delta_tan": 0.006
+  }
+}

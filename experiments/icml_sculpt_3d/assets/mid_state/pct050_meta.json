@@ -1,0 +1,30 @@
+{
+  "tag": "050",
+  "target_frac": 0.5,
+  "elapsed_s": 181.18157282922766,
+  "step": 158,
+  "physics_map": {
+    "I": "source",
+    "C": "robin",
+    "M": "dirichlet",
+    "L": "neumann"
+  },
+  "n_verts": {
+    "I": 643,
+    "C": 738,
+    "M": 915,
+    "L": 619
+  },
+  "n_faces": {
+    "I": 1282,
+    "C": 1472,
+    "M": 1826,
+    "L": 1234
+  },
+  "mesh_files": {
+    "I": "pct050_I.obj",
+    "C": "pct050_C.obj",
+    "M": "pct050_M.obj",
+    "L": "pct050_L.obj"
+  }
+}

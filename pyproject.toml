@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drwalk"
+version = "0.1.0"
+description = "DR.Walk: Differentiable Residual Walks Beyond Surrogate Bias"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Zixiao Wang", email = "zixiaowang97@gmail.com" },
+]
+keywords = [
+    "pde",
+    "walk-on-stars",
+    "monte-carlo",
+    "control-variates",
+    "neural-operators",
+    "inverse-design",
+    "shape-optimization",
+    "metal",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "torch>=2.8",
+    "matplotlib>=3.8",
+    "scikit-image>=0.22",
+]
+
+[project.urls]
+Homepage = "https://github.com/shiningsord/DR.Walk"
+Repository = "https://github.com/shiningsord/DR.Walk"
+Author = "https://shiningsord.github.io/"
+
+[project.optional-dependencies]
+render = [
+    "mitsuba>=3.5",
+    "pillow>=10.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["drwalk*", "experiments*"]
+
+[tool.setuptools.package-data]
+"*" = [
+    "*.metal",
+    "*.mm",
+    "*.h",
+    "*.cpp",
+    "Makefile",
+    "*.sh",
+    "*.json",
+    "*.obj",
+    "*.npz",
+    "*.png",
+    "*.sha256",
+    "*.java",
+    "*.md",
+    "*/*.metal",
+    "*/*.mm",
+    "*/*.h",
+    "*/*.cpp",
+    "*/Makefile",
+    "*/*.sh",
+    "*/*.json",
+    "*/*.obj",
+    "*/*.npz",
+    "*/*.png",
+    "*/*.sha256",
+    "*/*.java",
+    "*/*.md",
+    "*/*/*.json",
+    "*/*/*.obj",
+    "*/*/*.npz",
+    "*/*/*.png",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["experiments/icml_sculpt_3d/tests"]
+python_files = ["test_*.py"]
+addopts = "-v"

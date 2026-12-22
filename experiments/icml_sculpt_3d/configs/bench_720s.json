@@ -1,0 +1,88 @@
+{
+  "benchmark": "icml_sculpt_3d_720s",
+  "paper_ref": "Tab. 4 & Fig. 10 (App. D.2)",
+  "budget_s": 720.0,
+  "grid_shape": [108, 18, 36],
+  "geometry_pipeline": {
+    "d_min_grad": 0.042,
+    "d_min_step": 0.012,
+    "area_reg_start": 0.00035,
+    "area_reg_end": 0.00010,
+    "area_reg_zero_frac": 0.85,
+    "wall_margin_y": 0.016,
+    "wall_margin_z": 0.025,
+    "wall_cushion": 0.008,
+    "min_normal_dot": 0.05,
+    "min_dihedral_dot": -0.85,
+    "min_dihedral_deg": 36.0,
+    "stage_cuts": [0.18, 0.36, 0.56, 0.78],
+    "disp_stages": [0.0090, 0.0065, 0.0040, 0.0022, 0.0013],
+    "remesh_events": [
+      [0.05, 0.0220, 2, 0.30],
+      [0.11, 0.0205, 2, 0.28],
+      [0.18, 0.0190, 2, 0.26],
+      [0.25, 0.0178, 2, 0.24],
+      [0.32, 0.0168, 2, 0.22],
+      [0.40, 0.0158, 2, 0.20],
+      [0.48, 0.0150, 2, 0.18],
+      [0.56, 0.0143, 2, 0.16],
+      [0.64, 0.0137, 2, 0.15],
+      [0.72, 0.0132, 2, 0.14],
+      [0.80, 0.0128, 2, 0.12]
+    ],
+    "checkpoint_milestones": [
+      [0.00, "000"],
+      [0.25, "025"],
+      [0.50, "050"],
+      [0.75, "075"],
+      [1.00, "100"]
+    ]
+  },
+  "methods": {
+    "pure_fno": {
+      "label": "Fast Pure 3D FNO (720 s)",
+      "kind": "pure_neural",
+      "surrogate": "fno",
+      "lr_init": 0.0006,
+      "lr_min": 0.00004,
+      "decay_start": 0.10,
+      "lam_stages": [9.0, 6.0, 4.0, 2.8, 2.4]
+    },
+    "no_prior": {
+      "label": "Ours w/o prior (720 s)",
+      "kind": "walk",
+      "prior_kind": "none",
+      "surface_control": false,
+      "lr_init": 0.0160,
+      "lr_min": 0.00025,
+      "decay_start": 0.10,
+      "lam_stages": [10.0, 6.5, 4.5, 3.2, 2.6],
+      "walk_stages": [
+        {"walks_box": 32,  "walks_src": 16, "walks_robin_scalar": 12, "walks_robin_tan": 6,  "walks_neumann_scalar": 12, "walks_neumann_tan": 6,  "walks_dirichlet": 16, "batch_C": 320, "batch_L": 320},
+        {"walks_box": 64,  "walks_src": 24, "walks_robin_scalar": 16, "walks_robin_tan": 8,  "walks_neumann_scalar": 16, "walks_neumann_tan": 8,  "walks_dirichlet": 24, "batch_C": 384, "batch_L": 384},
+        {"walks_box": 144, "walks_src": 24, "walks_robin_scalar": 16, "walks_robin_tan": 8,  "walks_neumann_scalar": 16, "walks_neumann_tan": 8,  "walks_dirichlet": 24, "batch_C": 384, "batch_L": 384},
+        {"walks_box": 384, "walks_src": 32, "walks_robin_scalar": 20, "walks_robin_tan": 10, "walks_neumann_scalar": 20, "walks_neumann_tan": 10, "walks_dirichlet": 32, "batch_C": 448, "batch_L": 448},
+        {"walks_box": 768, "walks_src": 36, "walks_robin_scalar": 24, "walks_robin_tan": 12, "walks_neumann_scalar": 24, "walks_neumann_tan": 12, "walks_dirichlet": 36, "batch_C": 448, "batch_L": 448}
+      ],
+      "seed_offset": 1510000
+    },
+    "drwalk_fno": {
+      "label": "DR.Walk + 3D FNO (720 s)",
+      "kind": "walk",
+      "prior_kind": "fno",
+      "surface_control": true,
+      "lr_init": 0.0180,
+      "lr_min": 0.00025,
+      "decay_start": 0.10,
+      "lam_stages": [8.5, 5.4, 3.4, 2.2, 1.7],
+      "walk_stages": [
+        {"walks_box": 24,  "walks_src": 16, "walks_robin_scalar": 10, "walks_robin_tan": 6,  "walks_neumann_scalar": 10, "walks_neumann_tan": 6,  "walks_dirichlet": 16, "batch_C": 256, "batch_L": 256},
+        {"walks_box": 64,  "walks_src": 16, "walks_robin_scalar": 12, "walks_robin_tan": 6,  "walks_neumann_scalar": 12, "walks_neumann_tan": 6,  "walks_dirichlet": 16, "batch_C": 320, "batch_L": 320},
+        {"walks_box": 128, "walks_src": 24, "walks_robin_scalar": 16, "walks_robin_tan": 8,  "walks_neumann_scalar": 16, "walks_neumann_tan": 8,  "walks_dirichlet": 24, "batch_C": 384, "batch_L": 384},
+        {"walks_box": 384, "walks_src": 24, "walks_robin_scalar": 20, "walks_robin_tan": 10, "walks_neumann_scalar": 20, "walks_neumann_tan": 10, "walks_dirichlet": 24, "batch_C": 384, "batch_L": 384},
+        {"walks_box": 768, "walks_src": 32, "walks_robin_scalar": 24, "walks_robin_tan": 12, "walks_neumann_scalar": 24, "walks_neumann_tan": 12, "walks_dirichlet": 32, "batch_C": 448, "batch_L": 448}
+      ],
+      "seed_offset": 1610000
+    }
+  }
+}

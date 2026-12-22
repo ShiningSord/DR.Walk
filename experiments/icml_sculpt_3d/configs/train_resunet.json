@@ -1,0 +1,30 @@
+{
+  "model": "resunet3d",
+  "paper_ref": "Tab. 2 (App. C.3)",
+  "dataset": {
+    "family": "non_letter_5_primitives",
+    "n_train": 1200,
+    "n_val": 200,
+    "adj_per_scene": 2,
+    "seed": 202604,
+    "fvm_rtol": 1e-7,
+    "grid_shape": [108, 18, 36]
+  },
+  "architecture": {
+    "widths": [16, 32, 64, 192],
+    "bottleneck_blocks": 3,
+    "sigma": 36.0
+  },
+  "training": {
+    "epochs_primal": 28,
+    "epochs_adjoint": 16,
+    "batch_size": 8,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "seed": 202604,
+    "grad_weight": 0.10,
+    "lap_weight": 0.02,
+    "box_weight": 0.20,
+    "ema_decay": 0.995
+  }
+}

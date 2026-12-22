@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "paper_ref": "Fig. 1, Sec. 5.3, Fig. 8a-c, Tab. 2-4, App. D.1-D.2, Fig. 10",
+  "note": "Large neural surrogate checkpoints (>18 MB each) are excluded from git and managed via setup_checkpoints.py. Coarse FVM and No-Prior methods run with zero checkpoint downloads.",
+  "checkpoints": {
+    "primal_fno.pt": {
+      "family": "fno3d",
+      "role": "primal",
+      "model_class": "Primal3DFNO",
+      "params": 31466113,
+      "grid_shape": [108, 18, 36],
+      "training_data": "1,000/200 strictly convex 3D primitives (0 letters)",
+      "sha256": "2222df74233d9a868b976b7ecffb7ea0c9a99ce30b4a899fde471421054b25b0",
+      "aliases": ["primal_fno.pt"],
+      "url": "https://github.com/shiningsord/DR.Walk/releases/download/v1.0-phase1/primal_fno.pt"
+    },
+    "adjoint_fno.pt": {
+      "family": "fno3d",
+      "role": "adjoint",
+      "model_class": "Adjoint3DFNO",
+      "params": 31466113,
+      "grid_shape": [108, 18, 36],
+      "training_data": "1,000/200 strictly convex 3D primitives (2,000/400 adjoint pairs, 0 letters)",
+      "sha256": "50ec1d387e8dc4b7424c5035af739fe763f969de02af5a8b768e06560e8f305b",
+      "aliases": ["adjoint_fno.pt"],
+      "url": "https://github.com/shiningsord/DR.Walk/releases/download/v1.0-phase1/adjoint_fno.pt"
+    },
+    "primal_resunet.pt": {
+      "family": "resunet3d",
+      "role": "primal",
+      "model_class": "Primal3DNet",
+      "params": 6572561,
+      "grid_shape": [108, 18, 36],
+      "training_data": "1,200/200 non-letter 3D primitives (0 letters)",
+      "sha256": "98162630183507d920dbcc1d0937eecafcc3cbe800025fab507f7f0d802ccda6",
+      "aliases": ["primal_resunet.pt", "primal_net.pt"],
+      "url": "https://github.com/shiningsord/DR.Walk/releases/download/v1.0-phase1/primal_resunet.pt"
+    },
+    "adjoint_resunet.pt": {
+      "family": "resunet3d",
+      "role": "adjoint",
+      "model_class": "Adjoint3DNet",
+      "params": 6573105,
+      "grid_shape": [108, 18, 36],
+      "training_data": "1,200/200 non-letter 3D primitives (2,400/400 adjoint pairs, 0 letters)",
+      "sha256": "1f4b7218a3d3ed29ee004fe10f3f415d424e7242889e8ad9a9c2bc8c4b1d4d48",
+      "aliases": ["adjoint_resunet.pt", "adjoint_net.pt"],
+      "url": "https://github.com/shiningsord/DR.Walk/releases/download/v1.0-phase1/adjoint_resunet.pt"
+    },
+    "pscaling_primal_op.pt": {
+      "family": "pscaling_unet3d",
+      "role": "primal",
+      "model_class": "PrimalOperator3D",
+      "params": 1801554,
+      "grid_shape": [32, 32, 32],
+      "training_data": "700/100 3D geometric primitives (Fig. 8c 3D Mode-B p-scaling)",
+      "sha256": "9e9742922db2decdcd0a05645d9a1b27aa20773e8c2b091450419d3dd4ca788b",
+      "aliases": ["pscaling_primal_op.pt", "primal_op.pt"],
+      "url": "https://github.com/shiningsord/DR.Walk/releases/download/v1.0-phase1/pscaling_primal_op.pt"
+    },
+    "pscaling_adjoint_op.pt": {
+      "family": "pscaling_unet3d",
+      "role": "adjoint",
+      "model_class": "AdjointOperator3D",
+      "params": 1532368,
+      "grid_shape": [32, 32, 32],
+      "training_data": "700/100 3D geometric primitives (1,400/200 adjoint flux pairs, Fig. 8c)",
+      "sha256": "1a543e32379991a5aa29fcbf5a7aaf346ede94422d26cc55b9cfd5b3c30bbc8b",
+      "aliases": ["pscaling_adjoint_op.pt", "adjoint_op.pt"],
+      "url": "https://github.com/shiningsord/DR.Walk/releases/download/v1.0-phase1/pscaling_adjoint_op.pt"
+    }
+  }
+}

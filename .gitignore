@@ -1,0 +1,49 @@
+# Python caches & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Native Metal / C++ build artifacts
+.build/
+*.dylib
+*.so
+*.o
+*.air
+*.metallib
+*.tmp
+
+# Experiment outputs, caches, and large binary artifacts
+outputs/
+experiments/*/outputs/
+experiments/*/data/
+experiments/*/logs/
+experiments/*/render_cache/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.h5
+*.hdf5
+
+# OS & editor clutter
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+.vscode/
+.idea/
+*.swp
+*~

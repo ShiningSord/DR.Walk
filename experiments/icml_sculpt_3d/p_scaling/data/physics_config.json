@@ -1,0 +1,7 @@
+{
+  "k": 1.0,
+  "sigma": 8.0,
+  "h": 8.0,
+  "M": 24,
+  "selection": "Largest noise-corrected Spot\u2013Taubin SNR at at least 80% of best asset throughput"
+}
