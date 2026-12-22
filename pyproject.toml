@@ -28,6 +28,10 @@ dependencies = [
     "torch>=2.8",
     "matplotlib>=3.8",
     "scikit-image>=0.22",
+    "h5py>=3.10",
+    "mpmath>=1.3",
+    "Pillow>=10.0",
+    "cycler>=0.12",
 ]
 
 [project.urls]
@@ -46,7 +50,7 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["drwalk*", "experiments*"]
+include = ["drwalk*", "experiments*", "paper_schematics*"]
 
 [tool.setuptools.package-data]
 "*" = [
@@ -83,6 +87,6 @@ include = ["drwalk*", "experiments*"]
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["experiments/icml_sculpt_3d/tests"]
+testpaths = ["experiments", "paper_schematics"]
 python_files = ["test_*.py"]
 addopts = "-v"

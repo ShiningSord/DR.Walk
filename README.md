@@ -8,7 +8,7 @@ Official open-source implementation of **DR.Walk** (*Differentiable Residual Wal
   <img src="experiments/icml_sculpt_3d/assets/teaser_preview.png" alt="DR.Walk 3D Four-Physics Inverse Sculpting Teaser (Fig. 1)" width="96%"/>
 </p>
 
-**Phase 1 (Available Now):** Complete, standalone, one-click reproducible **3D Four-Physics Inverse Sculpting & Mode-B $p$-Scaling** suite (**Fig. 1**, **Sec. 5.3**, **Fig. 8a–c**, **Tab. 2–4**, **App. D.1–D.2**, **Fig. 10**, and **App. C.1–C.3**), featuring our native Apple Metal Walk-on-Stars / Walkin' Robin engines, biharmonic DCT-II Sobolev lifting, LargeSteps + VectorAdam + Botsch–Kobbelt watertight mesh pipeline, GPU Metal LBVH Fast-SDF autograd, prospective Eq. (19) Dirichlet curvature verification, 3D Mode-B $p$-scaling ($p \in \{126, 486, 1926, 7686\}$), and frozen 3D FNO / 3D ResUNet / Coarse FVM priors.
+**Branch `internal/all-experiments` (Full 6-Suite Verified Tree):** Contains all 6 strictly decoupled paper benchmark suites plus all 7 standalone method schematic generators (`paper_schematics/`), stacked cleanly as atomic per-suite commits on top of the pure Phase 1 public branch **`main`** (`experiments/icml_sculpt_3d/`). To publish Phase 1 first without exposing Phases 2–6 history, push **`main`** directly (`git push -u origin main`), then cherry-pick or fast-forward subsequent phases from `internal/all-experiments` onto `main` as you release them.
 
 ---
 
@@ -120,31 +120,34 @@ Every benchmark under `experiments/` is **strictly decoupled**: it imports only 
 │   ├── fast_sdf.py                     # GPU Metal LBVH Fast-SDF autograd & exact fallback
 │   └── viz_style.py                    # Shared publication matplotlib style & palette
 ├── experiments/
-│   ├── icml_sculpt_3d/                 # Phase 1: 3D Four-Physics Sculpting, Curvature & p-Scaling (COMPLETE)
+│   ├── icml_sculpt_3d/                 # Phase 1: 3D Four-Physics Sculpting, Curvature & p-Scaling
 │   │   ├── p_scaling/                  # Fig. 8c 3D Mode-B p-scaling engine, models & reference data
 │   │   └── verify_curvature.py         # App. D.1 analytical shell & 8-shape Dirichlet curvature audit
-│   ├── comsol_gradcheck_2d/            # Phase 2: 2D COMSOL gradient verification (staged)
-│   ├── pdebench_darcy/                 # Phase 3: PDEBench 2D Darcy ablations (staged)
-│   ├── v100_heatsink_3d/               # Phase 4: 3D V100 copper heatsink (staged)
-│   ├── spot_cow_and_baselines/         # Phase 5: Spot Cow & DiffWoS/DWoSt baselines (staged)
-│   └── ktc2023_eit/                    # Phase 6: Real-lab KTC 2023 saline-tank EIT (staged)
+│   ├── comsol_gradcheck_2d/            # Phase 2: 2D COMSOL gradient verification (Sec. 5.1, Fig. 6)
+│   ├── pdebench_darcy/                 # Phase 3: PDEBench 2D Darcy ablations (Sec. 5.2, Fig. 7, App. E.1)
+│   ├── v100_heatsink_3d/               # Phase 4: 3D V100 copper heatsink (Sec. 5.4, Fig. 9, App. E.2)
+│   ├── spot_cow_and_baselines/         # Phase 5: Spot Cow & DiffWoS/DWoSt baselines (App. D.3-D.4)
+│   └── ktc2023_eit/                    # Phase 6: Real-lab KTC 2023 saline-tank EIT (App. E.3, Fig. 14)
+├── paper_schematics/                   # All 7 pure-code method schematics (Figs. 2a, 2b, 3, 4a, 4b, 5a, 5b)
 ├── reproduce_fig1.sh                   # Top-level 1-click Phase 1 launcher
+├── THIRD_PARTY_NOTICES.md              # Third-party benchmark dataset & mesh licenses
 ├── pyproject.toml
 └── requirements.txt
 ```
 
 ---
 
-## Staged Open-Source Release Roadmap
+## Full Benchmark Suite Matrix (`internal/all-experiments`)
 
-| Phase | Directory | Paper Section / Figures / Tables | Status |
+| Phase | Directory | Paper Section / Figures / Tables | Status (`internal/all-experiments`) |
 | :---: | :--- | :--- | :---: |
-| **1** | [`experiments/icml_sculpt_3d/`](experiments/icml_sculpt_3d/README.md) | **Fig. 1**, **Sec. 5.3**, **Fig. 8a–c**, **Tab. 2–4**, **App. C.1–C.3**, **App. D.1–D.2**, **Fig. 10** | **Released & Verified** |
-| **2** | [`experiments/comsol_gradcheck_2d/`](experiments/comsol_gradcheck_2d/README.md) | **Sec. 5.1**, **Fig. 6a–b**, **App. C.2** (2D COMSOL moving-Robin & Dirichlet gradient verification) | Planned |
-| **3** | [`experiments/pdebench_darcy/`](experiments/pdebench_darcy/README.md) | **Sec. 5.2**, **Fig. 7a–c**, **App. E.1**, **Tab. 7–8** (PDEBench 2D Darcy ablations & prior spectrum) | Planned |
-| **4** | [`experiments/v100_heatsink_3d/`](experiments/v100_heatsink_3d/README.md) | **Sec. 5.4**, **Fig. 9a–b**, **App. E.2**, **Fig. 13**, **Tab. 9** (3D V100 copper heatsink inverse design) | Planned |
-| **5** | [`experiments/spot_cow_and_baselines/`](experiments/spot_cow_and_baselines/README.md) | **App. D.3–D.4**, **Fig. 11–12**, **Tab. 5–6** (Multi-material Spot Cow & DiffWoS / DWoSt comparisons) | Planned |
-| **6** | [`experiments/ktc2023_eit/`](experiments/ktc2023_eit/README.md) | **App. E.3**, **Fig. 14**, **Tab. 10** (Real-laboratory KTC 2023 saline-tank EIT) | Planned |
+| **1** | [`experiments/icml_sculpt_3d/`](experiments/icml_sculpt_3d/README.md) | **Fig. 1**, **Sec. 5.3**, **Fig. 8a–c**, **Tab. 2–4**, **App. C.1–C.3**, **App. D.1–D.2**, **Fig. 10** | **Verified (on `main`)** |
+| **2** | [`experiments/comsol_gradcheck_2d/`](experiments/comsol_gradcheck_2d/README.md) | **Sec. 5.1**, **Fig. 6a–b**, **App. C.2** (2D COMSOL moving-Robin & Dirichlet gradient verification) | **Verified (staged)** |
+| **3** | [`experiments/pdebench_darcy/`](experiments/pdebench_darcy/README.md) | **Sec. 5.2**, **Fig. 7a–c**, **App. E.1**, **Tab. 7–8** (PDEBench 2D Darcy ablations & prior spectrum) | **Verified (staged)** |
+| **4** | [`experiments/v100_heatsink_3d/`](experiments/v100_heatsink_3d/README.md) | **Sec. 5.4**, **Fig. 9a–b**, **App. E.2**, **Fig. 13**, **Tab. 9** (3D V100 copper heatsink inverse design) | **Verified (staged)** |
+| **5** | [`experiments/spot_cow_and_baselines/`](experiments/spot_cow_and_baselines/README.md) | **App. D.3–D.4**, **Fig. 11–12**, **Tab. 5–6** (Multi-material Spot Cow & DiffWoS / DWoSt comparisons) | **Verified (staged)** |
+| **6** | [`experiments/ktc2023_eit/`](experiments/ktc2023_eit/README.md) | **App. E.3**, **Fig. 14**, **Tab. 10** (Real-laboratory KTC 2023 saline-tank EIT) | **Verified (staged)** |
+| **—** | [`paper_schematics/`](paper_schematics/README.md) | **Figs. 2a, 2b, 3, 4a, 4b, 5a, 5b** (All 7 standalone vector schematic generators) | **Verified (staged)** |
 
 ---
 
@@ -162,4 +165,4 @@ Every benchmark under `experiments/` is **strictly decoupled**: it imports only 
 
 ## License
 
-Released under the [MIT License](LICENSE) — Copyright (c) 2026 Zixiao Wang.
+Released under the [MIT License](LICENSE) — Copyright (c) 2026 Zixiao Wang. Original DR.Walk source code is MIT-licensed; third-party benchmark datasets, meshes, and upstream reference assets retain their respective upstream licenses as documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -27,7 +27,8 @@ env/
 # Experiment outputs, caches, and large binary artifacts
 outputs/
 experiments/*/outputs/
-experiments/*/data/
+paper_schematics/outputs/
+experiments/icml_sculpt_3d/data/
 experiments/*/logs/
 experiments/*/render_cache/
 *.pt
@@ -37,6 +38,9 @@ experiments/*/render_cache/
 *.npy
 *.h5
 *.hdf5
+*.zip
+*.mat
+*.mph
 
 # OS & editor clutter
 .DS_Store
