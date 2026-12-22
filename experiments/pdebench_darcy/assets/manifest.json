@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "paper_ref": "Sec. 5.2, Fig. 7a-c, App. E.1, Tab. 2, Tab. 7-8",
+  "note": "Official PDEBench steady 2D Darcy dataset (beta=1.0), frozen official PDEBench U-Net & FNO checkpoints, and the Appendix E.1 HINTS ResidualFNO checkpoint. Heavy binaries (>5 MB) are excluded from git and managed via setup_assets.py.",
+  "assets": {
+    "2D_DarcyFlow_beta1.0_Train.hdf5": {
+      "family": "dataset",
+      "role": "pdebench_darcy_hdf5",
+      "description": "Official PDEBench 2D steady Darcy flow dataset (beta=1.0, 10,000 samples at 128x128; DOI 10.18419/darus-2986)",
+      "size_bytes": 1310726432,
+      "sha256": "bef7c3659e67fe04907db34890148eb21be093bd282079819cc053d0c8cf5ac9",
+      "aliases": ["2D_DarcyFlow_beta1.0_Train.hdf5"],
+      "url": "https://darus.uni-stuttgart.de/api/access/datafile/133219",
+      "reference_doi": "https://doi.org/10.18419/darus-2986"
+    },
+    "2D_DarcyFlow_beta1.0_Train_Unet_PF_1.pt": {
+      "family": "pdebench_weights",
+      "role": "unet_prior",
+      "model_class": "UNet2d",
+      "params": 7768371,
+      "description": "Official frozen PDEBench U-Net checkpoint (epoch 478, 0 finetuning steps; DOI 10.18419/darus-2987)",
+      "sha256": "7ce353e60683115f403d081aae3b942c279596149056b56bed77d5c244445cc7",
+      "aliases": ["2D_DarcyFlow_beta1.0_Train_Unet_PF_1.pt"],
+      "url": "https://github.com/shiningsord/DR.Walk/releases/download/v1.0-phase3/2D_DarcyFlow_beta1.0_Train_Unet_PF_1.pt",
+      "reference_doi": "https://doi.org/10.18419/darus-2987"
+    },
+    "2D_DarcyFlow_beta1.0_Train_FNO.pt": {
+      "family": "pdebench_weights",
+      "role": "fno_prior",
+      "model_class": "FNO2d",
+      "params": 465377,
+      "description": "Official frozen PDEBench FNO2d checkpoint (epoch 488, 0 finetuning steps; DOI 10.18419/darus-2987)",
+      "sha256": "c59f1116f392dde8ccb4223e00267556ffec584e6e3f066235c0dba92c2081e8",
+      "aliases": ["2D_DarcyFlow_beta1.0_Train_FNO.pt"],
+      "url": "https://github.com/shiningsord/DR.Walk/releases/download/v1.0-phase3/2D_DarcyFlow_beta1.0_Train_FNO.pt",
+      "reference_doi": "https://doi.org/10.18419/darus-2987"
+    },
+    "hints_residual_fno_full_v3.pt": {
+      "family": "hints",
+      "role": "hints_residual_fno",
+      "model_class": "ResidualFNO",
+      "params": 1338049,
+      "description": "HINTS-FCG residual-to-error FNO trained on 512 official PDEBench training splits (indices 1000-1511; App. E.1)",
+      "sha256": "647d846557bf9942a7efbb6d683b7d31db5778fef90781c2035325665f8782c2",
+      "aliases": ["hints_residual_fno_full_v3.pt"],
+      "url": "https://github.com/shiningsord/DR.Walk/releases/download/v1.0-phase3/hints_residual_fno_full_v3.pt"
+    }
+  }
+}
