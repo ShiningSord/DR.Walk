@@ -838,7 +838,7 @@ def evaluate_b2(
     for label, model in models.items():
         spline, inference, lifting = lift_for(model, scene, smooth[label])
         setup_s = float(inference + lifting)
-        pilot_n = 256
+        pilot_n = min(256, max(32, ((protocol.phase_walk_cap // max(max_m, 1)) // K) * K))
         with PreparedDarcyWalks(scene, pts, spline, geometry=geometry) as prepared:
             pilot = prepared.run(pilot_n, seed=71_000 + n, stream=41)
             validate_walks(pilot)
@@ -853,11 +853,12 @@ def evaluate_b2(
         for m_q in protocol.query_counts:
             ref_sq = float(np.sum(reference[:m_q] ** 2))
             var_sum = float(np.sum(var_per_probe[:m_q]))
+            per_probe_cap = max(K, ((protocol.phase_walk_cap // max(m_q, 1)) // K) * K)
             row_entries: list[dict] = []
             for tol in protocol.tolerances:
                 req_walks = max(128, int(np.ceil(var_sum / max((tol ** 2) * ref_sq, 1e-30))))
                 req_walks = ((req_walks + K - 1) // K) * K
-                projected = req_walks > protocol.phase_walk_cap
+                projected = (m_q * req_walks) > protocol.phase_walk_cap
                 if not projected:
                     t0 = perf_counter()
                     with PreparedDarcyWalks(scene, pts[:m_q], spline, geometry=geometry) as prep_m:
@@ -870,7 +871,7 @@ def evaluate_b2(
                 else:
                     phase_s = setup_s + sec_per_probe_walk * float(m_q * req_walks)
                     achieved = float(tol)
-                    timed_walks = int(protocol.phase_walk_cap)
+                    timed_walks = int(per_probe_cap)
                 row_entries.append({
                     "queries": int(m_q),
                     "relative_tolerance": float(tol),
@@ -1010,7 +1011,7 @@ def run_smoke(
     return summary
 
 
-def run_benchmark(*, quick: bool, out_dir: Path, assets_dir: Path | None = None) -> dict:
+def run_benchmark(*, quick: bool, out_dir: Path, assets_dir: Path | None = None, resume: bool = False) -> dict:
     """Run the full (32-design) or quick (12-design) Sec. 5.2 + App. E.1 benchmark on Apple Metal."""
     ensure_metal_built()
     protocol = Protocol.from_mode(quick)
@@ -1032,8 +1033,27 @@ def run_benchmark(*, quick: bool, out_dir: Path, assets_dir: Path | None = None)
     models = {label: load_pdebench_prior(label, assets_dir=assets_dir, device="mps") for label in PRIORS}
     warmup_gpu(models, benchmark_scene(test.permeability[0]), points, dict.fromkeys(PRIORS, 0.027))
     print(f"Darcy benchmark ({'quick' if quick else 'full'}) | {device['name']} | canonical #{test.indices[0]}", flush=True)
-    lengths, smoothing = calibrate_smoothing(models, splits["solver_calibration"], points, quick)
-    cp = split_conformal_calibration(models, splits["calibration"], points, assets_dir=assets_str)
+    existing: dict | None = None
+    if resume and result_path.is_file():
+        try:
+            loaded = json.loads(result_path.read_text(encoding="utf-8"))
+            if loaded.get("quick") == quick and isinstance(loaded.get("B1"), dict):
+                existing = loaded
+                print(
+                    f"[Resume] Loaded partial Darcy results from {result_path} "
+                    f"(B1={list(existing.get('B1', {}).keys())}, B2={list(existing.get('B2', {}).keys())})",
+                    flush=True,
+                )
+        except Exception as exc:
+            print(f"[Resume] Ignoring unreadable partial file {result_path}: {exc}", flush=True)
+
+    if existing is not None and "sobolev" in existing and "split_conformal_calibration" in existing:
+        lengths = {str(k): float(v) for k, v in existing["sobolev"]["smooth_length_by_model"].items()}
+        smoothing = existing["sobolev"]["independent_ID_calibration"]
+        cp = existing["split_conformal_calibration"]
+    else:
+        lengths, smoothing = calibrate_smoothing(models, splits["solver_calibration"], points, quick)
+        cp = split_conformal_calibration(models, splits["calibration"], points, assets_dir=assets_str)
 
     result = {
         "experiment": "Continuous 2D Darcy flow on steady PDEBench",
@@ -1063,12 +1083,15 @@ def run_benchmark(*, quick: bool, out_dir: Path, assets_dir: Path | None = None)
         "sobolev": {"spline_intervals": GRID_SIZE, "smooth_length_by_model": lengths, "independent_ID_calibration": smoothing},
         "B1_probes": points.tolist(),
         "split_conformal_calibration": cp,
-        "B1": {},
-        "B2": {},
-        "convergence_audit": {},
+        "B1": dict(existing.get("B1", {})) if existing is not None else {},
+        "B2": dict(existing.get("B2", {})) if existing is not None else {},
+        "convergence_audit": dict(existing.get("convergence_audit", {})) if existing is not None else {},
     }
 
     for rid, regime in enumerate(REGIMES):
+        if regime in result["B1"]:
+            print(f"[Resume] Reusing completed B1 regime: {regime}", flush=True)
+            continue
         result["B1"][regime] = evaluate_b1(regime, rid, models, splits, points, lengths, cp, protocol, assets_dir=assets_str)
         write_json(result_path, result)
 
@@ -1079,6 +1102,10 @@ def run_benchmark(*, quick: bool, out_dir: Path, assets_dir: Path | None = None)
     canon_scene = benchmark_scene(test.permeability[0])
     fcg_small, _ = tune_hints(cal_scenes, hints_model)
     for n in protocol.resolutions:
+        if str(n) in result["B2"] and str(n) in result["convergence_audit"]:
+            print(f"[Resume] Reusing completed B2 & convergence_audit at N={n}", flush=True)
+            continue
+        print(f"B2 & HINTS audit | N={n}", flush=True)
         fcg_n = replace(fcg_small, m_pre=round(fcg_small.m_pre * np.sqrt(n / 128)), m_post=round(fcg_small.m_post * np.sqrt(n / 128)))
         sor_n, _ = tune_sor(cal_scenes, n)
         result["B2"][str(n)] = evaluate_b2(canon_scene, n, models, lengths, hints_model, fcg_n, sor_n, protocol)
@@ -1101,6 +1128,7 @@ def main() -> int:
     ap.add_argument("--assets-dir", type=Path, default=ASSETS_DIR)
     ap.add_argument("--out-dir", type=Path, default=None)
     ap.add_argument("--backend", choices=("auto", "metal", "cpu"), default="auto")
+    ap.add_argument("--resume", action="store_true", help="Reuse completed B1/B2 entries from existing results JSON")
     args = ap.parse_args()
 
     out_dir = args.out_dir or (SUITE_DIR / "outputs" / args.mode)
@@ -1113,7 +1141,7 @@ def main() -> int:
             f"--mode {args.mode} requires Apple Metal MPS execution (--backend metal or auto). "
             "Use --mode smoke --backend cpu for CPU reference verification."
         )
-    run_benchmark(quick=(args.mode == "quick"), out_dir=out_dir, assets_dir=args.assets_dir)
+    run_benchmark(quick=(args.mode == "quick"), out_dir=out_dir, assets_dir=args.assets_dir, resume=args.resume)
     return 0
 
 

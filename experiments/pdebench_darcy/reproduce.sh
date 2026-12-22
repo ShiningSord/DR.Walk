@@ -21,6 +21,7 @@ JSON_PATH=""
 PYTHON_BIN="${PYTHON_BIN:-python3}"
 BACKEND="auto"
 SKIP_BUILD=0
+RESUME=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -50,6 +51,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --skip-build)
       SKIP_BUILD=1
+      shift
+      ;;
+    --resume)
+      RESUME=1
       shift
       ;;
     -h|--help)
@@ -90,11 +95,17 @@ case "${MODE}" in
   quick)
     OUT_DIR="${OUT_DIR:-${SCRIPT_DIR}/outputs/quick}"
     echo "[Quick] Running 12-design 4-regime PDEBench Darcy benchmark (backend=${BACKEND}) ..."
-    "${PYTHON_BIN}" -B -m experiments.pdebench_darcy.run_darcy \
-      --mode quick \
-      --assets-dir "${ASSETS_DIR}" \
-      --out-dir "${OUT_DIR}" \
+    QUICK_CMD=(
+      "${PYTHON_BIN}" -B -m experiments.pdebench_darcy.run_darcy
+      --mode quick
+      --assets-dir "${ASSETS_DIR}"
+      --out-dir "${OUT_DIR}"
       --backend "${BACKEND}"
+    )
+    if [[ "${RESUME}" -eq 1 ]]; then
+      QUICK_CMD+=(--resume)
+    fi
+    "${QUICK_CMD[@]}"
     "${PYTHON_BIN}" -B -m experiments.pdebench_darcy.render_figures \
       --json "${OUT_DIR}/darcy_quick_results.json" \
       --out-dir "${OUT_DIR}/figures"
@@ -103,11 +114,17 @@ case "${MODE}" in
   full)
     OUT_DIR="${OUT_DIR:-${SCRIPT_DIR}/outputs/full}"
     echo "[Full] Running full 32-design 4-regime PDEBench Darcy benchmark & App. E.1 HINTS audit (backend=${BACKEND}) ..."
-    "${PYTHON_BIN}" -B -m experiments.pdebench_darcy.run_darcy \
-      --mode full \
-      --assets-dir "${ASSETS_DIR}" \
-      --out-dir "${OUT_DIR}" \
+    FULL_CMD=(
+      "${PYTHON_BIN}" -B -m experiments.pdebench_darcy.run_darcy
+      --mode full
+      --assets-dir "${ASSETS_DIR}"
+      --out-dir "${OUT_DIR}"
       --backend "${BACKEND}"
+    )
+    if [[ "${RESUME}" -eq 1 ]]; then
+      FULL_CMD+=(--resume)
+    fi
+    "${FULL_CMD[@]}"
     "${PYTHON_BIN}" -B -m experiments.pdebench_darcy.render_figures \
       --json "${OUT_DIR}/darcy_full_results.json" \
       --out-dir "${OUT_DIR}/figures"

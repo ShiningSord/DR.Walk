@@ -567,12 +567,18 @@ do_suite2_comsol() {
 # =============================================================================
 
 do_suite3_full() {
-  /bin/bash "${REPO_ROOT}/experiments/pdebench_darcy/reproduce.sh" \
-    --mode full \
-    --assets-dir "${STAGED_ASSETS}/pdebench_darcy" \
-    --out-dir "${OUT_DIR}/pdebench_darcy" \
-    --python "${PYTHON_BIN}" \
+  local cmd=(
+    /bin/bash "${REPO_ROOT}/experiments/pdebench_darcy/reproduce.sh"
+    --mode full
+    --assets-dir "${STAGED_ASSETS}/pdebench_darcy"
+    --out-dir "${OUT_DIR}/pdebench_darcy"
+    --python "${PYTHON_BIN}"
     --backend metal
+  )
+  if [[ "${RESUME}" -eq 1 ]]; then
+    cmd+=(--resume)
+  fi
+  "${cmd[@]}"
 }
 
 # =============================================================================
