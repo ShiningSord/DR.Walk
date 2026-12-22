@@ -390,7 +390,21 @@ def _draw_streamline(
         )
 
 
-def build_showcase_figure(metrics: dict, tiles_dir: Path = TILES_DIR) -> Figure:
+def _fmt_sci_tex(val: float, *, bold: bool = False) -> str:
+    if val <= 0.0:
+        return "0"
+    exp = int(np.floor(np.log10(abs(val))))
+    mant = val / (10.0 ** exp)
+    inner = rf"{mant:.2f}\!\times\!10^{{{exp}}}"
+    return rf"$\mathbf{{{inner}}}$" if bold else rf"${inner}$"
+
+
+def build_showcase_figure(
+    metrics: dict,
+    tiles_dir: Path = TILES_DIR,
+    *,
+    verify_locked: bool = True,
+) -> Figure:
     """Build Fig. 11a: 6-column 3D cutaway + outer-box showcase and 4 convergence panels."""
     apply_drw_style(schematic=False)
     matplotlib.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "DejaVu Sans"]
@@ -414,11 +428,12 @@ def build_showcase_figure(metrics: dict, tiles_dir: Path = TILES_DIR) -> Figure:
     v100 = van_map["vanilla_l4_100"]
     c725 = ceil_map["reswost_l4_ceiling"]
 
-    ratio_360 = float(v100["loss_cv"]["unbiased"]) / float(r100["loss_cv"]["unbiased"])
-    assert abs(ratio_360 - 44.70) < 0.1
-    assert abs(float(r100["iou_128"]) - 0.8626) < 2e-4
-    assert abs(float(v100["iou_128"]) - 0.7074) < 2e-4
-    assert abs(float(c725["iou_128"]) - 0.8681) < 2e-4
+    ratio_360 = float(v100["loss_cv"]["unbiased"]) / max(float(r100["loss_cv"]["unbiased"]), 1e-30)
+    if verify_locked:
+        assert abs(ratio_360 - 44.70) < 0.1
+        assert abs(float(r100["iou_128"]) - 0.8626) < 2e-4
+        assert abs(float(v100["iou_128"]) - 0.7074) < 2e-4
+        assert abs(float(c725["iou_128"]) - 0.8681) < 2e-4
 
     t_early = float(r_early["checkpoint"]["elapsed_s"])
     t_mid = float(r_mid["checkpoint"]["elapsed_s"])
@@ -519,11 +534,11 @@ def build_showcase_figure(metrics: dict, tiles_dir: Path = TILES_DIR) -> Figure:
         return rf"IoU {iou:.3f}·$k_1\!=\!{k1_s}$" + "\n" + rf"$q\!=\!{sp['q_cyl']:.1f}$ · $h\!=\!{sp['h_cow']:.1f}$"
 
     col_specs = [
-        ("init",   "Init (0 s)",               _r1_cap(init_rec),   r"$\mathcal{J}\!=\!1.34\!\times\!10^{-1}$",   None,      INK,       INK_SUB,   True),
-        ("early",  f"Early ({t_early:.0f} s)", _r1_cap(r_early),    r"$\mathcal{J}\!=\!8.93\!\times\!10^{-2}$",   None,      INK,       INK_SUB,   False),
-        ("mid",    f"Mid ({t_mid:.0f} s)",     _r1_cap(r_mid),      r"$\mathcal{J}\!=\!4.06\!\times\!10^{-2}$",   None,      INK,       INK_SUB,   False),
-        ("drw360", "DR.Walk (360 s)",          _r1_cap(r100),       r"$\mathbf{6.01\!\times\!10^{-6}}$ (44.7×↓)", OUR_BLUE,  OUR_BLUE,  OUR_BLUE,  False),
-        ("van360", "Ours w/o prior",           _r1_cap(v100),       r"$\mathcal{J}\!=\!2.69\!\times\!10^{-4}$",   BASE_TEAL, BASE_TEAL, BASE_TEAL, False),
+        ("init",   "Init (0 s)",               _r1_cap(init_rec),   r"$\mathcal{J}\!=\!$" + _fmt_sci_tex(float(init_rec["loss_cv"]["unbiased"])),   None,      INK,       INK_SUB,   True),
+        ("early",  f"Early ({t_early:.0f} s)", _r1_cap(r_early),    r"$\mathcal{J}\!=\!$" + _fmt_sci_tex(float(r_early["loss_cv"]["unbiased"])),    None,      INK,       INK_SUB,   False),
+        ("mid",    f"Mid ({t_mid:.0f} s)",     _r1_cap(r_mid),      r"$\mathcal{J}\!=\!$" + _fmt_sci_tex(float(r_mid["loss_cv"]["unbiased"])),      None,      INK,       INK_SUB,   False),
+        ("drw360", "DR.Walk (360 s)",          _r1_cap(r100),       _fmt_sci_tex(float(r100["loss_cv"]["unbiased"]), bold=True) + f" ({ratio_360:.1f}×↓)", OUR_BLUE,  OUR_BLUE,  OUR_BLUE,  False),
+        ("van360", "Ours w/o prior",           _r1_cap(v100),       r"$\mathcal{J}\!=\!$" + _fmt_sci_tex(float(v100["loss_cv"]["unbiased"])),       BASE_TEAL, BASE_TEAL, BASE_TEAL, False),
         ("gt",     "Ground Truth",             _r1_cap(None, True), r"Target $u_{\mathrm{ref}}$",                  INK,       INK,       INK,       False),
     ]
 
@@ -654,8 +669,8 @@ def build_showcase_figure(metrics: dict, tiles_dir: Path = TILES_DIR) -> Figure:
     ax_q.plot(t_van_end, v100["scene_params"]["q_cyl"], "s", color=BASE_TEAL, ms=2.8, zorder=6)
     ax_q.plot(t_rw_end, r100["scene_params"]["q_cyl"], "o", color=OUR_BLUE, ms=2.8, zorder=6)
     ax_q.plot(t_ceil_end, c725["scene_params"]["q_cyl"], "o", color=OUR_BLUE, ms=3.0, zorder=6)
-    ax_q.text(746, 124.5, "113.2 → 114.9", ha="right", va="bottom", fontsize=8.2, fontweight="bold", color=OUR_BLUE)
-    ax_q.text(385, 95.0, "97.9", ha="left", va="top", fontsize=8.2, fontweight="bold", color=BASE_TEAL)
+    ax_q.text(746, 124.5, f"{r100['scene_params']['q_cyl']:.1f} → {c725['scene_params']['q_cyl']:.1f}", ha="right", va="bottom", fontsize=8.2, fontweight="bold", color=OUR_BLUE)
+    ax_q.text(385, 95.0, f"{v100['scene_params']['q_cyl']:.1f}", ha="left", va="top", fontsize=8.2, fontweight="bold", color=BASE_TEAL)
     ax_q.set_ylim(62, 158)
     ax_q.set_yticks([70, 115, 145])
     ax_q.set_ylabel(r"$q_{\mathrm{cyl}}$", fontsize=8.7, labelpad=2.0)
@@ -669,8 +684,12 @@ def build_showcase_figure(metrics: dict, tiles_dir: Path = TILES_DIR) -> Figure:
     ax_r.plot(t_van_end, v100["scene_params"]["cyl_r"], "s", color=BASE_TEAL, ms=2.8, zorder=6)
     ax_r.plot(t_rw_end, r100["scene_params"]["cyl_r"], "o", color=OUR_BLUE, ms=2.8, zorder=6)
     ax_r.plot(t_ceil_end, c725["scene_params"]["cyl_r"], "o", color=OUR_BLUE, ms=3.0, zorder=6)
+    dc_mm = 1000.0 * float(np.hypot(
+        r100["scene_params"]["cyl_cx"] - gt_p["cyl_cx"],
+        r100["scene_params"]["cyl_cy"] - gt_p["cyl_cy"],
+    ))
     ax_r.text(746, 0.228, "GT 0.238", ha="right", va="top", fontsize=8.2, fontweight="bold", color=INK)
-    ax_r.text(746, 0.175, r"$\|\Delta\mathbf{c}\|{=}0.1\,\mathrm{mm}$", ha="right", va="bottom",
+    ax_r.text(746, 0.175, rf"$\|\Delta\mathbf{{c}}\|{{=}}{dc_mm:.1f}\,\mathrm{{mm}}$", ha="right", va="bottom",
               fontsize=8.2, fontweight="bold", color=OUR_BLUE)
     ax_r.set_ylim(0.170, 0.258)
     ax_r.set_yticks([0.18, 0.21, 0.24])
@@ -691,7 +710,7 @@ def build_showcase_figure(metrics: dict, tiles_dir: Path = TILES_DIR) -> Figure:
     ax_k.plot(t_rw_end, r100["scene_params"]["k1"], "o", color=OUR_BLUE, ms=3.0, zorder=6)
     ax_k.plot(t_ceil_end, c725["scene_params"]["k1"], "o", color=OUR_BLUE, ms=3.2, zorder=6)
     ax_k.text(742, 1.01, "Init 1.00", ha="right", va="top", fontsize=8.2, color=INK_SUB)
-    ax_k.text(742, 0.59, "0.416 (360 s)\n0.410 (720 s)", ha="right", va="bottom",
+    ax_k.text(742, 0.59, f"{r100['scene_params']['k1']:.3f} (360 s)\n{c725['scene_params']['k1']:.3f} (720 s)", ha="right", va="bottom",
               fontsize=8.2, fontweight="bold", color=OUR_BLUE, linespacing=1.14,
               bbox=dict(boxstyle="round,pad=0.14", facecolor=OUR_BLUE_PALE, edgecolor=OUR_BLUE_LIGHT, lw=0.55))
     ax_k.text(742, 0.365, "GT 0.40", ha="right", va="top", fontsize=8.2, fontweight="bold", color=INK)
@@ -711,10 +730,10 @@ def build_showcase_figure(metrics: dict, tiles_dir: Path = TILES_DIR) -> Figure:
     ax_h.plot(t_van_end, v100["scene_params"]["h_cow"], "s", color=BASE_TEAL, ms=3.0, zorder=6)
     ax_h.plot(t_rw_end, r100["scene_params"]["h_cow"], "o", color=OUR_BLUE, ms=3.0, zorder=6)
     ax_h.plot(t_ceil_end, c725["scene_params"]["h_cow"], "o", color=OUR_BLUE, ms=3.2, zorder=6)
-    ax_h.text(742, 36.2, "32.1 (360 s)\n32.0 (720 s)", ha="right", va="bottom",
+    ax_h.text(742, 36.2, f"{r100['scene_params']['h_cow']:.1f} (360 s)\n{c725['scene_params']['h_cow']:.1f} (720 s)", ha="right", va="bottom",
               fontsize=8.2, fontweight="bold", color=OUR_BLUE, linespacing=1.14,
               bbox=dict(boxstyle="round,pad=0.14", facecolor=OUR_BLUE_PALE, edgecolor=OUR_BLUE_LIGHT, lw=0.55))
-    ax_h.text(385, 23.0, "25.0", ha="left", va="center", fontsize=8.2, fontweight="bold", color=BASE_TEAL)
+    ax_h.text(385, 23.0, f"{v100['scene_params']['h_cow']:.1f}", ha="left", va="center", fontsize=8.2, fontweight="bold", color=BASE_TEAL)
     ax_h.text(742, 28.4, "GT 30", ha="right", va="top", fontsize=8.2, fontweight="bold", color=INK)
     ax_h.set_ylim(12.0, 49.0)
     ax_h.set_yticks([15, 25, 35, 45])
@@ -728,8 +747,8 @@ def build_showcase_figure(metrics: dict, tiles_dir: Path = TILES_DIR) -> Figure:
     ax_i.plot(t_van_cp, iou_van_cp, color=BASE_TEAL, lw=1.35, marker="s", ms=2.2, zorder=4)
     ax_i.plot(t_rw_cp, iou_rw_cp, color=OUR_BLUE, lw=1.60, marker="o", ms=2.4, zorder=5)
     ax_i.plot(t_cl_cp, iou_cl_cp, color=OUR_BLUE, lw=1.35, ls="--", marker="o", ms=2.4, zorder=5)
-    ax_i.text(280, 0.615, "0.707", ha="right", va="center", fontsize=8.2, fontweight="bold", color=BASE_TEAL)
-    ax_i.text(742, 0.305, "0.863 (360s)\n0.868 (720s)", ha="right", va="bottom",
+    ax_i.text(280, 0.615, f"{float(v100['iou_128']):.3f}", ha="right", va="center", fontsize=8.2, fontweight="bold", color=BASE_TEAL)
+    ax_i.text(742, 0.305, f"{float(r100['iou_128']):.3f} (360s)\n{float(c725['iou_128']):.3f} (720s)", ha="right", va="bottom",
               fontsize=8.2, fontweight="bold", color=OUR_BLUE, linespacing=1.06, path_effects=halo_effect(1.8))
     ax_i.set_ylim(0.28, 0.99)
     ax_i.set_yticks([0.4, 0.65, 0.9])
@@ -744,10 +763,11 @@ def build_showcase_figure(metrics: dict, tiles_dir: Path = TILES_DIR) -> Figure:
     ax_j.annotate("", xy=(t_rw_end, float(r100["loss_cv"]["unbiased"])),
                   xytext=(t_rw_end, float(v100["loss_cv"]["unbiased"])),
                   arrowprops=dict(arrowstyle="<->", color=INK, lw=0.75, mutation_scale=5.0), zorder=7)
-    ax_j.text(396, 6.2e-5, r"$\mathbf{44.7\!\times}$", ha="left", va="center", fontsize=8.4, color=OUR_BLUE,
+    ax_j.text(396, 6.2e-5, rf"$\mathbf{{{ratio_360:.1f}\!\times}}$", ha="left", va="center", fontsize=8.4, color=OUR_BLUE,
               path_effects=halo_effect(1.8), zorder=8)
+    c725_loss = float(c725["loss_cv"]["unbiased"])
     ax_j.annotate(
-        r"$1.32\!\times\!10^{-6}$", xy=(t_ceil_end - 8, 1.32e-6), xytext=(575, 2.3e-7),
+        _fmt_sci_tex(c725_loss), xy=(t_ceil_end - 8, c725_loss), xytext=(575, 2.3e-7),
         ha="right", va="center", fontsize=8.2, fontweight="bold", color=OUR_BLUE,
         arrowprops=dict(arrowstyle="-|>", color=OUR_BLUE, lw=0.70, mutation_scale=4.8, shrinkA=1.0, shrinkB=2.0),
         zorder=8,
@@ -762,7 +782,12 @@ def build_showcase_figure(metrics: dict, tiles_dir: Path = TILES_DIR) -> Figure:
     return fig
 
 
-def build_refraction_figure(xz: dict[str, np.ndarray], metrics: dict) -> Figure:
+def build_refraction_figure(
+    xz: dict[str, np.ndarray],
+    metrics: dict,
+    *,
+    verify_locked: bool = True,
+) -> Figure:
     """Build Fig. 11b: x-z midplane thermal/flux refraction slices and 1:1 Snell kink zoom."""
     apply_drw_style(schematic=False)
 
@@ -777,7 +802,8 @@ def build_refraction_figure(xz: dict[str, np.ndarray], metrics: dict) -> Figure:
     iso_zoom = np.linspace(0.20, 1.80, 17)
 
     meas = {pref: _measured_refraction_ratio(xz, pref) for pref in ("init", "reswost_360", "reswost_ceiling", "gt")}
-    assert abs(meas["reswost_360"] - 2.485) < 0.02
+    if verify_locked:
+        assert abs(meas["reswost_360"] - 2.485) < 0.02
 
     fw, fh = 6.75, 2.60
     fig = Figure(figsize=(fw, fh), dpi=300, facecolor=WHITE)
@@ -795,10 +821,12 @@ def build_refraction_figure(xz: dict[str, np.ndarray], metrics: dict) -> Figure:
     div_x = 0.5 * (p_xs[-1] + tile_w + x_p4) / fw
     fig.lines.append(Line2D([div_x, div_x], [0.24 / fh, 2.50 / fh], transform=fig.transFigure, color=RULE, lw=0.80, ls="--"))
 
+    k1_360 = float(xz["reswost_360_params"][4])
+    k1_720 = float(xz["reswost_ceiling_params"][4])
     panels = [
-        ("init",        "(a) Init (0 s)",      r"$k_1 = 1.000$",                 INK,      0.80, True),
-        ("reswost_360", "(b) DR.Walk (360 s)", r"$k_1 = 0.416$ (720 s: $0.410$)", OUR_BLUE, 1.50, True),
-        ("gt",          "(c) Ground Truth",    r"$k_1 = 0.400$",                 INK,      0.85, False),
+        ("init",        "(a) Init (0 s)",      r"$k_1 = 1.000$",                                         INK,      0.80, True),
+        ("reswost_360", "(b) DR.Walk (360 s)", rf"$k_1 = {k1_360:.3f}$ (720 s: ${k1_720:.3f}$)",         OUR_BLUE, 1.50, True),
+        ("gt",          "(c) Ground Truth",    r"$k_1 = 0.400$",                                         INK,      0.85, False),
     ]
 
     im_ref = None
@@ -884,8 +912,8 @@ def build_refraction_figure(xz: dict[str, np.ndarray], metrics: dict) -> Figure:
         )
 
     zoom_specs = [
-        ("init",        y_bot + zoom_h + zoom_gap, r"Init ($k_1{=}1.00$): straight flux",  INK,      0.80, False),
-        ("reswost_360", y_bot,                     r"DR.Walk ($k_1{=}0.416$): Snell kink", OUR_BLUE, 1.50, True),
+        ("init",        y_bot + zoom_h + zoom_gap, r"Init ($k_1{=}1.00$): straight flux",               INK,      0.80, False),
+        ("reswost_360", y_bot,                     rf"DR.Walk ($k_1{{=}}{k1_360:.3f}$): Snell kink",   OUR_BLUE, 1.50, True),
     ]
     zoom_bounds = (ZOOM_X0, ZOOM_X1, ZOOM_Z0, ZOOM_Z1)
     cx_p4 = (x_p4 + 0.5 * w_p4) / fw
@@ -990,10 +1018,13 @@ def render_spot_cow_figures(
     *,
     data_dir: Path = DATA_DIR,
     out_dir: Path = DEFAULT_OUT_DIR,
+    verify_locked: bool | None = None,
 ) -> dict[str, Path]:
     """Generate Fig. 11a and Fig. 11b PDFs and PNGs into out_dir."""
+    data_dir = Path(data_dir)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    strict = (data_dir.resolve() == DATA_DIR.resolve()) if verify_locked is None else bool(verify_locked)
     metrics = json.loads((data_dir / "metrics.json").read_text(encoding="utf-8"))
     with np.load(data_dir / "xz_slices.npz", allow_pickle=False) as npz:
         xz = {k: npz[k].copy() for k in npz.files}
@@ -1001,13 +1032,13 @@ def render_spot_cow_figures(
     outputs: dict[str, Path] = {}
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        fig1 = build_showcase_figure(metrics, tiles_dir=data_dir / "tiles")
+        fig1 = build_showcase_figure(metrics, tiles_dir=data_dir / "tiles", verify_locked=strict)
         for ext in ("pdf", "png"):
             p = out_dir / f"fig11a_spot_cow_showcase.{ext}"
             fig1.savefig(p, format=ext, dpi=300, facecolor=WHITE, edgecolor=WHITE)
             outputs[f"fig11a_{ext}"] = p
 
-        fig2 = build_refraction_figure(xz, metrics)
+        fig2 = build_refraction_figure(xz, metrics, verify_locked=strict)
         for ext in ("pdf", "png"):
             p = out_dir / f"fig11b_spot_cow_refraction.{ext}"
             fig2.savefig(p, format=ext, dpi=300, facecolor=WHITE, edgecolor=WHITE)
@@ -1021,8 +1052,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Render App. D.3 Spot Cow figures (Fig. 11a–b)")
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
+    parser.add_argument("--no-verify-locked", action="store_true", help="Disable strict locked-paper assertions for fresh runs")
     args = parser.parse_args()
-    render_spot_cow_figures(data_dir=args.data_dir, out_dir=args.out_dir)
+    verify = False if args.no_verify_locked else None
+    render_spot_cow_figures(data_dir=args.data_dir, out_dir=args.out_dir, verify_locked=verify)
 
 
 if __name__ == "__main__":

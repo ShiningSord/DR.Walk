@@ -149,6 +149,22 @@ Every benchmark under `experiments/` is **strictly decoupled**: it imports only 
 | **6** | [`experiments/ktc2023_eit/`](experiments/ktc2023_eit/README.md) | **App. E.3**, **Fig. 14**, **Tab. 10** (Real-laboratory KTC 2023 saline-tank EIT) | **Verified (staged)** |
 | **—** | [`paper_schematics/`](paper_schematics/README.md) | **Figs. 2a, 2b, 3, 4a, 4b, 5a, 5b** (All 7 standalone vector schematic generators) | **Verified (staged)** |
 
+### One-Click Full 6-Suite Reproduction & Automated Paper-Parity Audit
+
+On branch `internal/all-experiments`, [`reproduce_all.sh`](reproduce_all.sh) orchestrates all 6 suites sequentially (zero GPU contention across equal-clock budgets, zero neural prior retraining), runs independent COMSOL 6.2 verification when installed, re-renders all 22 publication vector PDFs into `outputs/full_repro/figures/`, and generates `outputs/full_repro/PAPER_PARITY_REPORT.md` via [`scripts/audit_paper_parity.py`](scripts/audit_paper_parity.py):
+
+```bash
+# Inspect full sequential plan without launching GPU/COMSOL workloads
+bash reproduce_all.sh --dry-run --assets-root /path/to/locked_assets
+
+# Run all 6 suites + COMSOL 6.2 + all 22 figures + paper-parity audit
+PYTHON_BIN=/path/to/.venv/bin/python \
+  bash reproduce_all.sh --out-dir outputs/full_repro --assets-root /path/to/locked_assets
+
+# Resume an interrupted run or execute selected stages only
+bash reproduce_all.sh --resume --only suite4,suite5,audit --out-dir outputs/full_repro
+```
+
 ---
 
 ## Citation

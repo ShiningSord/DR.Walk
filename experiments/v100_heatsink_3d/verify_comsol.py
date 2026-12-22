@@ -136,16 +136,114 @@ def check_constraints(kind: str, npz_path: Path, json_path: Path) -> dict[str, o
     }
 
 
+def merge_comsol_bundle(
+    *,
+    designs_dir: Path,
+    comsol_dir: Path,
+    bundle_dir: Path,
+    base_data_dir: Path = SUITE_DIR / "data",
+    fallback_locked_comsol: bool = False,
+) -> Path:
+    """Build a self-contained matched-pairs bundle dir from freshly optimized designs & COMSOL results.
+
+    Starts from the classical baseline COMSOL entries in ``base_data_dir`` and replaces
+    ``drwalk_15fin_matched`` and ``drwalk_15x15pin_matched`` with freshly verified COMSOL 6.2
+    results in ``comsol_dir`` (or retains locked COMSOL grids if ``fallback_locked_comsol=True``).
+    Also stages ``drwalk_15fin_final.{npz,json}`` and ``drwalk_15x15pin_final.{npz,json}`` from
+    ``designs_dir`` into ``bundle_dir`` without mutating ``base_data_dir``.
+    """
+    import shutil
+
+    bundle_dir.mkdir(parents=True, exist_ok=True)
+    bundle_meta = json.loads((base_data_dir / "v100_matched_pairs_comsol.json").read_text(encoding="utf-8"))
+    with np.load(base_data_dir / "v100_matched_pairs_comsol.npz") as base_npz:
+        bundle_grids = {k: base_npz[k].copy() for k in base_npz.files}
+
+    for stem in ("drwalk_15fin_final", "drwalk_15x15pin_final"):
+        for ext in (".npz", ".json"):
+            src = designs_dir / f"{stem}{ext}"
+            if src.is_file():
+                shutil.copy2(src, bundle_dir / f"{stem}{ext}")
+
+    mapping = (
+        ("drwalk_15fin_final", "drwalk_15fin_matched", "fpfhs_15y"),
+        ("drwalk_15x15pin_final", "drwalk_15x15pin_matched", "pfhs_15x15"),
+    )
+    for stem, comsol_key, base_key in mapping:
+        cjson = comsol_dir / f"{stem}_comsol.json"
+        cnpz = comsol_dir / f"{stem}_comsol.npz"
+        if cjson.is_file() and cnpz.is_file():
+            rec = json.loads(cjson.read_text(encoding="utf-8"))
+            with np.load(cnpz) as gz:
+                grid = gz["tbot_comsol_c"].copy()
+            base_rec = bundle_meta[base_key]
+            grid_tmax = float(np.max(grid))
+            grid_tmin = float(np.min(grid))
+            merged_entry = {
+                "source_tag": stem,
+                "tmax_c": float(rec["tmax_c"]),
+                "tmin_c": grid_tmin,
+                "delta_t_k": float(grid_tmax - grid_tmin),
+                "pout_w": float(rec["pout_w"]),
+                "area_ratio": float(rec["area_ratio"]),
+                "vol_cm3": float(rec["vol_cm3"]),
+                "sec": float(rec.get("sec", 0.0)),
+                "lse_c": float(rec["lse_c"]),
+                "grid_tmax_c": grid_tmax,
+                "grid_tmin_c": grid_tmin,
+                "delta_tmax_vs_matched_k": float(rec["tmax_c"] - base_rec["tmax_c"]),
+                "delta_lse_vs_matched_k": float(rec["lse_c"] - base_rec["lse_c"]),
+                "delta_vol_pct_vs_matched": float(
+                    (rec["vol_cm3"] - base_rec["vol_cm3"]) / base_rec["vol_cm3"] * 100.0
+                ),
+                "constraints": rec.get("constraints", {}),
+                "comsol_freshly_verified": True,
+            }
+            if comsol_key == "drwalk_15fin_matched" and "nupfhs_dense" in bundle_meta:
+                merged_entry["delta_tmax_vs_nupfhs_k"] = float(
+                    rec["tmax_c"] - bundle_meta["nupfhs_dense"]["tmax_c"]
+                )
+            bundle_meta[comsol_key] = merged_entry
+            bundle_grids[comsol_key] = grid
+        elif not fallback_locked_comsol:
+            raise FileNotFoundError(
+                f"Fresh COMSOL outputs missing for {stem}: expected {cjson} and {cnpz}"
+            )
+
+    out_json = bundle_dir / "v100_matched_pairs_comsol.json"
+    out_npz = bundle_dir / "v100_matched_pairs_comsol.npz"
+    out_json.write_text(json.dumps(bundle_meta, indent=2) + "\n", encoding="utf-8")
+    np.savez_compressed(out_npz, **bundle_grids)
+    print(f"Merged V100 COMSOL bundle -> {bundle_dir}", flush=True)
+    return out_json
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="COMSOL 6.2 Java generator & log parser for V100 heatsinks")
-    ap.add_argument("--kind", choices=["fin", "pin"], required=True)
-    ap.add_argument("--name", type=str, required=True)
+    ap.add_argument("--kind", choices=["fin", "pin"], default=None)
+    ap.add_argument("--name", type=str, default=None)
     ap.add_argument("--data-dir", type=Path, default=SUITE_DIR / "data")
     ap.add_argument("--out-dir", type=Path, default=SUITE_DIR / "outputs" / "comsol")
     ap.add_argument("--use-best", action="store_true")
     ap.add_argument("--generate", action="store_true")
     ap.add_argument("--parse", type=str, default=None)
+    ap.add_argument("--merge-bundle", type=Path, default=None, help="Assemble matched-pairs bundle dir from fresh designs & COMSOL")
+    ap.add_argument("--designs-dir", type=Path, default=None, help="Directory containing freshly optimized fin/pin npz+json")
+    ap.add_argument("--comsol-dir", type=Path, default=None, help="Directory containing freshly parsed *_comsol.{json,npz}")
+    ap.add_argument("--fallback-locked-comsol", action="store_true", help="Allow locked COMSOL grids when --skip-comsol is used")
     args = ap.parse_args()
+
+    if args.merge_bundle is not None:
+        merge_comsol_bundle(
+            designs_dir=args.designs_dir or args.data_dir,
+            comsol_dir=args.comsol_dir or args.out_dir,
+            bundle_dir=args.merge_bundle,
+            fallback_locked_comsol=args.fallback_locked_comsol,
+        )
+        return
+
+    if not args.kind or not args.name:
+        ap.error("--kind and --name are required unless --merge-bundle is specified")
 
     out_dir = args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)

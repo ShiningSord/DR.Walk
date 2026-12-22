@@ -385,7 +385,9 @@ def main():
         )
         print(f"[track2_dwost_fish] Smoke test complete -> {out_p}", flush=True)
         return
-    ckpt_2a = RESULTS_DIR / "track2a_checkpoint.json"
+    out_path = args.out if args.out is not None else (RESULTS_DIR / "track2_fish_opt.json")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    ckpt_2a = out_path.parent / "track2a_checkpoint.json"
     if args.reuse_2a and ckpt_2a.exists():
         print(f"Reusing locked Track 2A checkpoint -> {ckpt_2a}", flush=True)
         res_2a = json.loads(ckpt_2a.read_text(encoding="utf-8"))
@@ -400,7 +402,6 @@ def main():
         "track2a_3dof": res_2a,
         "track2b_21dof": res_2b,
     }
-    out_path = args.out if args.out is not None else (RESULTS_DIR / "track2_fish_opt.json")
     out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(f"\nSaved full verified Track 2 optimization results -> {out_path}", flush=True)
 

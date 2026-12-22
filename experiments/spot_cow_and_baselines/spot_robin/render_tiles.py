@@ -21,7 +21,7 @@ import matplotlib.colors as mcolors
 from matplotlib.image import imsave
 import numpy as np
 
-from .scene import DEFAULT_SPOT_ROBIN_OBJ, PACKAGE_DIR, RobinCowScene
+from .scene import DEFAULT_INIT_SPHERE_OBJ, DEFAULT_SPOT_ROBIN_OBJ, PACKAGE_DIR, RobinCowScene
 
 DATA_DIR = PACKAGE_DIR / "data"
 TILES_DIR = DATA_DIR / "tiles"
@@ -414,14 +414,75 @@ def render_cutaway_tile(
     return out_path
 
 
+def render_all_showcase_tiles(
+    *,
+    metrics_path: Path,
+    mesh_dir: Path,
+    out_dir: Path,
+    box_fields_path: Path | None = None,
+    size: int = 720,
+    spp: int = 81,
+) -> list[Path]:
+    """Render all 6 cutaway tiles + 6 outer-box observation tiles required by Fig. 11a."""
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    phys = metrics["physics"]
+    bs = metrics["blind_scores"]
+    rw_map = {str(e["label"]): e for e in bs["reswost_l4"]}
+    van_map = {str(e["label"]): e for e in bs["vanilla_l4"]}
+
+    specs = [
+        ("init",   DEFAULT_INIT_SPHERE_OBJ,            phys["init_params"],                          "init"),
+        ("early",  mesh_dir / "reswost_l4_002.obj",    rw_map["reswost_l4_002"]["scene_params"],     "reswost_l4_002"),
+        ("mid",    mesh_dir / "reswost_l4_004.obj",    rw_map["reswost_l4_004"]["scene_params"],     "reswost_l4_004"),
+        ("drw360", mesh_dir / "reswost_l4_100.obj",    rw_map["reswost_l4_100"]["scene_params"],     "reswost_l4_100"),
+        ("van360", mesh_dir / "vanilla_l4_100.obj",    van_map["vanilla_l4_100"]["scene_params"],    "vanilla_l4_100"),
+        ("gt",     DEFAULT_SPOT_ROBIN_OBJ,             phys["gt_params"],                            "gt"),
+    ]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rendered: list[Path] = []
+    for idx, (tag, obj_p, params, _) in enumerate(specs):
+        p = render_cutaway_tile(obj_p, params, out_dir / f"cutaway_{tag}.png", size=size, spp=spp, seed=idx * 20)
+        rendered.append(p)
+        print(f"[render_tiles] Rendered {p.name}", flush=True)
+
+    bf_path = box_fields_path or (metrics_path.parent / "box_fields.npz")
+    if bf_path.is_file():
+        with np.load(bf_path, allow_pickle=False) as bf:
+            for tag, _, _, bf_key in specs:
+                if bf_key not in bf:
+                    continue
+                rgb = render_obs_box_rgb(bf[bf_key], size=size)
+                p = out_dir / f"obsbox_{tag}.png"
+                with TemporaryDirectory(dir=out_dir) as work:
+                    staged = Path(work) / p.name
+                    imsave(staged, np.clip(rgb, 0.0, 1.0))
+                    staged.replace(p)
+                rendered.append(p)
+                print(f"[render_tiles] Rendered {p.name}", flush=True)
+    return rendered
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Render Spot Cow cutaway and observation-box tiles")
     parser.add_argument("--mesh-dir", type=Path, default=PACKAGE_DIR / "outputs" / "spot_robin_run" / "meshes")
     parser.add_argument("--metrics", type=Path, default=DATA_DIR / "metrics.json")
+    parser.add_argument("--box-fields", type=Path, default=None)
     parser.add_argument("--out-dir", type=Path, default=TILES_DIR)
+    parser.add_argument("--all", action="store_true", help="Render all 6 cutaway + 6 obs-box tiles for Fig. 11a")
     parser.add_argument("--size", type=int, default=720)
     parser.add_argument("--spp", type=int, default=81)
     args = parser.parse_args()
+
+    if args.all:
+        render_all_showcase_tiles(
+            metrics_path=args.metrics,
+            mesh_dir=args.mesh_dir,
+            out_dir=args.out_dir,
+            box_fields_path=args.box_fields,
+            size=args.size,
+            spp=args.spp,
+        )
+        return
 
     metrics = json.loads(args.metrics.read_text(encoding="utf-8"))
     gt_params = metrics["physics"]["gt_params"]

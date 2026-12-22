@@ -1173,11 +1173,15 @@ def main() -> None:
 
     # Score saved checkpoints with score_l4_checkpoint and emit renderer-compatible metrics.json
     m_spot = LBVH.build(v_spot, f_spot)
-    init_score, _, _ = score_l4_checkpoint(
+    init_score, u_init_cv, _ = score_l4_checkpoint(
         sc_init, sc_gt, v_spot, f_spot, m_spot, u_ref, se_ref, areas_box, v_init, f_init,
         label="init", seed_cv=920_000, seed_raw=930_000, backend=args.backend,
     )
     blind_scores: dict[str, object] = {"init": init_score}
+    box_fields: dict[str, np.ndarray] = {
+        "gt": np.asarray(u_ref, dtype=np.float32),
+        "init": np.asarray(u_init_cv, dtype=np.float32),
+    }
     seed_idx = 1
     for run_key, run_sum in state.items():
         scored_list: list[dict[str, object]] = []
@@ -1188,17 +1192,22 @@ def main() -> None:
             v_ck, f_ck = load_obj(ck_mesh_path)
             sc_ck = scene_from_params_dict(ck["scene_params"], sc_gt)
             tag = str(ck["tag"])
-            rec, _, _ = score_l4_checkpoint(
+            lbl = f"{run_key}_{tag}"
+            rec, u_ck_cv, _ = score_l4_checkpoint(
                 sc_ck, sc_gt, v_spot, f_spot, m_spot, u_ref, se_ref, areas_box, v_ck, f_ck,
-                label=f"{run_key}_{tag}",
+                label=lbl,
                 seed_cv=920_000 + seed_idx,
                 seed_raw=(930_000 + seed_idx) if tag in RAW_SCORE_TAGS else None,
                 backend=args.backend,
             )
             rec["checkpoint"] = ck
             scored_list.append(rec)
+            box_fields[lbl] = np.asarray(u_ck_cv, dtype=np.float32)
             seed_idx += 1
         blind_scores[run_key] = scored_list
+
+    box_fields_path = out_dir / "box_fields.npz"
+    np.savez_compressed(box_fields_path, **box_fields)
 
     metrics_payload = {
         "gpu_device": metal_device_info() if args.backend == "metal" else "CPU",
@@ -1215,6 +1224,8 @@ def main() -> None:
         "u_ref": uref_meta,
         "runs": state,
         "blind_scores": blind_scores,
+        "box_fields_path": box_fields_path.name,
+        "box_fields_keys": sorted(box_fields.keys()),
     }
     (out_dir / "metrics.json").write_text(json.dumps(metrics_payload, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(f"[spot_robin] Saved run state & scored metrics -> {out_dir / 'run_state.json'}, {out_dir / 'metrics.json'}", flush=True)

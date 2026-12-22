@@ -252,7 +252,10 @@ def build_unified_figure(
 
     def _resolve_t1_obj(rel: str) -> Path:
         p = Path(rel)
-        return p if p.is_absolute() else (T1_DIR / p)
+        if p.is_absolute() or p.is_file():
+            return p
+        cand = t1_json.parent / p
+        return cand if cand.is_file() else (T1_DIR / p)
 
     t1_panels = [
         {"tile": "t1_diffwos", "title": "DiffWoS (Miller '24)", "accent": BAD_RED,
@@ -510,12 +513,23 @@ def build_unified_figure(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Render Appendix D.4 Unified Baselines Figure (Fig. 12)")
+    parser.add_argument("--t1-json", type=Path, default=TRACK1_JSON)
+    parser.add_argument("--t2-audit-json", type=Path, default=TRACK2_AUDIT_JSON)
+    parser.add_argument("--t2-opt-json", type=Path, default=TRACK2_OPT_JSON)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     parser.add_argument("--tiles-dir", type=Path, default=TILES_DIR)
     parser.add_argument("--re-render", action="store_true", help="Re-render Track 1 Mitsuba tiles")
     parser.add_argument("--spp", type=int, default=64)
     args = parser.parse_args()
-    build_unified_figure(out_dir=args.out_dir, tiles_dir=args.tiles_dir, re_render=args.re_render, spp=args.spp)
+    build_unified_figure(
+        t1_json=args.t1_json,
+        t2_audit_json=args.t2_audit_json,
+        t2_opt_json=args.t2_opt_json,
+        out_dir=args.out_dir,
+        tiles_dir=args.tiles_dir,
+        re_render=args.re_render,
+        spp=args.spp,
+    )
 
 
 if __name__ == "__main__":
