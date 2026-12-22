@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "paper_ref": "Sec. 5.4, App. E.3, Fig. 14, Tab. 10",
+  "zenodo_record": "10986692",
+  "zenodo_doi": "10.5281/zenodo.10986692",
+  "note": "Official KTC 2023 Zenodo 10986692 archives and the frozen synthetic 16x16 U-Net surrogate checkpoint are excluded from git and managed via setup_assets.py with SHA-256 verification.",
+  "assets": {
+    "eit_surrogate_g16.pt": {
+      "category": "checkpoint",
+      "required": true,
+      "extract": false,
+      "size_bytes": 2603259,
+      "sha256": "897dcbd0ea4b4c250981aa7aaf34ba00c33cccfc0b42a452147b1cd265621b18",
+      "aliases": ["eit_surrogate_g16.pt"],
+      "url": "https://github.com/shiningsord/DR.Walk/releases/download/v1.0-phase6/eit_surrogate_g16.pt",
+      "description": "Frozen 16x16 2D U-Net CEM perturbation operator (647,792 params, trained strictly on 512 synthetic 1-2 circle phantoms)"
+    },
+    "Codes_Python.zip": {
+      "category": "zenodo",
+      "required": true,
+      "extract": true,
+      "extract_dir": "Codes_Python",
+      "required_members": [
+        "TrainingData/ref.mat",
+        "Mesh_dense.mat",
+        "GroundTruths/true1.mat"
+      ],
+      "size_bytes": 3201639,
+      "sha256": "330d76f3c7148d2840f7f207cd90d7a98eb1d972867b70188096043c9e3261a2",
+      "aliases": ["Codes_Python.zip"],
+      "url": "https://zenodo.org/records/10986692/files/Codes_Python.zip?download=1",
+      "description": "Official KTC 2023 Python FEM/scoring code, Mesh_dense/Mesh_sparse, TrainingData, and training GroundTruths"
+    },
+    "Codes_Matlab.zip": {
+      "category": "zenodo",
+      "required": true,
+      "extract": false,
+      "size_bytes": 2014484,
+      "sha256": "93a4b1926cce9673c41fca80ee47a729f0643a52652e8e705027cd41ed179fa8",
+      "aliases": ["Codes_Matlab.zip"],
+      "url": "https://zenodo.org/records/10986692/files/Codes_Matlab.zip?download=1",
+      "description": "Official KTC 2023 MATLAB reference archive (Zenodo 10986692)"
+    },
+    "EvaluationData.zip": {
+      "category": "zenodo",
+      "required": true,
+      "extract": true,
+      "extract_dir": "EvaluationData",
+      "required_members": [
+        "evaluation_datasets/level1/data1.mat",
+        "evaluation_datasets/level7/data3.mat"
+      ],
+      "size_bytes": 426229,
+      "sha256": "e1003c2b652280fa052a8655ec80893e480d8a377ab7e516fced125b3ebc45c0",
+      "aliases": ["EvaluationData.zip"],
+      "url": "https://zenodo.org/records/10986692/files/EvaluationData.zip?download=1",
+      "description": "Official KTC 2023 occluded evaluation measurements (levels 1-7)"
+    },
+    "EvaluationData_full.zip": {
+      "category": "zenodo",
+      "required": true,
+      "extract": true,
+      "extract_dir": "EvaluationData_full",
+      "required_members": [
+        "evaluation_datasets/level1/data1.mat",
+        "GroundTruths/level_1/1_true.mat",
+        "GroundTruths/level_7/3_true.mat"
+      ],
+      "size_bytes": 599040,
+      "sha256": "85c47f91c0cd15889a96108b389550edafd8bba46b40fd84447e63a62534ce42",
+      "aliases": ["EvaluationData_full.zip"],
+      "url": "https://zenodo.org/records/10986692/files/EvaluationData_full.zip?download=1",
+      "description": "Official KTC 2023 full evaluation measurements and 256x256 GroundTruths (levels 1-7)"
+    }
+  }
+}
