@@ -2,7 +2,7 @@
 
 Official open-source implementation of **DR.Walk** (*Differentiable Residual Walks Beyond Surrogate Bias*) by [Zixiao Wang](https://shiningsord.github.io/) (Microelectronics Thrust, HKUST(GZ)).
 
-**Repository:** <https://github.com/shiningsord/DR.Walk>
+**Repository:** <https://github.com/ShiningSord/DR.Walk> · **Preprint (PDF):** [DRWalk_preprint.pdf](DRWalk_preprint.pdf)
 
 <p align="center">
   <img src="experiments/icml_sculpt_3d/assets/teaser_preview.png" alt="DR.Walk 3D Four-Physics Inverse Sculpting Teaser (Fig. 1)" width="96%"/>
@@ -112,6 +112,7 @@ Every benchmark under `experiments/` is **strictly decoupled**: it imports only 
 
 ```text
 .
+├── DRWalk_preprint.pdf                 # Non-anonymous full preprint PDF (24 pages)
 ├── drwalk/                             # Thin reusable core library
 │   ├── metal/                          # Native Apple Metal 3D WoSt/Walkin' Robin engine & remesher
 │   ├── cv_stats.py                     # K-fold cross-fitting, sample-split CV, Catoni/Bernstein CIs, U-stats
