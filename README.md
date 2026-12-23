@@ -8,7 +8,7 @@ Official open-source implementation of **DR.Walk** (*Differentiable Residual Wal
   <img src="experiments/icml_sculpt_3d/assets/teaser_preview.png" alt="DR.Walk 3D Four-Physics Inverse Sculpting Teaser (Fig. 1)" width="96%"/>
 </p>
 
-**Branch `internal/all-experiments` (Full 6-Suite Verified Tree):** Contains all 6 strictly decoupled paper benchmark suites plus all 7 standalone method schematic generators (`paper_schematics/`), stacked cleanly as atomic per-suite commits on top of the pure Phase 1 public branch **`main`** (`experiments/icml_sculpt_3d/`). To publish Phase 1 first without exposing Phases 2–6 history, push **`main`** directly (`git push -u origin main`), then cherry-pick or fast-forward subsequent phases from `internal/all-experiments` onto `main` as you release them.
+**Complete Open-Source Release:** This repository includes all **6 strictly decoupled paper benchmark suites**, all **7 standalone method schematic generators** (`paper_schematics/`), the one-click sequential reproduction driver (`reproduce_all.sh`), and the automated paper-parity auditor (`scripts/audit_paper_parity.py`). Pretrained checkpoints are published across GitHub Releases (`v1.0-phase1`, `v1.0-phase2`, `v1.0-phase3`, `v1.0-phase6`) and verified automatically by SHA-256.
 
 ---
 
@@ -137,32 +137,37 @@ Every benchmark under `experiments/` is **strictly decoupled**: it imports only 
 
 ---
 
-## Full Benchmark Suite Matrix (`internal/all-experiments`)
+## Full Benchmark Suite Matrix
 
-| Phase | Directory | Paper Section / Figures / Tables | Status (`internal/all-experiments`) |
-| :---: | :--- | :--- | :---: |
-| **1** | [`experiments/icml_sculpt_3d/`](experiments/icml_sculpt_3d/README.md) | **Fig. 1**, **Sec. 5.3**, **Fig. 8a–c**, **Tab. 2–4**, **App. C.1–C.3**, **App. D.1–D.2**, **Fig. 10** | **Verified (on `main`)** |
-| **2** | [`experiments/comsol_gradcheck_2d/`](experiments/comsol_gradcheck_2d/README.md) | **Sec. 5.1**, **Fig. 6a–b**, **App. C.2** (2D COMSOL moving-Robin & Dirichlet gradient verification) | **Verified (staged)** |
-| **3** | [`experiments/pdebench_darcy/`](experiments/pdebench_darcy/README.md) | **Sec. 5.2**, **Fig. 7a–c**, **App. E.1**, **Tab. 7–8** (PDEBench 2D Darcy ablations & prior spectrum) | **Verified (staged)** |
-| **4** | [`experiments/v100_heatsink_3d/`](experiments/v100_heatsink_3d/README.md) | **Sec. 5.4**, **Fig. 9a–b**, **App. E.2**, **Fig. 13**, **Tab. 9** (3D V100 copper heatsink inverse design) | **Verified (staged)** |
-| **5** | [`experiments/spot_cow_and_baselines/`](experiments/spot_cow_and_baselines/README.md) | **App. D.3–D.4**, **Fig. 11–12**, **Tab. 5–6** (Multi-material Spot Cow & DiffWoS / DWoSt comparisons) | **Verified (staged)** |
-| **6** | [`experiments/ktc2023_eit/`](experiments/ktc2023_eit/README.md) | **App. E.3**, **Fig. 14**, **Tab. 10** (Real-laboratory KTC 2023 saline-tank EIT) | **Verified (staged)** |
-| **—** | [`paper_schematics/`](paper_schematics/README.md) | **Figs. 2a, 2b, 3, 4a, 4b, 5a, 5b** (All 7 standalone vector schematic generators) | **Verified (staged)** |
+| Suite | Directory | Paper Section / Figures / Tables | Checkpoints / External Data |
+| :---: | :--- | :--- | :--- |
+| **1** | [`experiments/icml_sculpt_3d/`](experiments/icml_sculpt_3d/README.md) | **Fig. 1**, **Sec. 5.3**, **Fig. 8a–c**, **Tab. 2–4**, **App. C.1–C.3**, **App. D.1–D.2**, **Fig. 10** | Release `v1.0-phase1` (6 `.pt` weights; FVM & no-prior need none) |
+| **2** | [`experiments/comsol_gradcheck_2d/`](experiments/comsol_gradcheck_2d/README.md) | **Sec. 5.1**, **Fig. 6a–b**, **App. C.2** (2D COMSOL moving-Robin & Dirichlet gradient verification) | Release `v1.0-phase2` (`prior.pt`, 256 KB; optional COMSOL 6.2) |
+| **3** | [`experiments/pdebench_darcy/`](experiments/pdebench_darcy/README.md) | **Sec. 5.2**, **Fig. 7a–c**, **App. E.1**, **Tab. 7–8** (PDEBench 2D Darcy ablations & HINTS timings) | Release `v1.0-phase3` (3 `.pt` weights) + official PDEBench DaRUS HDF5 |
+| **4** | [`experiments/v100_heatsink_3d/`](experiments/v100_heatsink_3d/README.md) | **Sec. 5.4**, **Fig. 9a–b**, **App. E.2**, **Fig. 13**, **Tab. 9** (3D V100 copper heatsink inverse design) | None (closed-form thermal-slab prior; optional COMSOL 6.2) |
+| **5** | [`experiments/spot_cow_and_baselines/`](experiments/spot_cow_and_baselines/README.md) | **App. D.3–D.4**, **Fig. 11–12**, **Tab. 5–6** (Multi-material Spot Cow & DiffWoS / DWoSt comparisons) | None (coarse FVM & 32-pole harmonic priors) |
+| **6** | [`experiments/ktc2023_eit/`](experiments/ktc2023_eit/README.md) | **App. E.3**, **Fig. 14**, **Tab. 10** (Real-laboratory KTC 2023 saline-tank EIT) | Release `v1.0-phase6` (`eit_surrogate_g16.pt`) + official Zenodo `10986692` |
+| **—** | [`paper_schematics/`](paper_schematics/README.md) | **Figs. 2a, 2b, 3, 4a, 4b, 5a, 5b** (All 7 standalone vector schematic generators) | None (pure Python / Matplotlib) |
 
 ### One-Click Full 6-Suite Reproduction & Automated Paper-Parity Audit
 
-On branch `internal/all-experiments`, [`reproduce_all.sh`](reproduce_all.sh) orchestrates all 6 suites sequentially (zero GPU contention across equal-clock budgets, zero neural prior retraining), runs independent COMSOL 6.2 verification when installed, re-renders all 22 publication vector PDFs into `outputs/full_repro/figures/`, and generates `outputs/full_repro/PAPER_PARITY_REPORT.md` via [`scripts/audit_paper_parity.py`](scripts/audit_paper_parity.py):
+[`reproduce_all.sh`](reproduce_all.sh) orchestrates all 6 suites sequentially (zero GPU contention across equal-clock budgets, zero neural prior retraining), runs independent COMSOL 6.2 verification when installed, re-renders all 22 publication vector PDFs into `outputs/full_repro/figures/`, and generates `outputs/full_repro/PAPER_PARITY_REPORT.md` via [`scripts/audit_paper_parity.py`](scripts/audit_paper_parity.py):
 
 ```bash
 # Inspect full sequential plan without launching GPU/COMSOL workloads
-bash reproduce_all.sh --dry-run --assets-root /path/to/locked_assets
+bash reproduce_all.sh --dry-run
 
-# Run all 6 suites + COMSOL 6.2 + all 22 figures + paper-parity audit
-PYTHON_BIN=/path/to/.venv/bin/python \
-  bash reproduce_all.sh --out-dir outputs/full_repro --assets-root /path/to/locked_assets
+# Run all 6 suites + COMSOL 6.2 (auto-downloading verified release weights & public datasets)
+bash reproduce_all.sh --allow-download --out-dir outputs/full_repro
 
-# Resume an interrupted run or execute selected stages only
+# Or use pre-staged local assets / resume selected stages only
 bash reproduce_all.sh --resume --only suite4,suite5,audit --out-dir outputs/full_repro
+```
+
+Run the unified automated test suite across all 6 benchmarks and schematics:
+
+```bash
+pytest
 ```
 
 ---
