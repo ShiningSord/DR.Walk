@@ -584,7 +584,9 @@ def tune(labels, problem, truth, cost, quick):
                 "last_accepted_seconds": summary["last_accepted_seconds"],
             }
 
-        walk_counts = (0,) if method == "pure_neural" else ((16, 32) if quick else (4, 8, 16, 32, 64, 128))
+        # Enforce >= 16 walks (>= PILOT_WALKS per stream) so the 32-electrode stochastic CEM
+        # admittance system remains well-conditioned without linear-solve retries.
+        walk_counts = (0,) if method == "pure_neural" else ((16, 32) if quick else (16, 32, 64, 128))
         rates = (0.72,) if quick else (0.38, 0.72, 1.08)
         configurations = [Settings(lr, walks) for walks in walk_counts for lr in rates]
         candidates = [candidate(cfg, screen_seconds, 4202) for cfg in configurations]

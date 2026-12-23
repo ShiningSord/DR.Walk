@@ -412,8 +412,10 @@ def render_fig14_recon_gallery(data: dict, out_dir: Path = DEFAULT_OUT_DIR) -> t
                         zorder=8,
                     )
                 )
+                occl_val = ck.get("fem_occluded_only_residual")
+                occl_lbl = f"Hallucination\nOccl. {occl_val:.3f}" if occl_val is not None else "Hallucination"
                 ax_m.annotate(
-                    "Hallucination\nOccl. 0.651",
+                    occl_lbl,
                     xy=(-0.08, 0.61),
                     xytext=(-0.42, -0.37),
                     fontsize=8.8,
@@ -444,8 +446,10 @@ def render_fig14_recon_gallery(data: dict, out_dir: Path = DEFAULT_OUT_DIR) -> t
                         zorder=8,
                     )
                 )
+                occl_val = ck.get("fem_occluded_only_residual")
+                occl_lbl = f"Suppressed\nOccl. {occl_val:.3f}" if occl_val is not None else "Suppressed"
                 ax_m.annotate(
-                    "Suppressed\nOccl. 0.347",
+                    occl_lbl,
                     xy=(-0.08, 0.61),
                     xytext=(-0.42, -0.37),
                     fontsize=8.8,

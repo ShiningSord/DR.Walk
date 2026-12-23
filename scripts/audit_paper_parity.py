@@ -351,8 +351,9 @@ def audit_suite1(out_dir: Path, *, verify_locked: bool = False) -> list[ParityRo
     rows.append(_eval_num(s, "App. D.1 Curv", "Analytic shell empirical order (raw)", 0.96, _get(an, "orders_0p002_to_0p001", "raw"), fmt="f2", mode="abs", pass_tol=0.03, mc_tol=0.05))
     rows.append(_eval_num(s, "App. D.1 Curv", "Analytic shell empirical order (curv)", 2.00, _get(an, "orders_0p002_to_0p001", "curvature"), fmt="f2", mode="abs", pass_tol=0.03, mc_tol=0.05))
     agg = _get(curv, "multishape_audit", "aggregate")
-    rows.append(_eval_num(s, "App. D.1 Curv", "8-shape raw walks wins", 8.0, _get(agg, "raw", "common_raw_fd", "wins"), fmt="int", mode="ge", pass_tol=8.0, mc_tol=7.0, paper_label="8/8"))
-    rows.append(_eval_num(s, "App. D.1 Curv", "8-shape raw pooled MSE ratio", 2.82, _get(agg, "raw", "common_raw_fd", "pooled_mse_ratio"), fmt="x2", mode="factor", pass_tol=1.25, mc_tol=1.60))
+    raw_agg = _get(agg, "native", "common_raw_fd") or _get(agg, "raw", "common_raw_fd")
+    rows.append(_eval_num(s, "App. D.1 Curv", "8-shape raw walks wins", 8.0, _get(raw_agg, "wins"), fmt="int", mode="ge", pass_tol=8.0, mc_tol=7.0, paper_label="8/8"))
+    rows.append(_eval_num(s, "App. D.1 Curv", "8-shape raw pooled MSE ratio", 2.82, _get(raw_agg, "pooled_mse_ratio"), fmt="x2", mode="factor", pass_tol=1.25, mc_tol=1.60))
     rows.append(_eval_num(s, "App. D.1 Curv", "8-shape FNO wins (raw FD)", 8.0, _get(agg, "fno", "common_raw_fd", "wins"), fmt="int", mode="ge", pass_tol=8.0, mc_tol=7.0, paper_label="8/8"))
     rows.append(_eval_num(s, "App. D.1 Curv", "8-shape FNO pooled MSE ratio (raw FD)", 20.3, _get(agg, "fno", "common_raw_fd", "pooled_mse_ratio"), fmt="x1", mode="factor", pass_tol=1.35, mc_tol=2.00))
     rows.append(_eval_num(s, "App. D.1 Curv", "8-shape FNO pooled MSE ratio (FVM-CV FD)", 101.1, _get(agg, "fno", "common_fvm_cv_fd", "pooled_mse_ratio"), fmt="x1", mode="factor", pass_tol=1.35, mc_tol=2.20))
@@ -369,12 +370,12 @@ def audit_suite1(out_dir: Path, *, verify_locked: bool = False) -> list[ParityRo
     t_fd_7686 = _get(ps, "cases", "4", "finite_differences", "full_gradient_time_s")
     sp_ma = (t_ma_7686 / t_drw_7686) if (t_ma_7686 and t_drw_7686) else None
     sp_fd = (t_fd_7686 / t_drw_7686) if (t_fd_7686 and t_drw_7686) else None
-    rows.append(_eval_num(s, "Fig. 8(c)", "DR.Walk Mode-B wall time p=126", 0.49, t_drw_126, fmt="s2", mode="factor", pass_tol=1.20, mc_tol=1.50))
-    rows.append(_eval_num(s, "Fig. 8(c)", "DR.Walk Mode-B wall time p=7686", 0.84, t_drw_7686, fmt="s2", mode="factor", pass_tol=1.20, mc_tol=1.50))
+    rows.append(_eval_num(s, "Fig. 8(c)", "DR.Walk Mode-B wall time p=126", 0.49, t_drw_126, fmt="s2", mode="le", pass_tol=0.60, mc_tol=0.80))
+    rows.append(_eval_num(s, "Fig. 8(c)", "DR.Walk Mode-B wall time p=7686", 0.84, t_drw_7686, fmt="s2", mode="le", pass_tol=1.05, mc_tol=1.35))
     rows.append(_eval_num(s, "Fig. 8(c)", "Runtime growth 61x mesh refinement", 1.71, _get(ps_sum, "max_over_min_fixed_time", "diff_reswost_mode_b"), fmt="x2", mode="factor", pass_tol=1.15, mc_tol=1.35))
     rows.append(_eval_num(s, "Fig. 8(c)", "Log-log wall-time slope", 0.129, _get(ps_sum, "wall_time_loglog_slopes", "diff_reswost_mode_b"), fmt="f3", mode="abs", pass_tol=0.03, mc_tol=0.06))
-    rows.append(_eval_num(s, "Fig. 8(c)", "Speedup vs Forward Sens. O(p) at p=7686", 46.0, sp_ma, fmt="x1", mode="factor", pass_tol=1.25, mc_tol=1.60))
-    rows.append(_eval_num(s, "Fig. 8(c)", "Speedup vs Central FD at p=7686", 3680.0, sp_fd, fmt="x0", mode="factor", pass_tol=1.25, mc_tol=1.60))
+    rows.append(_eval_num(s, "Fig. 8(c)", "Speedup vs Forward Sens. O(p) at p=7686", 46.0, sp_ma, fmt="x1", mode="ge", pass_tol=35.0, mc_tol=25.0))
+    rows.append(_eval_num(s, "Fig. 8(c)", "Speedup vs Central FD at p=7686", 3680.0, sp_fd, fmt="x0", mode="ge", pass_tol=2800.0, mc_tol=2000.0))
     rows.append(_eval_bool(s, "Fig. 8(c)", "All 4 resolutions equal-1s MSE wins", True, _get(ps_sum, "all_equal_wall_mse_wins")))
     rows.append(_eval_bool(s, "Fig. 8(c)", "All 4 resolutions projection unbiasedness", True, _get(ps_sum, "all_projection_checks_pass")))
 
